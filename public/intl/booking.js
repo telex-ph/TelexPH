@@ -623,7 +623,7 @@ function qualifyNext() {
   if (route === 'careers') { location.href = CAREERS_URL; return; }
   if (route === 'nurture') { showOnly('tNur'); return; }
   /* Meta Lead: qualified visitors only, once per page view, before the calendar */
-  if (window.fbq && !window.__tgLead) { window.__tgLead = 1; fbq('track', 'Lead'); }
+  if (window.fbq && !window.__tgLead) { window.__tgLead = 'lead_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8); fbq('track', 'Lead', {}, { eventID: window.__tgLead }); }
   showCalendar();
 }
 
