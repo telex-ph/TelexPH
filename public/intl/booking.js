@@ -631,7 +631,8 @@ function qualifyNext() {
   if (route === 'careers') { location.href = CAREERS_URL; return; }
   if (route === 'nurture') { showOnly('tNur'); return; }
   /* Meta Lead: qualified visitors only, once per page view, before the calendar */
-  if (window.fbq && !window.__tgLead) { window.__tgLead = 'lead_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8); fbq('track', 'Lead', {}, { eventID: window.__tgLead }); }
+  /* The ID is made even when the pixel is blocked: the booking carries it so the server copy of Lead can match */
+  if (!window.__tgLead) { window.__tgLead = 'lead_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8); if (window.fbq) fbq('track', 'Lead', {}, { eventID: window.__tgLead }); }
   showCalendar();
 }
 
@@ -975,6 +976,7 @@ async function submit(){
     lastChannel:LAST_CHANNEL,
     timestamp:new Date().toISOString(),
     meta_event_id:evId,
+    meta_lead_event_id:window.__tgLead||undefined,
     fbp:ck('_fbp')||undefined,
     fbc:ck('_fbc')||undefined,
     utm_source:ATTR.utm_source,
