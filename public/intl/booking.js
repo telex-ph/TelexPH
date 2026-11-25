@@ -68,9 +68,17 @@ function cleanPhoneInput(v) {
 }
 
 function formatPhone(clean, country) {
-  if (typeof libphonenumber === 'undefined' || !phoneE164(clean, country)) return clean;
+  if (typeof libphonenumber === 'undefined') return clean;
+  /* Drop the trunk 0 as it is typed (PH 09…, NZ 021…, UK 07…); countries where the 0 is part of the number (Italy 06…) keep it */
+  if (clean.charAt(0) === '0') {
+    var t = new libphonenumber.AsYouType(country); t.input(clean);
+    var nn = t.getNationalNumber();
+    if (nn.charAt(0) !== '0') clean = nn;
+  }
+  if (!phoneE164(clean, country)) return clean;
   var p = libphonenumber.parsePhoneNumberFromString(clean.replace(/-/g, ''), country);
-  return p.country === country ? p.formatNational() : p.formatInternational();
+  /* Same country: drop the code (the +63 box shows it) and the trunk 0 formatNational() adds */
+  return p.country === country ? p.formatInternational().replace('+' + p.countryCallingCode + ' ', '') : p.formatInternational();
 }
 
 var PHONE_SHAPE = /^\+?[0-9]{4,15}$/; 
