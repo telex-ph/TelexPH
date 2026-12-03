@@ -12,9 +12,6 @@ import { RouteSeo } from "@/shared/Seo";
 import { SERVICE_PAGES } from "@/data/service-pages";
 import { ABOUT_PAGES } from "@/data/about-pages";
 
-/* The landing page is eager so the first paint is immediate. Every other
-   route is code-split — Next.js did this per-page automatically, and without
-   it a visitor downloads all four dashboards just to read the homepage. */
 import HomePage from "@/pages/HomePage";
 
 /* ---------------- Public site ---------------- */
