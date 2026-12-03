@@ -86,7 +86,7 @@ const Hero = () => {
   }
       <img
     src={HERO_BG_IMAGE}
-    alt=""
+    alt="Office with computer workstations"
     fetchPriority="high"
     decoding="async"
     className="absolute inset-0 w-full h-full object-cover"
