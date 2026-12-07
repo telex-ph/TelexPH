@@ -18,6 +18,10 @@
       "permanent": true
     },
     { "source": "/resources/Blogs", "destination": "/resources/blogs", "permanent": true },
+    { "source": "/resources/casestudiescarddetails", "has": [{ "type": "query", "key": "id", "value": "69ca1f2f91bc076a497db989" }], "destination": "/resources", "permanent": true },
+    { "source": "/resources/casestudiescarddetails", "has": [{ "type": "query", "key": "id", "value": "69ca1eaa91bc076a497db97c" }], "destination": "/resources", "permanent": true },
+    { "source": "/resources/case-studies/breaking-language-barriers-multilingual-customer-support-case-study{/}?", "destination": "/resources", "permanent": true },
+    { "source": "/resources/case-studies/crisis-response-case-study-managing-customer-support-during-service-outages{/}?", "destination": "/resources", "permanent": true },
     { "source": "/call-center-in-the-philippines", "destination": "/customer-service-outsourcing-philippines", "permanent": true },
     { "source": "/telex-business-support-services-inc{/}?", "destination": "/about", "permanent": true },
     { "source": "/contact-us{/}?", "destination": "/contact", "permanent": true },
