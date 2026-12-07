@@ -1,274 +1,169 @@
-
 import { useState, useRef, useEffect } from "react";
-import {
-  COLORS,
-  SEMANTIC_COLORS,
-  FONT_CLASSES,
-  getColorWithOpacity
-} from "@/constant/styles";
+import Image from "@/shared/Image";
+import "./ServiceTestimonials.css";
+
+// Add `company` to show the red tag on the photo.
+// No `photo` = default Telex image.
 const testimonials = [
   {
-    quote: "From day one of our project, your dedication, teamwork, and positive spirit have made all the difference. The way you support applicants and keep things running smoothly shows just how much heart you put into your work \u2014 and we truly appreciate it. As we celebrate this milestone, we hope you feel proud of everything you\u2019ve accomplished. This partnership has been a game-changer.",
-    name: "Cornella",
-    company: "Services Manager"
+    name: "Cornelia",
+    role: "Services Manager",
+    quote: "From day one of our project, your dedication, teamwork, and positive spirit have made all the difference. The way you support applicants and keep things running smoothly shows just how much heart you put into your work — and we truly appreciate it. As we celebrate this milestone, we hope you feel proud of everything you’ve accomplished. This partnership has been a game-changer."
   },
   {
-    quote: "I wanted to take a moment to celebrate a milestone with all of you. It\u2019s been one year since we launched our support service, and the success we\u2019ve seen is the result of your dedication. You\u2019ve handled requests, solved issues, and supported applicants through stressful times. Your professionalism and positive spirit truly make the difference.",
     name: "Ramsey",
-    company: "GSS Program Consultant"
+    role: "GSS Program Consultant",
+    quote: "I wanted to take a moment to celebrate a milestone with all of you. It’s been one year since we launched our support service, and the success we’ve seen is the result of your dedication. You’ve handled requests, solved issues, and supported applicants through stressful times. Your professionalism and positive spirit truly make the difference."
+  },
+  {
+    name: "Jessica Tang",
+    role: "Customer Service Supervisor - SpeedX",
+    company: "SpeedX",
+    photo: "/images/testimonial-proactive.png",
+    quote: "That is something it’s very surprising and it’s in a good way again… and that is the right way to reward the agents… to inspire the agents to work harder here."
   }
 ];
-const TestimonialCard = ({ testimonial, index, isExpanded, toggleExpand }) => {
-  const primaryColor = COLORS.primary;
-  const needsExpansion = testimonial.quote.length > 180;
-  const shortQuote = needsExpansion ? testimonial.quote.slice(0, 180) + "..." : testimonial.quote;
-  return <div
-    key={index}
-    className="relative p-5 sm:p-6 rounded-2xl shadow-xl transition-all duration-300 ease-in-out hover:shadow-2xl bg-white flex flex-col justify-between h-full"
-  >
-      <span
-    className="absolute top-0 right-0 text-[5rem] sm:text-[6rem] font-black opacity-10 leading-none pointer-events-none transform translate-x-2 -translate-y-2"
-    style={{ color: primaryColor, zIndex: 0 }}
-    aria-hidden="true"
-  >
-        &ldquo;
-      </span>
 
-      <div className="flex flex-col flex-grow">
-        <p
-    className={`relative text-sm sm:text-base italic leading-relaxed z-10 min-h-[5rem] sm:min-h-[6rem] ${FONT_CLASSES.rubikRegular} transition-all duration-500`}
-    style={{ color: COLORS.dark }}
-  >
-          “{isExpanded ? testimonial.quote : shortQuote}”
-        </p>
+const total = testimonials.length;
+const pad = (n) => String(n).padStart(2, "0");
+const DEFAULT_PHOTO = "/images/testimonial-default.webp";
+// Same `sizes` on the main and flying photo so both use one downloaded file
+const PHOTO_SIZES = "(max-width: 860px) 100vw, 480px";
 
-        <div className="mt-1 h-5 flex items-start z-10">
-          {needsExpansion && <button
-    className="text-xs font-semibold hover:underline"
-    style={{ color: primaryColor }}
-    onClick={() => toggleExpand(index)}
-  >
-              {isExpanded ? "View Less" : "View More"}
-            </button>}
-        </div>
-      </div>
+function Icon({ d, stroke, size = 18 }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={stroke} strokeWidth="2" aria-hidden="true">
+      <path d={d} />
+    </svg>;
+}
 
-      <div
-    className="relative pt-4 border-t flex items-center mt-4 z-10"
-    style={{ borderColor: COLORS.primaryLightBorder }}
-  >
-        <div
-    className="w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-white font-bold text-base flex-shrink-0"
-    style={{ backgroundColor: primaryColor }}
-  >
-          {testimonial.name.charAt(0)}
-        </div>
-        <div className="ml-3">
-          <p
-    className={`text-sm sm:text-base ${FONT_CLASSES.openSansBold}`}
-    style={{ color: primaryColor }}
-  >
-            {testimonial.name}
-          </p>
-          <p className="text-xs mt-0.5" style={{ color: COLORS.dark }}>
-            {testimonial.company}
-          </p>
-        </div>
-      </div>
-    </div>;
-};
-const TestimonialCarousel = ({ testimonials: testimonials2, expanded, toggleExpand }) => {
-  const scrollRef = useRef(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const isDraggingRef = useRef(false);
-  const draggedRef = useRef(false);
-  const dragStartXRef = useRef(0);
-  const dragScrollLeftRef = useRef(0);
-  const SPACE_WIDTH = 32;
-  const snapToNearest = () => {
-    const el = scrollRef.current;
-    const item = el?.querySelector(":scope > div");
-    if (!el || !item) return;
-    const step = item.clientWidth + SPACE_WIDTH;
-    const nearest = Math.round(el.scrollLeft / step) * step;
-    el.scrollTo({ left: nearest, behavior: "smooth" });
-  };
-  const onPointerDown = (e) => {
-    const el = scrollRef.current;
-    if (!el) return;
-    isDraggingRef.current = true;
-    draggedRef.current = false;
-    dragStartXRef.current = e.clientX;
-    dragScrollLeftRef.current = el.scrollLeft;
-    el.setPointerCapture(e.pointerId);
-  };
-  const onPointerMove = (e) => {
-    const el = scrollRef.current;
-    if (!isDraggingRef.current || !el) return;
-    const delta = e.clientX - dragStartXRef.current;
-    if (Math.abs(delta) > 5) draggedRef.current = true;
-    el.scrollLeft = dragScrollLeftRef.current - delta;
-  };
-  const endDrag = (e) => {
-    const el = scrollRef.current;
-    isDraggingRef.current = false;
-    el?.releasePointerCapture?.(e.pointerId);
-    if (draggedRef.current) snapToNearest();
-  };
-  const onClickCapture = (e) => {
-    if (draggedRef.current) {
-      e.stopPropagation();
-      e.preventDefault();
-      draggedRef.current = false;
-    }
-  };
-  const handleScroll = () => {
-    if (scrollRef.current) {
-      const scrollLeft = scrollRef.current.scrollLeft;
-      const itemWidth = scrollRef.current.querySelector(":scope > div")?.clientWidth || 1;
-      const spaceWidth = 32;
-      const totalItemWidth = itemWidth + spaceWidth;
-      const newIndex = Math.round(scrollLeft / totalItemWidth);
-      if (newIndex !== activeIndex) {
-        setActiveIndex(newIndex);
-      }
-    }
-  };
-  const scrollTo = (index) => {
-    if (scrollRef.current) {
-      const item = scrollRef.current.querySelector(":scope > div");
-      if (!item) return;
-      const itemWidth = item.clientWidth;
-      const spaceWidth = 32;
-      scrollRef.current.scrollTo({
-        left: index * (itemWidth + spaceWidth),
-        behavior: "smooth"
-      });
-      setActiveIndex(index);
-    }
-  };
-  useEffect(() => {
-    const currentRef = scrollRef.current;
-    if (currentRef) {
-      currentRef.addEventListener("scroll", handleScroll);
-      return () => currentRef.removeEventListener("scroll", handleScroll);
-    }
-  }, [activeIndex]);
-  return <>
-      <div
-    ref={scrollRef}
-    onScroll={handleScroll}
-    onPointerDown={onPointerDown}
-    onPointerMove={onPointerMove}
-    onPointerUp={endDrag}
-    onPointerLeave={endDrag}
-    onPointerCancel={endDrag}
-    onClickCapture={onClickCapture}
-    className="
-          relative select-none
-          flex snap-x snap-mandatory overflow-x-scroll overflow-y-visible
-          space-x-8 -mx-4 px-4 pb-4
-          scrollbar-hide
-        "
-    style={{
-      scrollbarWidth: "none",
-      msOverflowStyle: "none",
-      cursor: "grab",
-      touchAction: "pan-y"
-    }}
-  >
-        {testimonials2.map((testimonial, index) => <div
-    key={index}
-    className="flex-shrink-0 w-full md:w-[85%] snap-center"
-  >
-            <TestimonialCard
-    testimonial={testimonial}
-    index={index}
-    isExpanded={expanded.includes(index)}
-    toggleExpand={toggleExpand}
-  />
-          </div>)}
-      </div>
-
-      <div className="flex justify-center mt-8 space-x-3">
-        {testimonials2.map((_, index) => <button
-    key={index}
-    onClick={() => scrollTo(index)}
-    className={`
-              h-2.5 rounded-full transition-all duration-300 ease-out
-              hover:opacity-100
-              ${index === activeIndex ? "w-8 opacity-100" : " w-2.5 opacity-50 hover:opacity-70"}
-            `}
-    style={{
-      backgroundColor: index === activeIndex ? COLORS.primary : "#e2e2e2"
-    }}
-    aria-label={`Go to testimonial ${index + 1}`}
-  />)}
-      </div>
-    </>;
-};
 function ServiceTestimonials() {
-  const primaryColor = COLORS.primary;
-  const [expanded, setExpanded] = useState([]);
-  const toggleExpand = (index) => {
-    if (expanded.includes(index)) {
-      setExpanded(expanded.filter((i) => i !== index));
-    } else {
-      setExpanded([...expanded, index]);
-    }
+  const [idx, setIdx] = useState(0);
+  // The thumbnail photo that flies up into the main frame: { i, x, y, w, h, moving }
+  const [fly, setFly] = useState(null);
+  const wrapRef = useRef(null);
+  const mainRef = useRef(null);
+  const thumbRefs = useRef([]);
+  const timer = useRef(null);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const rect = (el) => {
+    const r = el.getBoundingClientRect();
+    const c = wrapRef.current.getBoundingClientRect();
+    return { x: r.left - c.left, y: r.top - c.top, w: r.width, h: r.height };
   };
-  return <section
-    id="service-testimonials"
-    aria-label="Client Testimonials Section"
-    className="py-16 md:py-24 scroll-mt-20"
-    style={{
-      backgroundColor: "#ffffff",
-      color: SEMANTIC_COLORS.text.primary
-    }}
+
+  const goTo = (i) => {
+    if (fly || i === idx) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setIdx(i);
+      return;
+    }
+    const from = rect(thumbRefs.current[i]);
+    const to = rect(mainRef.current);
+    setFly({ i, ...from, moving: false });
+    // f && ...: in a background tab the timeout can run before these frames do
+    requestAnimationFrame(() => requestAnimationFrame(() => setFly((f) => f && { i, ...to, moving: true })));
+    timer.current = setTimeout(() => {
+      setIdx(i);
+      setFly(null);
+    }, 680);
+  };
+
+  const next = () => goTo((idx + 1) % total);
+  const active = testimonials[idx];
+  const words = `“${active.quote}”`.split(/\s+/);
+  const leaving = !!fly;
+  const tail = 140 + Math.min(words.length * 16, 720);
+
+  return <section id="service-testimonials" aria-label="Client Testimonials Section" className="tsp">
+      <div ref={wrapRef} className="tsp-wrap">
+        {fly && <div
+    className={`tsp-ph tsp-fly ${fly.moving ? "tsp-moving" : ""}`}
+    aria-hidden="true"
+    style={{ left: fly.x, top: fly.y, width: fly.w, height: fly.h }}
   >
-      <div className="container mx-auto px-4 max-w-6xl">
-        <div className="mb-16 text-center">
-          <div className="inline-block mb-4">
-            <span
-    className={`${FONT_CLASSES.openSansBold} text-sm uppercase tracking-[0.25em] px-6 py-2 rounded-full inline-block`}
-    style={{
-      color: COLORS.primary
-    }}
-  >
-              — WHAT THEY SAY
-            </span>
+            <Image src={testimonials[fly.i].photo || DEFAULT_PHOTO} alt="" fill sizes={PHOTO_SIZES} loading="eager" />
+          </div>}
+
+        <div className="tsp-hdr">
+          <div className="tsp-intro">
+            <div className="tsp-eyebrow">— WHAT THEY SAY</div>
+            <h2>What Our Clients <span>Say</span></h2>
+            <p>Hear directly from the partners who have scaled their operations with our dedicated BPO teams.</p>
           </div>
-          <h2
-    className={`${FONT_CLASSES.poppinsBold} text-3xl sm:text-4xl md:text-5xl mb-4`}
-    style={{ color: COLORS.dark }}
-  >
-            What Our Clients <span style={{ color: COLORS.primary }}>Say</span>
-          </h2>
-          <p
-    className={`${FONT_CLASSES.rubikRegular} text-base mt-4 max-w-3xl mx-auto`}
-    style={{ color: getColorWithOpacity("dark", 0.7) }}
-  >
-            Hear directly from the partners who have scaled their operations and
-            achieved success with our dedicated BPO teams.
-          </p>
+          <div className="tsp-nav">
+            <div className="tsp-count"><span>{pad(idx + 1)}</span> / {pad(total)}</div>
+            <button type="button" className="tsp-prev" aria-label="Previous testimonial" onClick={() => goTo((idx - 1 + total) % total)}>
+              <Icon d="M15 18l-6-6 6-6" stroke="#282828" />
+            </button>
+            <button type="button" className="tsp-next" aria-label="Next testimonial" onClick={next}>
+              <Icon d="M9 18l6-6-6-6" stroke="#FFFFFF" />
+            </button>
+          </div>
         </div>
 
-        <div className="lg:hidden">
-          <TestimonialCarousel
-    testimonials={testimonials}
-    expanded={expanded}
-    toggleExpand={toggleExpand}
-  />
+        <div className="tsp-spot">
+          <div className="tsp-frame">
+            <div ref={mainRef} className="tsp-ph tsp-photo">
+              <Image src={active.photo || DEFAULT_PHOTO} alt={active.photo ? `${active.name}, ${active.role}` : ""} fill sizes={PHOTO_SIZES} decoding="sync" />
+              {active.company && <div className="tsp-company">{active.company}</div>}
+            </div>
+          </div>
+
+          <div className="tsp-stage">
+            {
+    /* key restarts the entrance animations for each client */
+  }
+            <div key={idx} className={`tsp-story ${leaving ? "tsp-out" : "tsp-in"}`} aria-live="polite">
+              <div className="tsp-no">
+                <span className="tsp-wd"><span>STORY Nº</span></span>
+                <span className="tsp-wd tsp-odo"><span style={{ animationDelay: "60ms" }}>{pad(idx + 1)}</span></span>
+                <span className="tsp-rule" />
+              </div>
+              <blockquote>
+                <span className="sr-only">{active.quote}</span>
+                {words.map((word, k) => <span key={k} className="tsp-wd" aria-hidden="true">
+                    <span style={{ animationDelay: `${leaving ? Math.min(k * 5, 160) : 140 + Math.min(k * 16, 720)}ms` }}>{word}</span>
+                  </span>)}
+              </blockquote>
+              <div className="tsp-by">
+                <div className="tsp-bar" style={{ animationDelay: `${leaving ? 0 : tail + 80}ms` }} />
+                <div>
+                  <span className="tsp-wd"><span className="tsp-name" style={{ animationDelay: `${leaving ? 0 : tail + 80}ms` }}>{active.name}</span></span>
+                  <span className="tsp-wd"><span className="tsp-role" style={{ animationDelay: `${leaving ? 40 : tail + 180}ms` }}>{active.role}</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div className="hidden lg:grid lg:grid-cols-3 gap-10">
-          {testimonials.map((testimonial, index) => <TestimonialCard
-    key={index}
-    testimonial={testimonial}
-    index={index}
-    isExpanded={expanded.includes(index)}
-    toggleExpand={toggleExpand}
-  />)}
+        <div className="tsp-strip">
+          {testimonials.map((t, i) => <button
+    key={t.name}
+    type="button"
+    className={`tsp-thumb ${i === idx ? "tsp-active" : ""}`}
+    aria-label={`Show testimonial from ${t.name}`}
+    aria-current={i === idx}
+    onClick={() => goTo(i)}
+    style={fly?.i === i ? { opacity: 0.3 } : void 0}
+  >
+              <div className="tsp-track">
+                {i === idx && !fly && <div className="tsp-prog" onAnimationEnd={next} />}
+              </div>
+              <div className="tsp-card">
+                <div ref={(el) => {
+    thumbRefs.current[i] = el;
+  }} className="tsp-ph tsp-avatar">
+                  <Image src={t.photo || DEFAULT_PHOTO} alt="" fill sizes="76px" style={t.photo && { objectPosition: "top" }} />
+                </div>
+                <div className="tsp-meta">
+                  <span className="tsp-num">{pad(i + 1)}</span>
+                  <span className="tsp-tname">{t.name}</span>
+                  <span className="tsp-trole">{t.role}</span>
+                </div>
+                <Icon d="M7 17L17 7M9 7h8v8" size={20} stroke={i === idx ? "#A10000" : "#9A9A9A"} />
+              </div>
+            </button>)}
         </div>
       </div>
     </section>;

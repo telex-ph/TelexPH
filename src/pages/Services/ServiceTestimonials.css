@@ -1,0 +1,84 @@
+/* Own family name: adding 800 to "Poppins" would change every other font-extrabold on the site */
+@font-face { font-family: "Poppins 800"; font-weight: 800; font-display: swap; src: url(/fonts/poppins-800.woff2) format("woff2"); }
+
+.tsp { background: #fff; padding: 96px 24px 110px; scroll-margin-top: 80px; color: #282828; font-family: "Open Sans", system-ui, sans-serif; line-height: normal; }
+.tsp-wrap { position: relative; max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
+.tsp button { cursor: pointer; }
+
+/* Header */
+.tsp-hdr { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.tsp-intro { display: flex; flex-direction: column; gap: 14px; }
+.tsp-eyebrow { font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 4px; color: #a10000; }
+.tsp h2 { margin: 0; font-family: "Poppins 800", Poppins, sans-serif; font-weight: 800; font-size: clamp(36px, 9vw, 52px); line-height: 1.05; letter-spacing: -1px; }
+.tsp h2 span { color: #a10000; }
+.tsp-intro p { margin: 0; max-width: 520px; font-size: 16px; line-height: 1.6; color: #5a5a5a; }
+.tsp-nav { display: flex; align-items: center; gap: 20px; }
+.tsp-count { font-family: Poppins, sans-serif; font-weight: 600; font-size: 15px; }
+.tsp-count span { font-size: 32px; font-family: "Poppins 800", Poppins, sans-serif; font-weight: 800; color: #a10000; }
+.tsp-prev, .tsp-next { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.tsp-prev { border: 1.5px solid #282828; background: #fff; }
+.tsp-next { background: #a10000; }
+
+/* Spotlight */
+.tsp-ph { background-color: #e4e1de; background-image: repeating-linear-gradient(135deg, rgba(40,40,40,.07) 0 2px, transparent 2px 12px); border-radius: 4px; overflow: hidden; }
+.tsp-spot { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; align-items: center; }
+.tsp-frame { position: relative; padding: 0 24px 24px 0; }
+.tsp-frame::before { content: ""; position: absolute; right: 0; bottom: 0; width: calc(100% - 24px); height: calc(100% - 24px); background: #530607; border-radius: 4px; }
+.tsp-photo { position: relative; aspect-ratio: 4 / 5; }
+.tsp-company { position: absolute; left: 0; bottom: 0; background: #a10000; color: #fff; padding: 14px 22px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 1px; }
+.tsp-fly { position: absolute; z-index: 5; pointer-events: none; box-shadow: 0 30px 60px -20px rgba(40,40,40,.45); }
+.tsp-moving { transition: left .65s cubic-bezier(.65,0,.25,1), top .65s cubic-bezier(.65,0,.25,1), width .65s cubic-bezier(.65,0,.25,1), height .65s cubic-bezier(.65,0,.25,1); }
+
+/* Story */
+.tsp-stage { min-height: 420px; display: flex; align-items: center; }
+.tsp-story { display: flex; flex-direction: column; gap: 32px; width: 100%; }
+.tsp-no { display: flex; align-items: center; gap: 14px; font-family: "Poppins 800", Poppins, sans-serif; font-weight: 800; font-size: 15px; letter-spacing: 3px; color: #a10000; }
+.tsp-rule { flex: 1; height: 1px; background: #e2e0de; }
+.tsp blockquote { margin: 0; font-family: Poppins, sans-serif; font-weight: 500; font-size: 25px; line-height: 1.5; }
+.tsp-by { display: flex; align-items: center; gap: 18px; padding-top: 28px; border-top: 1px solid #e2e0de; }
+.tsp-by > div:last-child { display: flex; flex-direction: column; gap: 2px; }
+.tsp-bar { width: 56px; height: 3px; background: #a10000; }
+.tsp-name { font-family: "Poppins 800", Poppins, sans-serif; font-weight: 800; font-size: 20px; }
+.tsp-role { font-size: 14px; color: #5a5a5a; }
+
+/* Thumbnails */
+.tsp-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.tsp-thumb { opacity: .7; border: 1px solid #e2e0de; background: #fafaf9; border-radius: 6px; text-align: left; display: flex; flex-direction: column; overflow: hidden; transition: opacity .25s, transform .2s; }
+.tsp-thumb.tsp-active { opacity: 1; background: #fff; }
+.tsp-thumb:hover { opacity: 1; transform: translateY(-3px); }
+.tsp-track { height: 4px; width: 100%; background: #e2e0de; overflow: hidden; }
+.tsp-prog { height: 100%; background: #a10000; transform-origin: left center; animation: tsp-bar 5s linear forwards; }
+.tsp:hover .tsp-prog, .tsp:focus-within .tsp-prog { animation-play-state: paused; }
+.tsp-card { display: flex; align-items: center; gap: 16px; padding: 16px 18px; }
+.tsp-card svg { flex: none; }
+.tsp-avatar { position: relative; width: 76px; height: 76px; flex: none; }
+.tsp-meta { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.tsp-num { font-family: "Poppins 800", Poppins, sans-serif; font-weight: 800; font-size: 12px; letter-spacing: 2px; color: #a10000; }
+.tsp-tname { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tsp-tname { font-family: "Poppins 800", Poppins, sans-serif; font-weight: 800; font-size: 17px; }
+.tsp-trole { font-size: 13px; color: #5a5a5a; }
+
+/* Motion */
+.tsp-wd { display: inline-block; overflow: hidden; vertical-align: top; margin-right: .26em; padding: 0 .02em .12em; margin-bottom: -.12em; }
+.tsp-wd > span { display: inline-block; }
+.tsp-in .tsp-wd > span { animation: tsp-w-in .8s cubic-bezier(.16,.84,.24,1) both; }
+.tsp-in .tsp-odo > span { animation: tsp-odo .9s cubic-bezier(.16,.84,.24,1) both; }
+.tsp-in .tsp-bar { transform-origin: left; animation: tsp-bar .6s cubic-bezier(.16,.84,.24,1) both; }
+.tsp-in .tsp-rule { transform-origin: left; animation: tsp-bar 1s .1s cubic-bezier(.16,.84,.24,1) both; }
+.tsp-out .tsp-wd > span { animation: tsp-w-out .32s cubic-bezier(.7,0,.84,0) both; }
+.tsp-out .tsp-bar, .tsp-out .tsp-rule { transform-origin: right; animation: tsp-bar-out .3s cubic-bezier(.7,0,.84,0) both; }
+@keyframes tsp-w-in { from { transform: translateY(105%) rotate(4deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes tsp-odo { from { transform: translateY(-140%); opacity: 0; color: #530607; } to { transform: none; opacity: 1; } }
+@keyframes tsp-w-out { to { transform: translateY(-105%); opacity: 0; } }
+@keyframes tsp-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes tsp-bar-out { to { transform: scaleX(0); } }
+/* reduced motion: no entrance effects and no autoplay */
+@media (prefers-reduced-motion: reduce) { .tsp-in *, .tsp-out *, .tsp-prog { animation: none !important; } .tsp-prog { display: none; } }
+
+@media (max-width: 860px) {
+  .tsp-spot, .tsp-strip { grid-template-columns: minmax(0, 1fr); }
+  .tsp-hdr { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 560px) {
+  .tsp blockquote { font-size: 19px; }
+}
