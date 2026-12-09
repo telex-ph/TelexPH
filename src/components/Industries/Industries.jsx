@@ -24,8 +24,8 @@ export const INDUSTRIES = [
   },
   {
     Icon: Landmark,
-    title: "Government services",
-    description: "Appointment and ticket support with ~98% SLA.",
+    title: "US services contractor",
+    description: "Appointment and ticket support for a US services contractor — 98.47% SLA (Oct 2026).",
     image: "/images/office-outside.jpg",
     imagePosition: "center 60%"
   }

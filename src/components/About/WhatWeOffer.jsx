@@ -107,7 +107,7 @@ const WhatWeOffer = () => {
 
         {/* AI-powered services */}
         <div className="mt-16">
-          <motion.div {...rise()}><Label>Our AI-Powered Services</Label></motion.div>
+          <motion.div {...rise()}><Label>Our AI + Human Services</Label></motion.div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {SERVICES.map(({ demo: d, Icon, title, text }, i) => (
               <motion.div key={title} {...rise(i * 0.07)} {...hover(d)}
