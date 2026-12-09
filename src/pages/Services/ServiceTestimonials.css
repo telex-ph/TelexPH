@@ -25,7 +25,6 @@
 .tsp-frame { position: relative; padding: 0 24px 24px 0; }
 .tsp-frame::before { content: ""; position: absolute; right: 0; bottom: 0; width: calc(100% - 24px); height: calc(100% - 24px); background: #530607; border-radius: 4px; }
 .tsp-photo { position: relative; aspect-ratio: 4 / 5; }
-.tsp-company { position: absolute; left: 0; bottom: 0; background: #a10000; color: #fff; padding: 14px 22px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 1px; }
 .tsp-fly { position: absolute; z-index: 5; pointer-events: none; box-shadow: 0 30px 60px -20px rgba(40,40,40,.45); }
 .tsp-moving { transition: left .65s cubic-bezier(.65,0,.25,1), top .65s cubic-bezier(.65,0,.25,1), width .65s cubic-bezier(.65,0,.25,1), height .65s cubic-bezier(.65,0,.25,1); }
 

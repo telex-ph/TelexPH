@@ -63,7 +63,7 @@ const LogisticsTestimonialBento = () => (
       <Tile
         i={0}
         img="/images/testimonial-proactive.png"
-        alt="SpeedX customer service supervisor speaking in an interview at the TelexPH office"
+        alt="Client customer service supervisor speaking in an interview at the TelexPH office"
         overlay="linear-gradient(180deg, rgba(0,0,0,.05) 25%, rgba(0,0,0,.55) 60%, rgba(0,0,0,.92) 100%)"
         className="md:col-span-5 md:row-span-2 min-h-[460px] flex flex-col justify-between p-6"
       >
@@ -87,8 +87,8 @@ const LogisticsTestimonialBento = () => (
           <div className="mt-5 flex items-center gap-3">
             <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white/60 text-xs font-bold" style={{ backgroundColor: RED }}>JT</span>
             <span>
-              <span className="block text-sm font-bold">Jessica Tang</span>
-              <span className="block text-[11px] text-white/55">Customer Service Supervisor - SpeedX</span>
+              <span className="block text-sm font-bold">Jessica T.</span>
+              <span className="block text-[11px] text-white/55">Customer Service Supervisor, a US last-mile delivery company</span>
             </span>
           </div>
         </div>
@@ -98,7 +98,7 @@ const LogisticsTestimonialBento = () => (
       <Tile
         i={1}
         img="/images/testimonial-rewards.png"
-        alt="SpeedX visitor speaking to TelexPH agents with a microphone during a client visit"
+        alt="Client visitor speaking to TelexPH agents with a microphone during a client visit"
         overlay="linear-gradient(180deg, rgba(20,20,20,.88) 0%, rgba(40,8,8,.75) 55%, rgba(120,0,0,.85) 100%)"
         className="md:col-span-3 min-h-[260px] flex flex-col justify-between p-5"
       >
@@ -115,7 +115,7 @@ const LogisticsTestimonialBento = () => (
       <Tile
         i={2}
         img="/images/testimonial-fast.png"
-        alt="SpeedX visitor with two TelexPH team members in front of the Telex logo"
+        alt="Client visitor with two TelexPH team members in front of the Telex logo"
         overlay="linear-gradient(180deg, rgba(30,30,30,.82), rgba(20,20,20,.9))"
         className="md:col-span-4 min-h-[260px] flex flex-col justify-between p-5"
       >
@@ -133,8 +133,8 @@ const LogisticsTestimonialBento = () => (
       {/* great support */}
       <Tile
         i={3}
-        img="/images/testimonial-support.png"
-        alt="Welcome SpeedX, thank you for visiting us sign at the TelexPH office"
+        img="/images/testimonial-default.webp"
+        alt=""
         overlay="linear-gradient(180deg, rgba(10,30,60,.55) 0%, rgba(10,10,10,.9) 60%, rgba(10,10,10,.97) 100%)"
         className="md:col-span-3 min-h-[260px] flex flex-col justify-end p-5"
       >
@@ -151,7 +151,7 @@ const LogisticsTestimonialBento = () => (
       <Tile
         i={4}
         img="/images/testimonial-cta.png"
-        alt="TelexPH agents gathered for agent training during a SpeedX client visit"
+        alt="TelexPH agents gathered for agent training during a client visit"
         overlay="linear-gradient(160deg, rgba(60,40,35,.92), rgba(40,12,12,.95))"
         className="md:col-span-4 min-h-[260px] flex flex-col justify-center p-6"
       >

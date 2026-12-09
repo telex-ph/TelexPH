@@ -41,23 +41,13 @@ const HighLevelMessage = () => {
   }
       <div className="flex flex-col leading-tight whitespace-nowrap">
         {
-    /* Powered by */
-  }
-        <span
-    className={`text-sm ${FONT_CLASSES.openSansBold}`}
-    style={{ color: COLORS.primary }}
-  >
-          Powered by
-        </span>
-
-        {
-    /* HighLevel Certified Admins */
+    /* HighLevel badge */
   }
         <span
     className={`text-base ${FONT_CLASSES.poppinsBlack}`}
     style={{ color: "#7a0000" }}
   >
-          HighLevel Certified Admins
+          HighLevel Certified Admin on our team
         </span>
 
         {

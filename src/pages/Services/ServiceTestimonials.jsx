@@ -2,7 +2,6 @@ import { useState, useRef, useEffect } from "react";
 import Image from "@/shared/Image";
 import "./ServiceTestimonials.css";
 
-// Add `company` to show the red tag on the photo.
 // No `photo` = default Telex image.
 const testimonials = [
   {
@@ -16,9 +15,8 @@ const testimonials = [
     quote: "I wanted to take a moment to celebrate a milestone with all of you. It’s been one year since we launched our support service, and the success we’ve seen is the result of your dedication. You’ve handled requests, solved issues, and supported applicants through stressful times. Your professionalism and positive spirit truly make the difference."
   },
   {
-    name: "Jessica Tang",
-    role: "Customer Service Supervisor - SpeedX",
-    company: "SpeedX",
+    name: "Jessica T.",
+    role: "Customer Service Supervisor, a US last-mile delivery company",
     photo: "/images/testimonial-proactive.png",
     quote: "That is something it’s very surprising and it’s in a good way again… and that is the right way to reward the agents… to inspire the agents to work harder here."
   }
@@ -106,7 +104,6 @@ function ServiceTestimonials() {
           <div className="tsp-frame">
             <div ref={mainRef} className="tsp-ph tsp-photo">
               <Image src={active.photo || DEFAULT_PHOTO} alt={active.photo ? `${active.name}, ${active.role}` : ""} fill sizes={PHOTO_SIZES} decoding="sync" />
-              {active.company && <div className="tsp-company">{active.company}</div>}
             </div>
           </div>
 

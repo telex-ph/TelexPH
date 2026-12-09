@@ -28,7 +28,7 @@ const RIGHT_FEATURES = [
   {
     id: 4,
     title: "24/7 Support",
-    description: "Round-the-clock service that ensures no downtime for your business.",
+    description: "Backup generator and 4 internet lines at both delivery centers.",
     icon: "shield"
   },
   {
