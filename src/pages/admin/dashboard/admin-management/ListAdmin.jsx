@@ -96,6 +96,8 @@ function ListAdmin() {
     letterSpacing: 0
   });
   const formatDate = (d) => new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  // Accounts that have not logged in since lastLoginAt was added have no value yet.
+  const formatLastLogin = (d) => d ? new Date(d).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }) : "Not recorded";
   const getUserInitials = (admin) => `${admin.firstName?.charAt(0) || ""}${admin.lastName?.charAt(0) || ""}`.toUpperCase();
   const loadAdmins = async () => {
     try {
@@ -604,15 +606,15 @@ function ListAdmin() {
     /* â•â• LIST VIEW â•â• */
   }
             {!initialLoading && filteredAdmins.length > 0 && viewMode === "list" && <>
-                <div style={{ display: "grid", gridTemplateColumns: "2fr 1.2fr 1fr 1.4fr 230px", gap: 16, padding: "11px 24px", background: subtleBg, borderBottom: `1px solid ${borderColor}` }}>
-                  {["Administrator", "Department", "Role", "Contact", "Actions"].map((col, i) => <span key={col} style={{ fontSize: 10, fontWeight: 500, color: textMuted, textAlign: i === 4 ? "right" : "left", fontFamily: "'Poppins', sans-serif", letterSpacing: 0 }}>{col}</span>)}
+                <div style={{ display: "grid", gridTemplateColumns: "2fr 1.2fr 1fr 1.4fr 1.3fr 230px", gap: 16, padding: "11px 24px", background: subtleBg, borderBottom: `1px solid ${borderColor}` }}>
+                  {["Administrator", "Department", "Role", "Contact", "Last login", "Actions"].map((col, i) => <span key={col} style={{ fontSize: 10, fontWeight: 500, color: textMuted, textAlign: i === 5 ? "right" : "left", fontFamily: "'Poppins', sans-serif", letterSpacing: 0 }}>{col}</span>)}
                 </div>
 
                 {currentCards.map((admin, i) => <div
     key={admin._id}
     className="la-row"
     onClick={() => handleView(admin)}
-    style={{ display: "grid", gridTemplateColumns: "2fr 1.2fr 1fr 1.4fr 230px", gap: 16, alignItems: "center", padding: "14px 24px", borderBottom: i < currentCards.length - 1 ? `1px solid ${borderColor}` : "none", transition: "background .15s", cursor: "pointer" }}
+    style={{ display: "grid", gridTemplateColumns: "2fr 1.2fr 1fr 1.4fr 1.3fr 230px", gap: 16, alignItems: "center", padding: "14px 24px", borderBottom: i < currentCards.length - 1 ? `1px solid ${borderColor}` : "none", transition: "background .15s", cursor: "pointer" }}
   >
                     <div style={{ display: "flex", alignItems: "center", gap: 12, minWidth: 0 }}>
                       <div style={{ width: 38, height: 38, borderRadius: 10, background: "var(--admin-accent)", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 12, fontWeight: 600, flexShrink: 0, overflow: "hidden", fontFamily: "'Poppins', sans-serif" }}>
@@ -626,6 +628,7 @@ function ListAdmin() {
                     <div><span style={getDeptBadgeStyle()}>{departmentIcons[admin.department]} {departments[admin.department] || "\u2014"}</span></div>
                     <div><span style={getRoleBadgeStyle(admin.role)}>{roles[admin.role] || "\u2014"}</span></div>
                     <div><p style={{ fontSize: 12, fontWeight: 400, color: textPrimary, margin: 0, fontFamily: "'Poppins', sans-serif", letterSpacing: 0 }}>{admin.contactNumber || "\u2014"}</p></div>
+                    <div><p style={{ fontSize: 12, fontWeight: 400, color: admin.lastLoginAt ? textPrimary : textMuted, margin: 0 }}>{formatLastLogin(admin.lastLoginAt)}</p></div>
                     <div style={{ display: "flex", justifyContent: "flex-end", gap: 6 }} onClick={(e) => e.stopPropagation()}>
                       <button onClick={(e) => {
     e.stopPropagation();
@@ -659,7 +662,8 @@ function ListAdmin() {
                     </div>
                     {[
     { label: "Department", val: `${departmentIcons[admin.department] || ""} ${departments[admin.department] || "\u2014"}` },
-    { label: "Contact", val: admin.contactNumber || "\u2014" }
+    { label: "Contact", val: admin.contactNumber || "\u2014" },
+    { label: "Last login", val: formatLastLogin(admin.lastLoginAt) }
   ].map(({ label, val }) => <div key={label} style={{ display: "grid", gridTemplateColumns: "80px 1fr", borderBottom: `1px solid ${borderColor}` }}>
                         <div style={{ padding: "10px 14px", borderRight: `1px solid ${borderColor}` }}><span style={{ fontSize: 10, fontWeight: 500, color: textMuted, fontFamily: "'Poppins', sans-serif", letterSpacing: 0 }}>{label}</span></div>
                         <div style={{ padding: "10px 14px" }}><span style={{ fontSize: 11, color: textPrimary, fontFamily: "'Poppins', sans-serif", letterSpacing: 0 }}>{val}</span></div>
@@ -793,7 +797,8 @@ function ListAdmin() {
                   {[
     { label: "EMAIL ADDRESS", val: viewingAdmin.email },
     { label: "CONTACT NUMBER", val: viewingAdmin.contactNumber || "\u2014" },
-    { label: "CREATED DATE", val: viewingAdmin.createdAt ? formatDate(viewingAdmin.createdAt) : "\u2014" }
+    { label: "CREATED DATE", val: viewingAdmin.createdAt ? formatDate(viewingAdmin.createdAt) : "\u2014" },
+    { label: "LAST LOGIN", val: formatLastLogin(viewingAdmin.lastLoginAt) }
   ].map(({ label, val }) => <div key={label}>
                       <p style={{ fontSize: 10, fontWeight: 500, color: textMuted, margin: "0 0 4px", fontFamily: "'Poppins', sans-serif", letterSpacing: "0.06em" }}>{label}</p>
                       <p style={{ fontSize: 13, fontWeight: 500, color: textPrimary, margin: 0, fontFamily: "'Poppins', sans-serif", letterSpacing: 0 }}>{val}</p>
