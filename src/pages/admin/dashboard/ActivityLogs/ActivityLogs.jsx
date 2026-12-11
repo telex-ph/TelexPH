@@ -20,7 +20,7 @@ function ActivityLogs() {
   const initialLoading = useInitialLoad(isloading);
   const [error, seterror] = useState(null);
   const availableModules = ["CASESTUDY", "BLOGS", "ACCOUNT_SETTINGS", "AUTH", "ACTIVITY_LOGS"];
-  const actionTypes = ["All", "CREATED", "UPDATED", "DELETED", "ARCHIVED", "RESTORED", "LOGIN", "LOGOUT", "PASSWORD_RESET"];
+  const actionTypes = ["All", "CREATED", "UPDATED", "DELETED", "ARCHIVED", "RESTORED", "LOGIN", "LOGIN_FAILED", "LOGOUT", "PASSWORD_RESET"];
   const pageBg = "var(--admin-bg)";
   const cardBg = "var(--admin-surface)";
   const subtleBg = "var(--admin-bg-soft)";
@@ -104,7 +104,9 @@ function ActivityLogs() {
   };
   const getActionDescription = (log) => {
     const { action, module } = log;
-    if (action === "LOGIN") return "User logged into the system";
+    const accountLabel = { admin: "Admin", client: "Client", va: "VA" }[log.details?.accountType] || "User";
+    if (action === "LOGIN") return `${accountLabel} logged into the system`;
+    if (action === "LOGIN_FAILED") return `Failed sign-in (${accountLabel})${log.details?.reason ? `: ${log.details.reason}` : ""}`;
     if (action === "LOGOUT") return "User logged out of the system";
     if (action === "PASSWORD_RESET") return "Password reset with an email code";
     if (module === "ACTIVITY_LOGS" && action === "DELETED") return `Old activity logs deleted (${log.details?.deletedCount ?? 0})`;
@@ -131,7 +133,7 @@ function ActivityLogs() {
   };
   const getAdminName = (log) => log.firstName && log.lastName ? `${log.firstName} ${log.lastName}` : log.admin;
   const getTimestamp = (log) => {
-    if (log.action === "LOGIN" && log.loggedInAt) return log.loggedInAt;
+    if ((log.action === "LOGIN" || log.action === "LOGIN_FAILED") && log.loggedInAt) return log.loggedInAt;
     if (log.action === "LOGOUT" && log.loggedOutAt) return log.loggedOutAt;
     if (log.action === "CREATED" && log.createdAt) return log.createdAt;
     if ((log.action === "UPDATED" || log.action === "PASSWORD_RESET") && log.updatedAt) return log.updatedAt;
@@ -148,7 +150,8 @@ function ActivityLogs() {
       ARCHIVED: { bg: "#B45309", color: "#fff" },
       RESTORED: { bg: "#0891B2", color: "#fff" },
       LOGIN: { bg: "#4B0082", color: "#fff" },
-      LOGOUT: { bg: "#996633", color: "#fff" }
+      LOGOUT: { bg: "#996633", color: "#fff" },
+      LOGIN_FAILED: { bg: "var(--admin-danger)", color: "var(--admin-text-on-accent)" }
     };
     const s = map[action] || { bg: "#6b7280", color: "#fff" };
     return { background: s.bg, color: s.color, padding: "3px 12px", borderRadius: 20, fontSize: 10, fontWeight: 500, display: "inline-block", whiteSpace: "nowrap", fontFamily: "'Poppins', sans-serif", letterSpacing: 0 };
