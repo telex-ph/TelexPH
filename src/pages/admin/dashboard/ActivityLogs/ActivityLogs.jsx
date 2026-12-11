@@ -19,8 +19,8 @@ function ActivityLogs() {
   const [isloading, setisloading] = useState(true);
   const initialLoading = useInitialLoad(isloading);
   const [error, seterror] = useState(null);
-  const availableModules = ["CASESTUDY", "BLOGS", "ACCOUNT_SETTINGS", "AUTH"];
-  const actionTypes = ["All", "CREATED", "UPDATED", "DELETED", "ARCHIVED", "RESTORED", "LOGIN", "LOGOUT"];
+  const availableModules = ["CASESTUDY", "BLOGS", "ACCOUNT_SETTINGS", "AUTH", "ACTIVITY_LOGS"];
+  const actionTypes = ["All", "CREATED", "UPDATED", "DELETED", "ARCHIVED", "RESTORED", "LOGIN", "LOGOUT", "PASSWORD_RESET"];
   const pageBg = "var(--admin-bg)";
   const cardBg = "var(--admin-surface)";
   const subtleBg = "var(--admin-bg-soft)";
@@ -85,7 +85,7 @@ function ActivityLogs() {
       return () => clearTimeout(t);
     }
   }, [error]);
-  const formatAction = (action) => action.charAt(0).toUpperCase() + action.slice(1).toLowerCase();
+  const formatAction = (action) => action.charAt(0).toUpperCase() + action.slice(1).toLowerCase().replace(/_/g, " ");
   const formatModuleName = (module) => {
     switch (module) {
       case "CASESTUDY":
@@ -96,6 +96,8 @@ function ActivityLogs() {
         return "Account Settings";
       case "AUTH":
         return "Authentication";
+      case "ACTIVITY_LOGS":
+        return "Activity Logs";
       default:
         return module;
     }
@@ -104,6 +106,8 @@ function ActivityLogs() {
     const { action, module } = log;
     if (action === "LOGIN") return "User logged into the system";
     if (action === "LOGOUT") return "User logged out of the system";
+    if (action === "PASSWORD_RESET") return "Password reset with an email code";
+    if (module === "ACTIVITY_LOGS" && action === "DELETED") return `Old activity logs deleted (${log.details?.deletedCount ?? 0})`;
     if (module === "ACCOUNT_SETTINGS") {
       if (action === "CREATED") return "New admin account created";
       if (action === "UPDATED") return log.details?.action === "Password Changed" ? "Admin password changed" : "Admin account details updated";
@@ -130,7 +134,7 @@ function ActivityLogs() {
     if (log.action === "LOGIN" && log.loggedInAt) return log.loggedInAt;
     if (log.action === "LOGOUT" && log.loggedOutAt) return log.loggedOutAt;
     if (log.action === "CREATED" && log.createdAt) return log.createdAt;
-    if (log.action === "UPDATED" && log.updatedAt) return log.updatedAt;
+    if ((log.action === "UPDATED" || log.action === "PASSWORD_RESET") && log.updatedAt) return log.updatedAt;
     if (log.action === "DELETED" && log.deletedAt) return log.deletedAt;
     if (log.action === "ARCHIVED" && log.archivedAt) return log.archivedAt;
     if (log.action === "RESTORED" && log.restoredAt) return log.restoredAt;
