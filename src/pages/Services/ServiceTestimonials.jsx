@@ -18,6 +18,7 @@ const testimonials = [
     name: "Jessica T.",
     role: "Customer Service Supervisor, a US last-mile delivery company",
     photo: "/images/testimonial-proactive.png",
+    alt: "Customer service supervisor speaking in an interview at the Telex office",
     quote: "That is something it’s very surprising and it’s in a good way again… and that is the right way to reward the agents… to inspire the agents to work harder here."
   }
 ];
@@ -25,6 +26,7 @@ const testimonials = [
 const total = testimonials.length;
 const pad = (n) => String(n).padStart(2, "0");
 const DEFAULT_PHOTO = "/images/testimonial-default.webp";
+const DEFAULT_ALT = "Telex logo on a dark red background";
 // Same `sizes` on the main and flying photo so both use one downloaded file
 const PHOTO_SIZES = "(max-width: 860px) 100vw, 480px";
 
@@ -103,7 +105,7 @@ function ServiceTestimonials() {
         <div className="tsp-spot">
           <div className="tsp-frame">
             <div ref={mainRef} className="tsp-ph tsp-photo">
-              <Image src={active.photo || DEFAULT_PHOTO} alt={active.photo ? `${active.name}, ${active.role}` : ""} fill sizes={PHOTO_SIZES} decoding="sync" />
+              <Image src={active.photo || DEFAULT_PHOTO} alt={active.alt || DEFAULT_ALT} fill sizes={PHOTO_SIZES} decoding="sync" />
             </div>
           </div>
 
@@ -151,7 +153,7 @@ function ServiceTestimonials() {
                 <div ref={(el) => {
     thumbRefs.current[i] = el;
   }} className="tsp-ph tsp-avatar">
-                  <Image src={t.photo || DEFAULT_PHOTO} alt="" fill sizes="76px" style={t.photo && { objectPosition: "top" }} />
+                  <Image src={t.photo || DEFAULT_PHOTO} alt={t.alt || DEFAULT_ALT} fill sizes="76px" style={t.photo && { objectPosition: "top" }} />
                 </div>
                 <div className="tsp-meta">
                   <span className="tsp-num">{pad(i + 1)}</span>
