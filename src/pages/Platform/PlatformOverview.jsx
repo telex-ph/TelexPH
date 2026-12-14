@@ -1564,9 +1564,9 @@ const VERT_ROWS = [
   { num: "01", name: "Kitchen", desc: "Cookware, appliances, and kitchen accessories built for modern households.", img: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&h=400&fit=crop", chips: ["Akicon", "Airmsen", "Mr.BBQ"] },
   { num: "02", name: "Electronics", desc: "Powerbanks, smart lighting, security cameras, and e-cigarette tech.", img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&h=400&fit=crop", chips: ["BaseUs", "E-cigarette device brand", "GOVEE", "Ezviz"] },
   { num: "03", name: "Fashion Retail", desc: "Fashion brands spanning bridal couture and performance athleisure.", img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=400&fit=crop", chips: ["Azazie", "Baleaf"] },
-  { num: "04", name: "Home & Ergonomics", desc: "Ergonomic furniture and home wellness products designed for productivity.", img: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&h=400&fit=crop", chips: ["Flexispot", "BESTOi"] },
+  { num: "04", name: "Home & Ergonomics", desc: "Ergonomic furniture and home wellness products designed for productivity.", img: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&h=400&fit=crop", chips: ["US ergonomic furniture brand", "BESTOi"] },
   { num: "05", name: "Medical & Healthcare", desc: "Healthcare devices and medical imaging solutions for clinical professionals.", img: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&h=400&fit=crop", chips: ["Mindray", "Coslus"] },
-  { num: "06", name: "Automotive", desc: "Auto parts, car accessories, and child safety products for drivers.", img: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=600&h=400&fit=crop", chips: ["Fridayparts", "Diono"] },
+  { num: "06", name: "Automotive", desc: "Auto parts, car accessories, and child safety products for drivers.", img: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=600&h=400&fit=crop", chips: ["Fridayparts", "Baby and kids gear brand"] },
   { num: "07", name: "Travel & Gov't", desc: "Travel documentation and government service solutions for global citizens.", img: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=600&h=400&fit=crop", chips: ["CGI-Visa", "Jettzy"] },
   { num: "08", name: "Logistics", desc: "End-to-end logistics management and live shipment tracking platforms.", img: "https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=600&h=400&fit=crop", chips: ["GOFO"] },
   { num: "09", name: "Software", desc: "Consumer and professional software including PC optimization and security tools.", img: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&h=400&fit=crop", chips: ["Avanquest"] },
@@ -1578,7 +1578,7 @@ const DIR_CARDS = [
   { ind: "electronics", avatar: "av-gray", abbr: "EZ", name: "Ezviz", industry: "Security Home Cameras", badge: "tech", badgeTxt: "Electronics" },
   { ind: "medical", avatar: "av-teal", abbr: "MN", name: "Mindray", industry: "Medical Imaging Needs", badge: "health", badgeTxt: "Medical" },
   { ind: "specialty", avatar: "av-dark", abbr: "JD", name: "Jadens", industry: "Thermal Label Printers", badge: "retail", badgeTxt: "Specialty" },
-  { ind: "home", avatar: "", abbr: "FX", name: "Flexispot", industry: "Ergonomic Furniture & Home", badge: "commerce", badgeTxt: "Home & Ergo" },
+  { ind: "home", avatar: "", abbr: "EF", name: "US ergonomic furniture brand", industry: "Ergonomic Furniture & Home", badge: "commerce", badgeTxt: "Home & Ergo" },
   { ind: "electronics", avatar: "av-dark", abbr: "BU", name: "BaseUs", industry: "Powerbanks, Chargers & Cables", badge: "tech", badgeTxt: "Electronics" },
   { ind: "home", avatar: "av-gray", abbr: "BE", name: "BESTOi", industry: "Home Ergonomics", badge: "commerce", badgeTxt: "Home & Ergo" },
   { ind: "logistics", avatar: "av-amber", abbr: "GF", name: "GOFO", industry: "Logistics, Tracking & Deliveries", badge: "logistic", badgeTxt: "Logistics" },
@@ -1594,7 +1594,7 @@ const DIR_CARDS = [
   { ind: "medical", avatar: "av-teal", abbr: "CS", name: "Coslus", industry: "Healthcare and Medical Devices", badge: "health", badgeTxt: "Medical" },
   { ind: "automotive", avatar: "av-dark", abbr: "FP", name: "Fridayparts", industry: "Automotive", badge: "commerce", badgeTxt: "Automotive" },
   { ind: "kitchen", avatar: "", abbr: "AI", name: "Airmsen", industry: "Kitchen Industry", badge: "commerce", badgeTxt: "Kitchen" },
-  { ind: "automotive", avatar: "av-gray", abbr: "DN", name: "Diono", industry: "Carseats Accessories", badge: "commerce", badgeTxt: "Automotive" },
+  { ind: "automotive", avatar: "av-gray", abbr: "BK", name: "Baby and kids gear brand", industry: "Carseats Accessories", badge: "commerce", badgeTxt: "Automotive" },
   { ind: "kitchen", avatar: "", abbr: "MB", name: "Mr.BBQ", industry: "Kitchen Industry", badge: "commerce", badgeTxt: "Kitchen" },
   { ind: "specialty", avatar: "av-rose", abbr: "MO", name: "MasterOnly", industry: "Studio & Speaker Accessories", badge: "retail", badgeTxt: "Specialty" },
   { ind: "travel", avatar: "av-blue", abbr: "JT", name: "Jettzy", industry: "Travel Air Booking", badge: "travel", badgeTxt: "Travel & Gov't" }
@@ -1616,7 +1616,7 @@ const IND_PANELS = {
     { avatar: "av-gray", abbr: "BL", name: "Baleaf", desc: "Performance athleisure and activewear designed for workouts, yoga, and everyday comfort.", tag: "Fashion" }
   ] },
   home: { accounts: [
-    { avatar: "", abbr: "FX", name: "Flexispot", desc: "Standing desks, ergonomic chairs, and height-adjustable workstations for modern offices.", tag: "Home & Ergo" },
+    { avatar: "", abbr: "EF", name: "US ergonomic furniture brand", desc: "Standing desks, ergonomic chairs, and height-adjustable workstations for modern offices.", tag: "Home & Ergo" },
     { avatar: "av-gray", abbr: "BE", name: "BESTOi", desc: "Ergonomic home accessories and wellness products that support comfortable living.", tag: "Home & Ergo" }
   ] },
   medical: { accounts: [
@@ -1625,7 +1625,7 @@ const IND_PANELS = {
   ] },
   automotive: { accounts: [
     { avatar: "av-dark", abbr: "FP", name: "Fridayparts", desc: "OEM and aftermarket replacement parts for heavy machinery and construction equipment.", tag: "Automotive" },
-    { avatar: "av-gray", abbr: "DN", name: "Diono", desc: "Child car seats, boosters, and automotive travel accessories engineered for safety.", tag: "Automotive" }
+    { avatar: "av-gray", abbr: "BK", name: "Baby and kids gear brand", desc: "Child car seats, boosters, and automotive travel accessories engineered for safety.", tag: "Automotive" }
   ] },
   travel: { accounts: [
     { avatar: "av-blue", abbr: "CG", name: "CGI-Visa", desc: "Visa application services, government travel documentation, and consular support solutions.", tag: "Gov't" },
@@ -1714,9 +1714,9 @@ function TabIndustries({ onTabSwitch }) {
     { icon: "\u{1F373}", title: "Kitchen & Home Essentials", brands: "Akicon, Airmsen, Mr.BBQ", desc: "We support kitchen-focused brands ranging from functional home solutions to outdoor cooking systems. These products demand strong visual presentation, accurate specifications, and consistent catalog structure across platforms." },
     { icon: "\u{1F4BB}", title: "Electronics & Smart Devices", brands: "BaseUs, Govee, Ezviz, MasterOnly and an e-cigarette device brand", desc: "From smart lighting and security cameras to power solutions and audio equipment, electronics brands require precision. We ensure accurate technical specs, compatibility data, and optimized listings across multiple marketplaces." },
     { icon: "\u{1F457}", title: "Fashion & Lifestyle Retail", brands: "Azaire, Baleaf", desc: "Fashion operates at speed. We manage product data, variations, and content updates to keep up with trends while maintaining consistency in sizing, visuals, and descriptions." },
-    { icon: "\u{1FA91}", title: "Home, Furniture & Ergonomics", brands: "Flexispot, BESTQi", desc: "This segment focuses on comfort, productivity, and lifestyle upgrades. We handle detailed product attributes such as dimensions, materials, and ergonomic features \u2014 ensuring clarity for both B2B and B2C buyers." },
+    { icon: "\u{1FA91}", title: "Home, Furniture & Ergonomics", brands: "BESTQi and a US ergonomic furniture brand", desc: "This segment focuses on comfort, productivity, and lifestyle upgrades. We handle detailed product attributes such as dimensions, materials, and ergonomic features \u2014 ensuring clarity for both B2B and B2C buyers." },
     { icon: "\u{1F3E5}", title: "Healthcare & Medical Technology", brands: "Mindray, Coslus", desc: "Healthcare products require strict accuracy and compliance. From medical imaging to personal care devices, we manage sensitive product data with precision and reliability." },
-    { icon: "\u{1F697}", title: "Automotive & Mobility", brands: "Fridayparts, Diono, 3KM Ario", desc: "This category includes auto parts, safety accessories, and micromobility solutions. We ensure compatibility accuracy, technical clarity, and proper categorization across platforms." },
+    { icon: "\u{1F697}", title: "Automotive & Mobility", brands: "Fridayparts, 3KM Ario and a baby and kids gear brand", desc: "This category includes auto parts, safety accessories, and micromobility solutions. We ensure compatibility accuracy, technical clarity, and proper categorization across platforms." },
     { icon: "\u2708\uFE0F", title: "Travel, Hospitality & Gov't", brands: "GING, Jetzzy, CGI-Visa", desc: "We support platforms that enable movement \u2014 whether it's booking travel or processing documentation. These services require seamless integration, real-time data handling, and user-focused content." },
     { icon: "\u{1F4E6}", title: "Logistics & Delivery Technology", brands: "GOFO", desc: "Logistics platforms are the backbone of e-commerce. We help maintain structured data and system clarity for tracking, delivery, and operational visibility." },
     { icon: "\u{1F9E0}", title: "Software & Digital Solutions", brands: "Avanquest", desc: "Software products require clear differentiation \u2014 versions, licenses, and features must be accurately presented to avoid confusion and ensure compliance." },
