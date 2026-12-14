@@ -1562,7 +1562,7 @@ const IND_MOSAIC_ITEMS = [
 ];
 const VERT_ROWS = [
   { num: "01", name: "Kitchen", desc: "Cookware, appliances, and kitchen accessories built for modern households.", img: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&h=400&fit=crop", chips: ["Akicon", "Airmsen", "Mr.BBQ"] },
-  { num: "02", name: "Electronics", desc: "Powerbanks, smart lighting, security cameras, and e-cigarette tech.", img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&h=400&fit=crop", chips: ["BaseUs", "Geekvape", "GOVEE", "Ezviz"] },
+  { num: "02", name: "Electronics", desc: "Powerbanks, smart lighting, security cameras, and e-cigarette tech.", img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&h=400&fit=crop", chips: ["BaseUs", "E-cigarette device brand", "GOVEE", "Ezviz"] },
   { num: "03", name: "Fashion Retail", desc: "Fashion brands spanning bridal couture and performance athleisure.", img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=400&fit=crop", chips: ["Azazie", "Baleaf"] },
   { num: "04", name: "Home & Ergonomics", desc: "Ergonomic furniture and home wellness products designed for productivity.", img: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&h=400&fit=crop", chips: ["Flexispot", "BESTOi"] },
   { num: "05", name: "Medical & Healthcare", desc: "Healthcare devices and medical imaging solutions for clinical professionals.", img: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&h=400&fit=crop", chips: ["Mindray", "Coslus"] },
@@ -1583,7 +1583,7 @@ const DIR_CARDS = [
   { ind: "home", avatar: "av-gray", abbr: "BE", name: "BESTOi", industry: "Home Ergonomics", badge: "commerce", badgeTxt: "Home & Ergo" },
   { ind: "logistics", avatar: "av-amber", abbr: "GF", name: "GOFO", industry: "Logistics, Tracking & Deliveries", badge: "logistic", badgeTxt: "Logistics" },
   { ind: "electronics", avatar: "av-dark", abbr: "GV", name: "GOVEE", industry: "Outdoor Lights", badge: "tech", badgeTxt: "Electronics" },
-  { ind: "electronics", avatar: "av-gray", abbr: "GK", name: "Geekvape", industry: "Electronic E-Cigarettes", badge: "tech", badgeTxt: "Electronics" },
+  { ind: "electronics", avatar: "av-gray", abbr: "EC", name: "E-cigarette device brand", industry: "Electronic E-Cigarettes", badge: "tech", badgeTxt: "Electronics" },
   { ind: "travel", avatar: "av-blue", abbr: "CG", name: "CGI-Visa", industry: "Govt Services / Travel Docs", badge: "travel", badgeTxt: "Travel & Gov't" },
   { ind: "fashion", avatar: "", abbr: "AZ", name: "Azazie", industry: "Fashion Retail", badge: "retail", badgeTxt: "Fashion" },
   { ind: "specialty", avatar: "av-dark", abbr: "3K", name: "3KM Ario", industry: "Micromobility / Transport Tech", badge: "retail", badgeTxt: "Specialty" },
@@ -1607,7 +1607,7 @@ const IND_PANELS = {
   ] },
   electronics: { accounts: [
     { avatar: "av-dark", abbr: "BU", name: "BaseUs", desc: "Powerbanks, chargers, and cables engineered for fast, reliable charging.", tag: "Electronics" },
-    { avatar: "av-gray", abbr: "GK", name: "Geekvape", desc: "Advanced electronic cigarette devices and vaping accessories for adult consumers.", tag: "Electronics" },
+    { avatar: "av-gray", abbr: "EC", name: "E-cigarette device brand", desc: "Advanced electronic cigarette devices and vaping accessories for adult consumers.", tag: "Electronics" },
     { avatar: "av-dark", abbr: "GV", name: "GOVEE", desc: "Smart outdoor and ambient lighting solutions powered by app control and AI.", tag: "Electronics" },
     { avatar: "av-gray", abbr: "EZ", name: "Ezviz", desc: "Home security cameras and smart surveillance systems for residential use.", tag: "Electronics" }
   ] },
@@ -1712,7 +1712,7 @@ function TabIndustries({ onTabSwitch }) {
   ];
   const INDUSTRY_SEGMENTS = [
     { icon: "\u{1F373}", title: "Kitchen & Home Essentials", brands: "Akicon, Airmsen, Mr.BBQ", desc: "We support kitchen-focused brands ranging from functional home solutions to outdoor cooking systems. These products demand strong visual presentation, accurate specifications, and consistent catalog structure across platforms." },
-    { icon: "\u{1F4BB}", title: "Electronics & Smart Devices", brands: "BaseUs, Govee, Ezviz, Geekvape, MasterOnly", desc: "From smart lighting and security cameras to power solutions and audio equipment, electronics brands require precision. We ensure accurate technical specs, compatibility data, and optimized listings across multiple marketplaces." },
+    { icon: "\u{1F4BB}", title: "Electronics & Smart Devices", brands: "BaseUs, Govee, Ezviz, MasterOnly and an e-cigarette device brand", desc: "From smart lighting and security cameras to power solutions and audio equipment, electronics brands require precision. We ensure accurate technical specs, compatibility data, and optimized listings across multiple marketplaces." },
     { icon: "\u{1F457}", title: "Fashion & Lifestyle Retail", brands: "Azaire, Baleaf", desc: "Fashion operates at speed. We manage product data, variations, and content updates to keep up with trends while maintaining consistency in sizing, visuals, and descriptions." },
     { icon: "\u{1FA91}", title: "Home, Furniture & Ergonomics", brands: "Flexispot, BESTQi", desc: "This segment focuses on comfort, productivity, and lifestyle upgrades. We handle detailed product attributes such as dimensions, materials, and ergonomic features \u2014 ensuring clarity for both B2B and B2C buyers." },
     { icon: "\u{1F3E5}", title: "Healthcare & Medical Technology", brands: "Mindray, Coslus", desc: "Healthcare products require strict accuracy and compliance. From medical imaging to personal care devices, we manage sensitive product data with precision and reliability." },
