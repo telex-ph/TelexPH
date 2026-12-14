@@ -80,7 +80,7 @@ const IMAGE_MAP = {
   "white-label": "/images/services6.webp"
 };
 const SERVICE_META = {
-  "ai-builder": { tag: "AI", detail1: "AI Powered", detail2: "Custom Models", detail3: "Fast Setup", blurb: "Build intelligent AI-powered tools tailored to your business with zero technical experience required." },
+  "ai-builder": { tag: "AI", detail1: "AI + Human", detail2: "Custom Models", detail3: "Fast Setup", blurb: "We set up AI agents, workflow automation and reporting for your team. Our trained agents handle the rest." },
   "automation": { tag: "Automation", detail1: "Workflow", detail2: "No-Code", detail3: "24/7 Active", blurb: "Automate repetitive tasks and workflows so your team can focus on what truly matters." },
   "booking-appointment": { tag: "Scheduling", detail1: "Scheduling", detail2: "Reminders", detail3: "Multi-Channel", blurb: "Let clients book appointments seamlessly with automated reminders and calendar sync." },
   "courses-products": { tag: "E-Learning", detail1: "E-Learning", detail2: "Payments", detail3: "Certificates", blurb: "Create and sell online courses or digital products with built-in payment processing." },
