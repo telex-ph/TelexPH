@@ -2,9 +2,10 @@
 import { useState } from "react";
 import LogoutOverlay from "@/components/LogoutOverlay";
 import LogoutConfirmModal from "@/components/LogoutConfirmModal";
+import { getApiBaseUrl } from "@/lib/api-base";
 async function performAdminLogout() {
   try {
-    await fetch(`/api/auth/logout`, {
+    await fetch(`${getApiBaseUrl()}/auth/logout`, {
       method: "POST",
       credentials: "include",
       // Important: includes cookies
