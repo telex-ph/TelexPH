@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { getApiBaseUrl } from "@/lib/api-base";
 import { trackConversion } from "@/lib/track-conversion";
+import { subscribeErrorMessage } from "@/lib/subscribe-error";
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const FooterSubscribe = () => {
   const [email, setEmail] = useState("");
@@ -31,15 +32,12 @@ const FooterSubscribe = () => {
         setMessage("Thanks! You're subscribed.");
         return;
       }
-      if (res.status === 400) {
-        const data = await res.json().catch(() => null);
-        setStatus("error");
-        setMessage(data?.error ?? "A valid email is required.");
-        return;
+      const data = await res.json().catch(() => null);
+      if (res.status !== 400 && res.status !== 429) {
+        console.error("[newsletter] unexpected response", res.status, data);
       }
-      console.error("[newsletter] unexpected response", res.status, await res.text().catch(() => ""));
       setStatus("error");
-      setMessage("Something went wrong. Please try again.");
+      setMessage(subscribeErrorMessage(res.status, data));
     } catch (err) {
       console.error("[newsletter] request failed", err);
       setStatus("error");
