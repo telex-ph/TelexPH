@@ -350,7 +350,7 @@ function ClientDashboardLayout() {
     setConfirmLogout(false);
     setLoggingOut(true);
     try {
-      await fetch(`/api/auth/logout`, { method: "POST", credentials: "include" });
+      await fetch(`${API_BASE}/auth/logout`,{ method: "POST", credentials: "include" });
     } catch {
     } finally {
       setClientInfo(null);

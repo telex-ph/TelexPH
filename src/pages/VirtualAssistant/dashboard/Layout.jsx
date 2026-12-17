@@ -399,7 +399,7 @@ function VADashboardLayout() {
     setConfirmLogout(false);
     setLoggingOut(true);
     try {
-      await fetch(`/api/auth/va/logout`, { method: "POST", credentials: "include" });
+      await fetch(`${API_BASE}/auth/va/logout`,{ method: "POST", credentials: "include" });
     } catch {
     } finally {
       setClientInfo(null);
