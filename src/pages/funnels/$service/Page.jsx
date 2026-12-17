@@ -1,6 +1,6 @@
 
-import { useEffect } from "react";
 import { useRouter, useParams } from "next/navigation";
+import { trackConversion } from "@/lib/track-conversion";
 const SERVICE_CONFIGS = {
   "ai-builder": {
     name: "AI Builder",
@@ -390,47 +390,10 @@ function FunnelPage() {
   const params = useParams();
   const serviceId = params.service;
   const config = SERVICE_CONFIGS[serviceId];
-  useEffect(() => {
-    if (serviceId && config) {
-      const trackFunnelView = async () => {
-        try {
-          await fetch("/api/page-views/track", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              url: window.location.href,
-              sessionId: sessionStorage.getItem("sessionId") || `funnel_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
-              userAgent: navigator.userAgent,
-              referrer: document.referrer,
-              isConversion: false,
-              funnelName: config.name
-            })
-          });
-        } catch (error) {
-          console.log("Funnel tracking error:", error);
-        }
-      };
-      trackFunnelView();
-    }
-  }, [serviceId, config]);
-  const handleFormSubmit = async (e) => {
+  // Views tracked elsewhere
+  const handleFormSubmit = (e) => {
     e.preventDefault();
-    try {
-      await fetch("/api/page-views/track", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          url: window.location.href,
-          sessionId: sessionStorage.getItem("sessionId") || `funnel_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
-          userAgent: navigator.userAgent,
-          referrer: document.referrer,
-          isConversion: true,
-          funnelName: config.name
-        })
-      });
-    } catch (error) {
-      console.log("Conversion tracking error:", error);
-    }
+    trackConversion("Funnel audit request", e.currentTarget.querySelector('input[type="email"]')?.value);
     alert(`Thank you for your interest in ${config.name}! We'll contact you soon for your free audit.`);
   };
   if (!config) {
