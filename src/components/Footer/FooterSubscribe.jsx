@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { ArrowRight } from "lucide-react";
 import { getApiBaseUrl } from "@/lib/api-base";
 import { trackConversion } from "@/lib/track-conversion";
 import { subscribeErrorMessage } from "@/lib/subscribe-error";
@@ -45,8 +46,8 @@ const FooterSubscribe = () => {
     }
   };
   return <div>
-      <div className="mb-4">
-        <h3 className="font-poppins-black mb-2 text-base text-white">Subscribe Now</h3>
+      <div className="mb-6">
+        <h3 className="font-poppins font-semibold mb-2 text-base text-white uppercase">Subscribe Now</h3>
         <div className="w-12 h-1 bg-[#a10000]" />
       </div>
 
@@ -61,18 +62,18 @@ const FooterSubscribe = () => {
     value={email}
     onChange={(e) => setEmail(e.target.value)}
     disabled={isLoading}
-    className="px-3 py-1.5 sm:py-2 w-full bg-transparent text-xs sm:text-sm focus:outline-none disabled:opacity-60"
+    className="px-3 py-3 sm:py-3.5 w-full bg-transparent text-sm focus:outline-none disabled:opacity-60"
   />
         <button
     type="submit"
     disabled={isLoading}
     aria-label="Subscribe"
-    className="bg-[#a10000] px-4 text-sm disabled:opacity-60"
+    className="grid place-items-center bg-[#a10000] px-3.5 text-white transition-colors hover:bg-[#850000] disabled:opacity-60"
   >
           {isLoading ? <span
     aria-hidden="true"
     className="inline-block w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin"
-  /> : "\u2192"}
+  /> : <ArrowRight size={18} aria-hidden="true" />}
         </button>
       </form>
 

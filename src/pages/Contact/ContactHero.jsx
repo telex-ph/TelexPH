@@ -8,14 +8,14 @@ import {
 } from "@/constant/styles";
 function LocationHero() {
   return <section
-    className="relative pt-40 pb-16 overflow-hidden"
+    className="pt-28 lg:pt-32 pb-12 overflow-hidden"
     style={{ backgroundColor: COLORS.white }}
   >
       <div
-    className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-[85%]
-                   text-[5rem] md:text-[7rem] lg:text-[8rem]
+    aria-hidden="true"
+    className="text-center text-[13vw] md:text-[7rem] lg:text-[8rem]
                    opacity-15 select-none pointer-events-none
-                   leading-none z-0 whitespace-nowrap"
+                   leading-none whitespace-nowrap -mb-[4vw] md:-mb-10"
     style={{
       fontFamily: TYPOGRAPHY.heading.fontFamily,
       fontWeight: TYPOGRAPHY.heading.fontWeight
@@ -45,15 +45,16 @@ function LocationHero() {
             Contact TelexPH About a Dedicated Support Team
           </h1>
           <p
-    className="text-md md:text-lg max-w-xl mx-auto mb-8"
+    className="text-base md:text-lg max-w-xl mx-auto mb-6"
     style={{
       fontFamily: FONTS.rubik,
       color: getColorWithOpacity("dark", 0.7)
     }}
-  />
-          Let's Start a Conversation! Whether you have questions about our
-          services or want to explore partnership opportunities, our team is
-          here to help. Feel free to visit our office or get in touch with us.
+  >
+            Have a question about our services, or want to explore a
+            partnership? Our team can help with your outsourcing and staffing
+            needs. Send us a message, call, or visit our office.
+          </p>
           <div
     className="text-sm"
     style={{
@@ -72,7 +73,7 @@ function LocationHero() {
               Home
             </Link>
             <span className="mx-2">&gt;&gt;</span>
-            <span style={{ color: COLORS.primary }}>Location</span>
+            <span style={{ color: COLORS.primary }}>Contact</span>
           </div>
         </div>
       </div>

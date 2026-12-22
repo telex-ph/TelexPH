@@ -232,7 +232,7 @@ function JobDetailPanel({ jobKey }) {
         <div className="w-full text-left pt-10 pb-10">
           <div className="mb-4">
             <span
-    className="px-5 py-1.5 rounded-full text-white text-[10px] font-bold tracking-[0.2em] uppercase"
+    className="px-5 py-1.5 rounded-full text-white text-[11px] font-bold tracking-[0.2em] uppercase"
     style={{ backgroundColor: "#800000" }}
   >
               {job.department}

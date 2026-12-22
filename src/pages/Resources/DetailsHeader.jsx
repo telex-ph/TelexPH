@@ -135,7 +135,7 @@ function DetailsHeader() {
     style={{
       fontFamily: FONTS.openSans,
       fontWeight: FONT_WEIGHTS.bold,
-      fontSize: "10px",
+      fontSize: "11px",
       textTransform: "uppercase",
       color: getColorWithOpacity("dark", 0.7)
     }}
@@ -191,7 +191,7 @@ function DetailsHeader() {
             <div className="flex items-center gap-2 mb-3 print:hidden">
               <span className="w-4 h-[1px]" style={{ background: "#A10000" }} />
               <span
-    className="text-[10px] md:text-[14px]"
+    className="text-[11px] md:text-[14px]"
     style={{
       fontFamily: FONTS.openSans,
       fontWeight: FONT_WEIGHTS.bold,

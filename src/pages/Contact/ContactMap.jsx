@@ -54,7 +54,7 @@ const ContactMap = () => {
           href={DIRECTIONS_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="group flex flex-1 items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold text-white shadow-[0_10px_24px_-10px_rgba(161,0,0,.8)] transition-all hover:-translate-y-0.5 hover:brightness-110"
+          className="group flex flex-1 items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold text-white shadow-[0_10px_24px_-10px_rgba(161,0,0,.8)] transition hover:brightness-110"
           style={{ background: `linear-gradient(135deg, ${COLORS.primary}, #6e0000)`, fontFamily: FONTS.poppins }}
         >
           <Navigation className="h-4 w-4" /> Get Directions

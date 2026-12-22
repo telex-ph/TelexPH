@@ -24,7 +24,7 @@ const OfficeLocationHeader = () => {
       fontWeight: FONT_WEIGHTS.bold
     }}
   >
-              — OUR OFFICES
+              — OUR OFFICE
             </span>
           </div>
 
@@ -33,16 +33,14 @@ const OfficeLocationHeader = () => {
     style={{ color: SEMANTIC_COLORS.text.primary }}
   >
             Visit Our{" "}
-            <span style={{ color: COLORS.primary }}>Office Locations</span>
+            <span style={{ color: COLORS.primary }}>Office</span>
           </h2>
 
           <p
     className={`${FONT_CLASSES.rubikRegular} text-lg text-gray-600 mt-3 max-w-2xl mx-auto md:mx-0`}
     style={{ fontFamily: FONTS.rubik }}
   >
-            Find us at our key offices across the region. Get in touch with our
-            experts and experience seamless logistics solutions built for your
-            needs.
+            Find us in Guimba, Nueva Ecija, or reach our team by phone or email.
           </p>
         </div>
 

@@ -26,6 +26,12 @@ body {
    COLOR VARIABLES & BASE TYPOGRAPHY
 ----------------------------------------------------------- */
 @layer base {
+  /* Tailwind 4 leaves buttons on the arrow cursor */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
   :root {
     /* Font variables — previously injected by next/font/google,
        now backed by the <link> in index.html */

@@ -133,9 +133,9 @@ function ApplyPage() {
             <div className="pt-8 flex justify-center">
               <button
     type="submit"
-    className="group flex items-center gap-4 bg-[#800000] text-white px-24 py-5 rounded-2xl shadow-xl hover:bg-[#a10000] transition-all duration-300 active:scale-95"
+    className="group flex items-center gap-4 bg-[#800000] text-white px-8 sm:px-24 py-5 rounded-2xl shadow-xl hover:bg-[#a10000] transition-all duration-300 active:scale-95"
   >
-                <span className="text-[15px] font-extrabold uppercase tracking-[0.2em]">SUBMIT APPLICATION</span>
+                <span className="text-sm sm:text-[15px] font-extrabold uppercase tracking-[0.1em] sm:tracking-[0.2em]">SUBMIT APPLICATION</span>
                 <Send size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
               </button>
             </div>

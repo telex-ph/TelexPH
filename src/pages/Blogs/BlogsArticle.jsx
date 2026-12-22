@@ -193,7 +193,7 @@ function BlogsArticle({ post, onBack, onArticleClick, allBlogs }) {
       <section className="w-full bg-white overflow-hidden pt-36 md:pt-44 pb-6 md:pb-8 print:pt-8 print:pb-2">
         <div className="max-w-screen-xl mx-auto px-6 md:px-16">
           <div className="flex flex-col-reverse md:flex-row md:items-center justify-between gap-4 mb-6 md:mb-8 print:mb-4">
-            <nav className="flex flex-wrap items-center gap-1 print:hidden" style={{ fontFamily: FONTS.openSans, fontWeight: FONT_WEIGHTS.bold, fontSize: "10px", textTransform: "uppercase", color: "rgba(0,0,0,0.7)" }}>
+            <nav className="flex flex-wrap items-center gap-1 print:hidden" style={{ fontFamily: FONTS.openSans, fontWeight: FONT_WEIGHTS.bold, fontSize: "11px", textTransform: "uppercase", color: "rgba(0,0,0,0.7)" }}>
               <button onClick={onBack} className="transition-colors hover:text-[#a10000]" style={{ textTransform: "uppercase" }}>Home</button>
               <span className="mx-1 opacity-50">&gt;&gt;</span>
               <button onClick={onBack} className="transition-colors hover:text-[#a10000]" style={{ textTransform: "uppercase" }}>Resources</button>
@@ -213,7 +213,7 @@ function BlogsArticle({ post, onBack, onArticleClick, allBlogs }) {
           <div className="max-w-3xl">
             <div className="flex items-center gap-2 mb-3">
               <span className="w-4 h-[1px]" style={{ background: T.primary }} />
-              <span className="text-[10px] md:text-[14px]" style={{ fontFamily: FONTS.openSans, fontWeight: FONT_WEIGHTS.bold, color: T.primary, letterSpacing: "0.04em", textTransform: "uppercase" }}>
+              <span className="text-[11px] md:text-[14px]" style={{ fontFamily: FONTS.openSans, fontWeight: FONT_WEIGHTS.bold, color: T.primary, letterSpacing: "0.04em", textTransform: "uppercase" }}>
                 {post.mainCategory || "Blogs"}{post.subcategory ? ` · ${post.subcategory}` : ""}
               </span>
             </div>
@@ -339,7 +339,7 @@ function BlogsArticle({ post, onBack, onArticleClick, allBlogs }) {
                     <div className="relative h-[150px] w-full overflow-hidden">
                       <img src={item.picture} alt={item.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                       <div className="absolute top-3 left-3 flex gap-2">
-                        <span className="bg-white/90 px-2.5 py-1 rounded-full shadow-sm" style={{ fontFamily: FONTS.openSans, fontWeight: FONT_WEIGHTS.bold, fontSize: "10px", letterSpacing: "0.06em", textTransform: "uppercase", color: T.textDark }}>
+                        <span className="bg-white/90 px-2.5 py-1 rounded-full shadow-sm" style={{ fontFamily: FONTS.openSans, fontWeight: FONT_WEIGHTS.bold, fontSize: "11px", letterSpacing: "0.06em", textTransform: "uppercase", color: T.textDark }}>
                           Blogs
                         </span>
                       </div>

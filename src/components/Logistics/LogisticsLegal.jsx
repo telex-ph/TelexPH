@@ -136,8 +136,8 @@ const LogisticsLegal = ({ doc }) => {
             <div className="grid gap-4 md:grid-cols-3">
               {doc.highlights.map((h, i) => (
                 <motion.div key={h.label} initial={reduce ? false : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.08 }}
-                  className="legal-card group rounded-3xl bg-gradient-to-br from-[#1c1c1c] via-[#282828] to-[#5a0a0a] p-6 text-white transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-[#a10000]/25">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#a10000] text-white transition-transform group-hover:rotate-[-6deg]">
+                  className="legal-card group rounded-3xl bg-gradient-to-br from-[#1c1c1c] via-[#282828] to-[#5a0a0a] p-6 text-white">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#a10000] text-white">
                     <ShieldCheck className="h-5 w-5" strokeWidth={1.8} />
                   </span>
                   <h3 className="mt-4 text-2xl font-bold uppercase leading-tight" style={display}>{h.label}</h3>
@@ -154,9 +154,9 @@ const LogisticsLegal = ({ doc }) => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.5 }}
-                className="legal-card group/card relative scroll-mt-[150px] overflow-hidden rounded-3xl bg-[#f3f4f6] p-6 pt-8 md:p-10 md:pt-12 shadow-[0_16px_40px_-20px_rgba(0,0,0,0.25)] transition-shadow hover:shadow-[0_22px_48px_-18px_rgba(161,0,0,0.3)]"
+                className="legal-card group/card relative scroll-mt-[150px] overflow-hidden rounded-3xl bg-[#f3f4f6] p-6 pt-8 md:p-10 md:pt-12 shadow-[0_16px_40px_-20px_rgba(0,0,0,0.25)]"
               >
-                <span aria-hidden className={`absolute inset-x-0 top-0 h-1.5 bg-[#a10000] transition-all duration-300 ${active === s.id ? "opacity-100" : "opacity-70 group-hover/card:opacity-100"}`} />
+                <span aria-hidden className={`absolute inset-x-0 top-0 h-1.5 bg-[#a10000] transition-all duration-300 ${active === s.id ? "opacity-100" : "opacity-70"}`} />
 
                 <div className="relative flex items-center gap-4 md:gap-6">
                   <span className="shrink-0 text-6xl font-bold leading-none text-[#a10000] md:text-8xl" style={display}>

@@ -1,7 +1,6 @@
 
 import { useState, useEffect, useCallback } from "react";
-import FooterLogo from "./FooterLogo";
-import FooterPosts from "./FooterPosts";
+import FooterBrand from "./FooterBrand";
 import FooterLinks from "./FooterLinks";
 import FooterSubscribe from "./FooterSubscribe";
 import FooterBottom from "./FooterBottom";
@@ -30,12 +29,13 @@ const Footer = () => {
       window.removeEventListener("scroll", handleScroll);
     };
   }, [handleScroll]);
-  return <footer className="relative bg-[#282828] text-white pt-20 sm:pt-16 md:pt-16 mt-16 sm:mt-20">
-      <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full z-20">
+  return <footer className="relative text-white mt-16 sm:mt-20">
+      <div className="relative z-20 bg-[linear-gradient(to_bottom,transparent_50%,#282828_50%)]">
         <div className={DEFAULT_MAX_WIDTH_CLASS}>
           <FooterCTA />
         </div>
       </div>
+      <div className="bg-[#282828]">
 
       {
     /* Scroll to Top Button */
@@ -68,7 +68,7 @@ const Footer = () => {
     /* Main Footer Content Grid */
   }
       <div
-    className={`${DEFAULT_MAX_WIDTH_CLASS} grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 py-10 sm:pt-16 sm:pb-14 md:py-20 relative z-10`}
+    className={`${DEFAULT_MAX_WIDTH_CLASS} grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.5fr] gap-8 sm:gap-10 md:gap-12 pt-10 pb-10 sm:pt-10 sm:pb-14 md:pt-12 md:pb-20 relative z-10`}
   >
   
         {
@@ -77,30 +77,28 @@ const Footer = () => {
       <ChatbaseWidget />
       
         {
-    /* Logo + About */
+    /* Brand column */
   }
-        <FooterLogo />
+        <FooterBrand />
 
         {
-    /* Popular Posts */
-  }
-        <FooterPosts />
-
-        {
-    /* Need Help / Contact */
+    /* Link columns */
   }
         <FooterLinks />
 
         {
     /* Subscribe */
   }
-        <FooterSubscribe />
+        <div className="sm:col-span-2 lg:col-span-1">
+          <FooterSubscribe />
+        </div>
       </div>
 
       {
     /* Bottom Bar */
   }
       <FooterBottom />
+      </div>
     </footer>;
 };
 var stdin_default = Footer;

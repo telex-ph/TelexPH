@@ -1080,7 +1080,7 @@ function TabPlatforms({ onTabSwitch }) {
               {
     /* red card */
   }
-              <div className="relative overflow-hidden rounded-2xl p-4 pb-4 md:p-6 md:pb-5 flex flex-col justify-between min-h-[104px] md:min-h-[130px] cursor-pointer transition-transform duration-200 hover:-translate-y-1 hover:scale-[1.02] bg-[#a10000]" style={{ boxShadow: "0 4px 18px rgba(161,0,0,0.20)" }}>
+              <div className="relative overflow-hidden rounded-2xl p-4 pb-4 md:p-6 md:pb-5 flex flex-col justify-between min-h-[104px] md:min-h-[130px] bg-[#a10000]" style={{ boxShadow: "0 4px 18px rgba(161,0,0,0.20)" }}>
                 <div className="absolute bottom-[-10px] right-[-6px] font-[family-name:var(--font-barlow-condensed)] font-black text-[52px] md:text-[72px] leading-none tracking-[-0.04em] pointer-events-none whitespace-nowrap select-none text-white/[0.08]">115+</div>
                 <div className="absolute top-2.5 right-2.5 md:top-3.5 md:right-3.5 w-6 h-6 md:w-7 md:h-7 rounded-full bg-white/15 flex items-center justify-center">
                   <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1.5L7.9 4.4L11 4.85L8.75 7.05L9.3 10.15L6.5 8.65L3.7 10.15L4.25 7.05L2 4.85L5.1 4.4L6.5 1.5Z" fill="white" opacity="0.9" /></svg>
@@ -1091,7 +1091,7 @@ function TabPlatforms({ onTabSwitch }) {
               {
     /* white card */
   }
-              <div className="relative overflow-hidden rounded-2xl p-4 pb-4 md:p-6 md:pb-5 flex flex-col justify-between min-h-[104px] md:min-h-[130px] cursor-pointer transition-transform duration-200 hover:-translate-y-1 hover:scale-[1.02] bg-white" style={{ boxShadow: "0 2px 14px rgba(0,0,0,0.07)" }}>
+              <div className="relative overflow-hidden rounded-2xl p-4 pb-4 md:p-6 md:pb-5 flex flex-col justify-between min-h-[104px] md:min-h-[130px] bg-white" style={{ boxShadow: "0 2px 14px rgba(0,0,0,0.07)" }}>
                 <div className="absolute bottom-[-10px] right-[-6px] font-[family-name:var(--font-barlow-condensed)] font-black text-[52px] md:text-[72px] leading-none tracking-[-0.04em] pointer-events-none whitespace-nowrap select-none text-black/[0.04]">10+</div>
                 <div className="absolute top-2.5 right-2.5 md:top-3.5 md:right-3.5 w-6 h-6 md:w-7 md:h-7 rounded-full flex items-center justify-center bg-[#a10000]/[0.07]">
                   <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="6.5" r="4" stroke="#a10000" strokeWidth="1.5" /><path d="M6.5 4.5v2l1.2 1.2" stroke="#a10000" strokeWidth="1.5" strokeLinecap="round" /></svg>
@@ -1107,7 +1107,7 @@ function TabPlatforms({ onTabSwitch }) {
               {
     /* white card */
   }
-              <div className="relative overflow-hidden rounded-2xl p-4 pb-4 md:p-6 md:pb-5 flex flex-col justify-between min-h-[104px] md:min-h-[130px] cursor-pointer transition-transform duration-200 hover:-translate-y-1 hover:scale-[1.02] bg-white" style={{ boxShadow: "0 2px 14px rgba(0,0,0,0.07)" }}>
+              <div className="relative overflow-hidden rounded-2xl p-4 pb-4 md:p-6 md:pb-5 flex flex-col justify-between min-h-[104px] md:min-h-[130px] bg-white" style={{ boxShadow: "0 2px 14px rgba(0,0,0,0.07)" }}>
                 <div className="absolute bottom-[-10px] right-[-6px] font-[family-name:var(--font-barlow-condensed)] font-black text-[52px] md:text-[72px] leading-none tracking-[-0.04em] pointer-events-none whitespace-nowrap select-none text-black/[0.04]">24</div>
                 <div className="absolute top-2.5 right-2.5 md:top-3.5 md:right-3.5 w-6 h-6 md:w-7 md:h-7 rounded-full flex items-center justify-center bg-[#a10000]/[0.07]">
                   <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="5" r="2.2" stroke="#a10000" strokeWidth="1.4" /><path d="M2.5 11.5c0-2.2 1.8-4 4-4s4 1.8 4 4" stroke="#a10000" strokeWidth="1.4" strokeLinecap="round" /></svg>
@@ -1118,7 +1118,7 @@ function TabPlatforms({ onTabSwitch }) {
               {
     /* pink card */
   }
-              <div className="relative overflow-hidden rounded-2xl p-4 pb-4 md:p-6 md:pb-5 flex flex-col justify-between min-h-[104px] md:min-h-[130px] cursor-pointer transition-transform duration-200 hover:-translate-y-1 hover:scale-[1.02] bg-[#f9eded]" style={{ boxShadow: "0 4px 18px rgba(161,0,0,0.08)" }}>
+              <div className="relative overflow-hidden rounded-2xl p-4 pb-4 md:p-6 md:pb-5 flex flex-col justify-between min-h-[104px] md:min-h-[130px] bg-[#f9eded]" style={{ boxShadow: "0 4px 18px rgba(161,0,0,0.08)" }}>
                 <div className="absolute bottom-[-10px] right-[-6px] font-[family-name:var(--font-barlow-condensed)] font-black text-[52px] md:text-[72px] leading-none tracking-[-0.04em] pointer-events-none whitespace-nowrap select-none text-[#a10000]/10">5★</div>
                 <div className="absolute top-2.5 right-2.5 md:top-3.5 md:right-3.5 w-6 h-6 md:w-7 md:h-7 rounded-full flex items-center justify-center bg-[#a10000]/[0.09]">
                   <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1.5L7.9 4.4L11 4.85L8.75 7.05L9.3 10.15L6.5 8.65L3.7 10.15L4.25 7.05L2 4.85L5.1 4.4L6.5 1.5Z" fill="#a10000" opacity="0.85" /></svg>
@@ -1145,7 +1145,7 @@ function TabPlatforms({ onTabSwitch }) {
             </p>
             <div className="flex items-center gap-4 mt-2">
               <div className="flex-1 h-px bg-[#e0e0e0]" />
-              <span className="font-[family-name:var(--font-open-sans)] text-[11px] text-[#bbb] tracking-[0.04em] whitespace-nowrap">Trusted by brands operating in 24+ countries worldwide.</span>
+              <span className="font-[family-name:var(--font-open-sans)] text-[11px] text-[#bbb] tracking-[0.04em] sm:whitespace-nowrap">Trusted by brands operating in 24+ countries worldwide.</span>
             </div>
           </div>
         </div>
@@ -1207,7 +1207,7 @@ function TabPlatforms({ onTabSwitch }) {
       }}
     >
                         <span>{c === "ALL" ? "All Countries" : `${c} \u2014 ${countryNames[c]}`}</span>
-                        <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${selectedCountry === c ? "bg-[#a10000]/20 text-[#a10000]" : "bg-[#f0f0f0] text-[#888]"}`}>{count}</span>
+                        <span className={`text-[11px] px-2 py-0.5 rounded-full font-bold ${selectedCountry === c ? "bg-[#a10000]/20 text-[#a10000]" : "bg-[#f0f0f0] text-[#888]"}`}>{count}</span>
                       </button>;
   })}
                 </div>}
@@ -1239,7 +1239,7 @@ function TabPlatforms({ onTabSwitch }) {
     { icon: <svg width="24" height="24" viewBox="0 0 28 28" fill="none"><rect x="2" y="6" width="24" height="16" rx="3" stroke="#a10000" strokeWidth="2" /><path d="M9 14h10M14 10v8" stroke="#a10000" strokeWidth="2" strokeLinecap="round" /></svg>, title: "Catalog Operations", text: "From onboarding and content optimization to pricing and inventory management, we handle the full product lifecycle with precision." },
     { icon: <svg width="24" height="24" viewBox="0 0 28 28" fill="none"><path d="M14 3l2.7 5.6 6.3.9-4.6 4.4 1.1 6.1L14 17.1 8.5 20l1.1-6.1L5 9.5l6.3-.9L14 3z" stroke="#a10000" strokeWidth="2" strokeLinejoin="round" /></svg>, title: "Data-Led Growth Strategy", text: "Leverage actionable insights, performance analytics, and continuous optimization to maximize visibility, conversion, and revenue." },
     { icon: <svg width="24" height="24" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="11" stroke="#a10000" strokeWidth="2" /><path d="M10 14a4 4 0 108 0 4 4 0 00-8 0z" stroke="#a10000" strokeWidth="2" /></svg>, title: "Global Reach, Local Expertise", text: "Operate confidently across 24+ countries with region-specific strategies tailored to local marketplaces, languages, and consumer behavior." }
-  ].map((card, i) => <div key={i} className="bg-white rounded-[18px] p-7 border border-[#ebebeb] transition-all duration-200 hover:-translate-y-1 hover:shadow-xl">
+  ].map((card, i) => <div key={i} className="bg-white rounded-[18px] p-7 border border-[#ebebeb]">
                 <div className="flex items-start gap-3.5 mb-3.5">
                   <div className="w-11 h-11 rounded-xl bg-[#a10000]/[0.07] flex items-center justify-center flex-shrink-0">{card.icon}</div>
                   <h3 className="font-[family-name:var(--font-poppins)] font-bold text-[12px] uppercase tracking-[0.03em] text-[#282828] leading-[1.2]">{card.title}</h3>
@@ -1404,7 +1404,7 @@ function TabTools({ onTabSwitch }) {
                 <img src="/images/Tools Logo/mirakl.png" alt="Mirakl" className="w-full h-auto object-contain p-4 md:p-5" />
               </div>
               <div className="p-5 md:p-9 flex flex-col justify-center">
-                <span className="inline-block font-[family-name:var(--font-open-sans)] text-[9px] md:text-[12px] font-bold tracking-[2px] uppercase bg-white/10 text-white/70 px-2.5 py-1 md:px-3 md:py-1 rounded-full mb-2 md:mb-3.5 w-fit">Flagship Backend</span>
+                <span className="inline-block font-[family-name:var(--font-open-sans)] text-[11px] md:text-[12px] font-bold tracking-[2px] uppercase bg-white/10 text-white/70 px-2.5 py-1 md:px-3 md:py-1 rounded-full mb-2 md:mb-3.5 w-fit">Flagship Backend</span>
                 <div className="font-[family-name:var(--font-poppins)] font-bold uppercase text-white leading-[1.1] md:leading-[1.05] mb-1.5 md:mb-3 text-[12px] md:text-[16px]">Mirakl — The Marketplace Operating System</div>
                 <div className="font-[family-name:var(--font-rubik)] text-[11px] md:text-[16px] text-white/55 leading-[1.6] md:leading-[1.7]">Our most-used platform backend. We manage hundreds of thousands of SKUs across Mirakl-powered storefronts in Europe and beyond — from onboarding to live optimization.</div>
               </div>
@@ -1413,7 +1413,7 @@ function TabTools({ onTabSwitch }) {
     { abbr: "AMZ", cls: "bg-[#a10000] text-white", tag: "Global Giant", name: "Amazon Seller Central", desc: "Full catalog operations inside Amazon Seller Central \u2014 listing creation, optimization, A+ content, pricing, and inventory management across multiple marketplaces." },
     { abbr: "WMT", cls: "bg-[#282828] text-white/85", tag: "US Market", name: "Walmart Marketplace", desc: "Direct backend access to Walmart Marketplace \u2014 managing product listings, pricing strategies, and catalog compliance for US-based clients at scale." },
     { abbr: "50+", cls: "bg-[#f0f0f0] text-[#282828]/50", tag: "Full Network", name: "50+ Platform Backends", desc: "From KAUFLAND, OTTO, and Cdiscount in Europe to Temu, Shein, and BestBuy in the US \u2014 our team is trained to operate directly inside every major platform backend." }
-  ].map((card, i) => <div key={i} className={`bg-white rounded-2xl border border-[#e8e8e8] p-7 flex flex-col gap-3.5 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg hover:border-[#a10000]/20`}>
+  ].map((card, i) => <div key={i} className={`bg-white rounded-2xl border border-[#e8e8e8] p-7 flex flex-col gap-3.5`}>
                 <div className={`w-14 h-14 rounded-[14px] flex items-center justify-center font-[family-name:var(--font-barlow-condensed)] font-black text-[20px] tracking-[-0.02em] flex-shrink-0 ${card.cls}`}>{card.abbr}</div>
                 <div>
                   <div className="font-[family-name:var(--font-open-sans)] text-[11px] md:text-[12px] font-bold tracking-[2px] uppercase text-[#a10000] mb-0.5">{card.tag}</div>
@@ -1500,7 +1500,7 @@ function TabTools({ onTabSwitch }) {
     { num: "115+", label: "E-Commerce Platforms", desc: "Active operations across 115+ marketplace backends globally, each with dedicated team members and established SOPs." },
     { num: "24", label: "Countries Served", desc: "Region-specific strategies tailored to local marketplaces, languages, and consumer behavior \u2014 from Europe to Southeast Asia." },
     { num: "2018", label: "Founded", desc: "Hands-on marketplace operations since 2018, refined into a repeatable, scalable system." }
-  ].map((card, i) => <div key={i} className={`bg-white border border-[#ebebeb] rounded-2xl px-8 py-7 transition-all duration-200 hover:border-[#a10000]/25 hover:shadow-lg`} style={{ boxShadow: "0 2px 10px rgba(0,0,0,0.04)" }}>
+  ].map((card, i) => <div key={i} className={`bg-white border border-[#ebebeb] rounded-2xl px-8 py-7`} style={{ boxShadow: "0 2px 10px rgba(0,0,0,0.04)" }}>
                   <div className="font-[family-name:var(--font-barlow-condensed)] font-black text-[40px] md:text-[52px] leading-none tracking-[-0.03em] text-[#a10000]">{card.num}</div>
                   <div className="font-[family-name:var(--font-poppins)] font-bold text-[12px] md:text-[14px] tracking-[2px] uppercase text-[#282828] mt-1.5">{card.label}</div>
                   <div className="font-[family-name:var(--font-rubik)] text-[14px] md:text-[16px] text-[#888] leading-[1.6] mt-2.5">{card.desc}</div>
@@ -1537,7 +1537,7 @@ function TabTools({ onTabSwitch }) {
     { num: "04", title: "Data-Driven Ops", desc: "Looker gives clients real-time visibility into listing performance, errors, and optimization opportunities.", tag: "Analytics" },
     { num: "05", title: "Project Accountability", desc: "Jira ensures every task and escalation is tracked \u2014 nothing falls through the cracks across 100+ simultaneous operations.", tag: "Project Mgmt" },
     { num: "06", title: "Secure Infrastructure", desc: "Nexus and OneDrive provide a reliable backbone for artifact management, file sharing, and team-wide document access.", tag: "Infrastructure" }
-  ].map((card, i) => <div key={i} className={`scroll-anim${i % 3 === 1 ? "-2" : i % 3 === 2 ? "-3" : ""} rounded-2xl p-7 border border-[#ebebeb] bg-[#fafafa] transition-all duration-200 hover:-translate-y-1 hover:shadow-lg hover:border-[#a10000]/20`}>
+  ].map((card, i) => <div key={i} className={`scroll-anim${i % 3 === 1 ? "-2" : i % 3 === 2 ? "-3" : ""} rounded-2xl p-7 border border-[#ebebeb] bg-[#fafafa]`}>
                 <div className="font-[family-name:var(--font-barlow-condensed)] font-black text-[48px] md:text-[64px] leading-none text-[#a10000] mb-3">{card.num}</div>
                 <div className="font-[family-name:var(--font-poppins)] font-bold text-[14px] md:text-[16px] uppercase tracking-[0.04em] text-[#282828] mb-2">{card.title}</div>
                 <div className="font-[family-name:var(--font-rubik)] text-[13px] md:text-[14px] text-[#777] leading-[1.65]">{card.desc}</div>
@@ -1792,7 +1792,7 @@ function TabIndustries({ onTabSwitch }) {
   }
               <div className="absolute bottom-[-18px] left-[32%] z-[10] bg-[#a10000] text-white px-4 py-2.5 md:px-5 md:py-3 rounded-[14px] flex items-center gap-2 md:gap-3 shadow-xl">
                 <span className="font-[family-name:var(--font-open-sans)] font-black text-[20px] md:text-[26px] leading-none">10</span>
-                <span className="font-[family-name:var(--font-rubik)] text-[9px] md:text-[11px] leading-[1.4] opacity-80">Active<br />Industries</span>
+                <span className="font-[family-name:var(--font-rubik)] text-[11px] md:text-[11px] leading-[1.4] opacity-80">Active<br />Industries</span>
               </div>
             </div>
 
@@ -1805,7 +1805,7 @@ function TabIndustries({ onTabSwitch }) {
               <div className="flex gap-5 flex-wrap">
                 {[{ val: "22+", lbl: "Accounts" }, { val: "10", lbl: "Verticals" }, { val: "B2B", lbl: "Model" }].map((s, i) => <div key={i} className="flex flex-col items-start px-4 py-3 md:px-5 md:py-4 rounded-[14px] bg-[#f7f7f7] border border-[#ebebeb] min-w-[70px] md:min-w-[88px]">
                     <span className="font-[family-name:var(--font-open-sans)] font-black text-[24px] md:text-[32px] leading-none text-[#a10000] tracking-[-0.02em]">{s.val}</span>
-                    <span className="font-[family-name:var(--font-open-sans)] text-[9px] md:text-[10px] font-bold tracking-[2px] uppercase text-[#aaa] mt-1">{s.lbl}</span>
+                    <span className="font-[family-name:var(--font-open-sans)] text-[11px] md:text-[11px] font-bold tracking-[2px] uppercase text-[#aaa] mt-1">{s.lbl}</span>
                   </div>)}
               </div>
             </div>
@@ -1836,7 +1836,7 @@ function TabIndustries({ onTabSwitch }) {
             <div className="relative flex-shrink-0 self-end md:self-auto" ref={segFilterRef}>
               <button
     onClick={() => setSegDdOpen((v) => !v)}
-    className={`flex items-center gap-2 md:gap-3 px-4 md:px-6 py-2.5 md:py-3.5 border-2 rounded-xl text-[10px] md:text-[12px] font-bold tracking-[0.07em] uppercase min-w-[160px] md:min-w-[220px] justify-between cursor-pointer transition-all duration-200 font-[family-name:var(--font-open-sans)] whitespace-nowrap
+    className={`flex items-center gap-2 md:gap-3 px-4 md:px-6 py-2.5 md:py-3.5 border-2 rounded-xl text-[11px] md:text-[12px] font-bold tracking-[0.07em] uppercase min-w-[160px] md:min-w-[220px] justify-between cursor-pointer transition-all duration-200 font-[family-name:var(--font-open-sans)] whitespace-nowrap
                   ${segDdOpen ? "bg-[#f0f0f0] text-[#1a1a1a] border-[#1a1a1a]" : "bg-white text-[#1a1a1a] border-[#1a1a1a]/30 hover:border-[#1a1a1a]/60 hover:bg-[#f5f5f5]"}`}
     aria-expanded={segDdOpen}
   >
@@ -1878,7 +1878,7 @@ function TabIndustries({ onTabSwitch }) {
       setAutoSegIdx(0);
       setSegDdOpen(false);
     }}
-    className={`flex items-center justify-between w-full px-[16px] py-[10px] md:px-[22px] md:py-[11px] text-left font-[family-name:var(--font-open-sans)] text-[10px] md:text-[12px] font-bold tracking-[0.06em] uppercase border-l-[3px] cursor-pointer transition-all duration-150 whitespace-nowrap bg-transparent hover:bg-[#f5f5f5] hover:text-[#1a1a1a]
+    className={`flex items-center justify-between w-full px-[16px] py-[10px] md:px-[22px] md:py-[11px] text-left font-[family-name:var(--font-open-sans)] text-[11px] md:text-[12px] font-bold tracking-[0.06em] uppercase border-l-[3px] cursor-pointer transition-all duration-150 whitespace-nowrap bg-transparent hover:bg-[#f5f5f5] hover:text-[#1a1a1a]
                         ${activeSegFilter === opt.key ? "border-l-[#a10000] text-[#1a1a1a] bg-[#a10000]/[0.06]" : "border-l-transparent text-[#555]"}`}
     style={{ borderTop: "none", borderRight: "none", borderBottom: "none" }}
   >
@@ -1948,7 +1948,7 @@ function TabIndustries({ onTabSwitch }) {
                       {
       /* Number badge — top right, glass effect */
     }
-                      <div className="absolute top-4 right-4 z-[3] px-2.5 py-1 md:px-3 md:py-1.5 rounded-full font-[family-name:var(--font-open-sans)] text-[9px] md:text-[11px] font-black tracking-[2px] text-white" style={{ background: "rgba(255,255,255,0.15)", backdropFilter: "blur(8px)", border: "1px solid rgba(255,255,255,0.25)" }}>
+                      <div className="absolute top-4 right-4 z-[3] px-2.5 py-1 md:px-3 md:py-1.5 rounded-full font-[family-name:var(--font-open-sans)] text-[11px] md:text-[11px] font-black tracking-[2px] text-white" style={{ background: "rgba(255,255,255,0.15)", backdropFilter: "blur(8px)", border: "1px solid rgba(255,255,255,0.25)" }}>
                         {`0${i + 1}`.slice(-2)}
                       </div>
                       <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8 z-[2]">
@@ -1984,9 +1984,9 @@ function TabIndustries({ onTabSwitch }) {
                           </p>
                         </div>
                         <div className="pt-4 border-t border-[#f0f0f0]">
-                          <div className="font-[family-name:var(--font-open-sans)] text-[8px] md:text-[9px] font-bold tracking-[2px] uppercase text-[#bbb] mb-3">Partners</div>
+                          <div className="font-[family-name:var(--font-open-sans)] text-[11px] md:text-[11px] font-bold tracking-[2px] uppercase text-[#bbb] mb-3">Partners</div>
                           <div className="flex flex-wrap gap-2">
-                            {seg.brands.split(", ").map((brand, bi) => <span key={bi} className="font-[family-name:var(--font-open-sans)] text-[9px] md:text-[11px] font-bold tracking-[0.5px] uppercase text-[#a10000] px-2 py-0.5 md:px-3 md:py-1 rounded-full" style={{ background: "rgba(161,0,0,0.08)", border: "1px solid rgba(161,0,0,0.15)" }}>
+                            {seg.brands.split(", ").map((brand, bi) => <span key={bi} className="font-[family-name:var(--font-open-sans)] text-[11px] md:text-[11px] font-bold tracking-[0.5px] uppercase text-[#a10000] px-2 py-0.5 md:px-3 md:py-1 rounded-full" style={{ background: "rgba(161,0,0,0.08)", border: "1px solid rgba(161,0,0,0.15)" }}>
                                 {brand}
                               </span>)}
                           </div>
@@ -2026,7 +2026,7 @@ function TabIndustries({ onTabSwitch }) {
     /* Left column — pillars 0 & 1 */
   }
             <div className="flex flex-col gap-5">
-              {FRAMEWORK_PILLARS.slice(0, 2).map((p, i) => <div key={i} className="rounded-[18px] border border-[#ebebeb] bg-[#fafafa] p-5 md:p-6 flex flex-col gap-3 transition-all duration-200 hover:border-[#a10000]/30 hover:shadow-md" style={{ boxShadow: "0 2px 10px rgba(0,0,0,0.04)" }}>
+              {FRAMEWORK_PILLARS.slice(0, 2).map((p, i) => <div key={i} className="rounded-[18px] border border-[#ebebeb] bg-[#fafafa] p-5 md:p-6 flex flex-col gap-3" style={{ boxShadow: "0 2px 10px rgba(0,0,0,0.04)" }}>
                   <div className="w-9 h-9 rounded-full bg-[#a10000]/[0.08] flex items-center justify-center flex-shrink-0">
                     <span className="font-[family-name:var(--font-open-sans)] font-bold text-[12px] text-[#a10000]">{String(i + 1).padStart(2, "0")}</span>
                   </div>
@@ -2050,7 +2050,7 @@ function TabIndustries({ onTabSwitch }) {
     /* Right column — pillars 2 & 3 */
   }
             <div className="flex flex-col gap-5">
-              {FRAMEWORK_PILLARS.slice(2, 4).map((p, i) => <div key={i} className="rounded-[18px] border border-[#ebebeb] bg-[#fafafa] p-5 md:p-6 flex flex-col gap-3 transition-all duration-200 hover:border-[#a10000]/30 hover:shadow-md" style={{ boxShadow: "0 2px 10px rgba(0,0,0,0.04)" }}>
+              {FRAMEWORK_PILLARS.slice(2, 4).map((p, i) => <div key={i} className="rounded-[18px] border border-[#ebebeb] bg-[#fafafa] p-5 md:p-6 flex flex-col gap-3" style={{ boxShadow: "0 2px 10px rgba(0,0,0,0.04)" }}>
                   <div className="w-9 h-9 rounded-full bg-[#a10000]/[0.08] flex items-center justify-center flex-shrink-0">
                     <span className="font-[family-name:var(--font-open-sans)] font-bold text-[12px] text-[#a10000]">{String(i + 3).padStart(2, "0")}</span>
                   </div>

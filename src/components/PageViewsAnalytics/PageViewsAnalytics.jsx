@@ -71,10 +71,10 @@ function PageViewsAnalyticsSection() {
           </p>
 
           <div
-    className="group mt-8 rounded-2xl p-6 lg:p-7 text-white relative overflow-hidden ring-1 ring-white/10 shadow-[0_24px_48px_-16px_rgba(161,0,0,0.55)] transition-transform duration-500 hover:-translate-y-1"
+    className="group mt-8 rounded-2xl p-6 lg:p-7 text-white relative overflow-hidden ring-1 ring-white/10 shadow-[0_24px_48px_-16px_rgba(161,0,0,0.55)]"
     style={{ background: `linear-gradient(135deg, ${COLORS.primary} 0%, #5c0000 100%)` }}
   >
-            <div className="absolute -bottom-10 -right-10 w-36 h-36 rounded-full bg-white/10 transition-transform duration-700 group-hover:scale-125" aria-hidden />
+            <div className="absolute -bottom-10 -right-10 w-36 h-36 rounded-full bg-white/10" aria-hidden />
             <div className="absolute -top-16 -left-10 w-40 h-40 rounded-full bg-white/[0.06]" aria-hidden />
             <div className="relative mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-white/25 bg-white/10 backdrop-blur-sm">
               <ShieldCheck className="w-6 h-6 text-white" strokeWidth={1.75} />
@@ -100,18 +100,17 @@ function PageViewsAnalyticsSection() {
     whileInView={{ opacity: 1, x: 0 }}
     viewport={{ once: true, amount: 0.3 }}
     transition={{ duration: 0.6, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-    className="group relative flex items-center gap-4 sm:gap-5 overflow-hidden rounded-2xl bg-white p-4 sm:p-5 ring-1 ring-gray-900/5 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_10px_24px_-12px_rgba(16,24,40,0.18)] transition-all duration-500 hover:-translate-y-1 hover:ring-[#a10000]/20 hover:shadow-[0_2px_4px_rgba(16,24,40,0.05),0_22px_40px_-16px_rgba(161,0,0,0.30)]"
+    className="group relative flex items-center gap-4 sm:gap-5 overflow-hidden rounded-2xl bg-white p-4 sm:p-5 ring-1 ring-gray-900/5 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_10px_24px_-12px_rgba(16,24,40,0.18)]"
   >
-              <span className="absolute left-0 top-0 h-full w-1 origin-top scale-y-0 bg-gradient-to-b from-[#c40000] to-[#6f0000] transition-transform duration-500 group-hover:scale-y-100" aria-hidden />
               <div
-    className="relative z-10 w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-xl flex items-center justify-center ring-1 ring-[#a10000]/10 transition-all duration-300 group-hover:!bg-[#a10000] group-hover:!text-white group-hover:rotate-6 group-hover:scale-105"
+    className="relative z-10 w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-xl flex items-center justify-center ring-1 ring-[#a10000]/10"
     style={{ backgroundColor: COLORS.primaryLight, color: COLORS.primary }}
   >
                 <Icon className="w-5 h-5 sm:w-6 sm:h-6" strokeWidth={2} />
               </div>
               <p className={`flex-1 text-sm sm:text-base ${FONT_CLASSES.openSansBold} text-gray-900 leading-snug`}>{description}</p>
               <span
-    className={`${FONT_CLASSES.openSansBold} text-3xl sm:text-4xl leading-none select-none text-transparent transition-all duration-500 group-hover:text-[#a10000]/15 group-hover:scale-110`}
+    className={`${FONT_CLASSES.openSansBold} text-3xl sm:text-4xl leading-none select-none text-transparent`}
     style={{ WebkitTextStroke: `1.5px ${COLORS.primary}55` }}
     aria-hidden
   >

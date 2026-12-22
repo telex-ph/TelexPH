@@ -51,7 +51,7 @@ const getIconSVG = (iconName) => {
 const FeatureCard = ({ feature }) => {
   const BG_COLOR = COLORS.primaryLight;
   const BORDER_COLOR = COLORS.primaryLightBorder;
-  return <div className="bg-white p-6 rounded-2xl hover:shadow-xl transition-all duration-300 border border-gray-100 relative">
+  return <div className="bg-white p-6 rounded-2xl border border-gray-100 relative">
       {feature.hasRedDot && <div className={`absolute top-4 right-4 w-3 h-3 bg-[${COLORS.primary}] rounded-full`} />}
       <div className="flex items-start gap-4">
         <div

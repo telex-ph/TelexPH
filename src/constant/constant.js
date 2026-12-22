@@ -18,11 +18,6 @@ const navLinks = [
     label: "Services"
   },
   {
-    id: 4,
-    url: "/#choose",
-    label: "Why us"
-  },
-  {
     id: 5,
     url: "/resources",
     label: "Resources"

@@ -80,9 +80,9 @@ function AboutInfoPage() {
             {page.highlights && <div className="grid gap-4 md:grid-cols-3">
               {page.highlights.map((h, i) => (
                 <motion.div key={h.title} {...rise(i * 0.08)}
-                  className="group rounded-3xl p-6 text-white shadow-xl transition-all hover:-translate-y-1 hover:shadow-[#a10000]/25"
+                  className="group rounded-3xl p-6 text-white shadow-xl"
                   style={{ background: "linear-gradient(135deg,#1c1c1c,#282828 55%,#5a0a0a)" }}>
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl text-white transition-transform group-hover:rotate-[-6deg]" style={{ background: RED }}>
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl text-white" style={{ background: RED }}>
                     <ShieldCheck className="h-5 w-5" strokeWidth={1.8} />
                   </span>
                   <h2 className="mt-4 text-2xl font-bold uppercase leading-tight" style={display}>{h.title}</h2>
@@ -183,12 +183,12 @@ function AboutInfoPage() {
                 const Icon = ICONS[s.icon] || ShieldCheck;
                 return (
                   <motion.article key={s.heading} id={s.id} {...rise((i % 2) * 0.08)}
-                    className={`group relative scroll-mt-28 overflow-hidden rounded-3xl bg-[#f3f4f6] p-7 pt-9 md:p-10 md:pt-12 shadow-[0_16px_40px_-20px_rgba(0,0,0,0.25)] transition-all hover:-translate-y-1 hover:shadow-[0_24px_50px_-18px_rgba(161,0,0,0.3)] ${spans[i] ? "md:col-span-2" : ""}`}>
+                    className={`relative scroll-mt-28 overflow-hidden rounded-3xl bg-[#f3f4f6] p-7 pt-9 md:p-10 md:pt-12 shadow-[0_16px_40px_-20px_rgba(0,0,0,0.25)] ${spans[i] ? "md:col-span-2" : ""}`}>
                     <span aria-hidden className="absolute inset-x-0 top-0 h-1.5" style={{ background: RED }} />
                     <span aria-hidden className="pointer-events-none absolute -right-3 -top-8 select-none text-[10rem] font-bold leading-none text-black/[0.04]" style={display}>{String(i + 1).padStart(2, "0")}</span>
 
                     <div className="relative flex items-center gap-4">
-                      <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-white shadow-lg shadow-[#a10000]/30 transition-transform group-hover:rotate-[-6deg]" style={{ background: RED }}>
+                      <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-white shadow-lg shadow-[#a10000]/30" style={{ background: RED }}>
                         <Icon className="h-7 w-7" strokeWidth={1.7} />
                       </span>
                       <h3 className="text-3xl md:text-4xl font-bold uppercase leading-[1.02]" style={{ ...display, color: COLORS.dark }}>{s.heading}</h3>
@@ -223,7 +223,7 @@ function AboutInfoPage() {
                     </ul>}
                     </div>
                     {s.link && (
-                      <Link href={s.link.href} className="relative mt-6 inline-flex items-center gap-2 text-sm font-semibold hover:underline" style={{ color: RED }}>
+                      <Link href={s.link.href} className="group relative mt-6 inline-flex items-center gap-2 text-sm font-semibold hover:underline" style={{ color: RED }}>
                         {s.link.label} <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
                       </Link>
                     )}

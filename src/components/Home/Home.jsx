@@ -10,6 +10,7 @@ const ServicesGrid = lazy(() => import("../Services/Services"));
 const Industries = lazy(() => import("../Industries/Industries"));
 const ContactSupport = lazy(() => import("../ContactSupport/ContactSupport"));
 const Process = lazy(() => import("../Process/Process"));
+const PopularPosts = lazy(() => import("./PopularPosts/PopularPosts"));
 const PageViewsAnalyticsSection = lazy(() => import("../PageViewsAnalytics/PageViewsAnalytics"));
 const Home = () => {
   return <div className="overflow-hidden">
@@ -77,6 +78,8 @@ const Home = () => {
       <div id="process">
         <Process />
       </div>
+
+      <PopularPosts />
 
       <Footer />
       </Suspense>

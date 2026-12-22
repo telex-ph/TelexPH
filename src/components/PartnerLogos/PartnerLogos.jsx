@@ -26,13 +26,6 @@ const PartnerLogos = () => {
   const enlargedSizeClasses = "h-20 sm:h-16";
   const defaultSizeClasses = "h-16 sm:h-12";
   const smallSizeClasses = "h-12";
-  const logoItemStyle = {
-    width: `${100 / logos.length}%`
-  };
-  const containerWidthStyle = {
-    width: "200%"
-    // 200% dahil duplicated ang array
-  };
   return <div className="bg-gray-50 py-10 flex justify-center w-full"> 
       <div className={`flex items-center ${DEFAULT_MAX_WIDTH_CLASS} w-full overflow-hidden`}>
         
@@ -40,8 +33,7 @@ const PartnerLogos = () => {
     /* Ito ang div na may infinite sliding animation */
   }
         <div
-    className="flex items-center animate-infinite-slide group hover:pause-animation"
-    style={containerWidthStyle}
+    className="flex w-max items-center animate-infinite-slide group hover:pause-animation"
   >
           
           {logosForLoop.map((logo, index) => {
@@ -56,8 +48,7 @@ const PartnerLogos = () => {
     }
     return <div
       key={index}
-      className={`flex-shrink-0 px-6 sm:px-8 flex items-center justify-center`}
-      style={logoItemStyle}
+      className="flex w-32 sm:w-44 flex-shrink-0 items-center justify-center px-4 sm:px-6"
       onMouseEnter={() => setHoveredIndex(originalIndex)}
       onMouseLeave={() => setHoveredIndex(null)}
     >

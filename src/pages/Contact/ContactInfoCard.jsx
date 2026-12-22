@@ -1,25 +1,13 @@
 
 import Image from "next/image";
-import { Facebook, Linkedin, Twitter, Instagram } from "lucide-react";
+import SocialLinks from "@/components/common/SocialLinks";
 import { COLORS, FONTS, FONT_WEIGHTS } from "@/constant/styles";
-const SocialIcon = ({ href, label, children }) => <a
-  href={href}
-  aria-label={label}
-  target="_blank"
-  rel="noopener noreferrer"
-  className="w-8 h-8 flex items-center justify-center rounded-full transition-colors duration-200 border border-gray-200 bg-white text-gray-600 hover:text-[color:var(--color-primary)] hover:border-[color:var(--color-primary)]"
-  style={{
-    fontFamily: FONTS.rubik
-  }}
->
-    {children}
-  </a>;
 const ContactInfoCard = () => {
   return <div className="flex flex-col p-6 space-y-6 bg-white rounded-lg shadow-xl border border-gray-50 h-full">
       <div className="w-full h-48 relative overflow-hidden rounded-md">
         <Image
     src="/images/about1.webp"
-    alt="A representative discussing energy solutions"
+    alt="The TelexPH team"
     fill
     className="object-cover"
     style={{ objectPosition: "50% 40%" }}
@@ -35,7 +23,7 @@ const ContactInfoCard = () => {
       fontFamily: FONTS.poppins
     }}
   >
-          Need Solution?
+          Not sure what you need?
         </h3>
         <p
     className="text-sm text-gray-600"
@@ -43,9 +31,8 @@ const ContactInfoCard = () => {
       fontFamily: FONTS.rubik
     }}
   >
-          Our experts provide thorough consultations to assess your energy needs
-          and design a system that works best for you. We handle all the
-          planning, permitting, and paperwork for a hassle-free experience.
+          Tell us about your workflows, service hours, and customer needs. We
+          will help you shape the right support team.
         </p>
       </div>
 
@@ -84,20 +71,7 @@ const ContactInfoCard = () => {
   >
             Follow Us
           </p>
-          <div className="flex space-x-2 justify-end">
-            <SocialIcon href="https://facebook.com" label="Facebook">
-              <Facebook size={14} />
-            </SocialIcon>
-            <SocialIcon href="https://linkedin.com" label="LinkedIn">
-              <Linkedin size={14} />
-            </SocialIcon>
-            <SocialIcon href="https://twitter.com" label="Twitter">
-              <Twitter size={14} />
-            </SocialIcon>
-            <SocialIcon href="https://instagram.com" label="Instagram">
-              <Instagram size={14} />
-            </SocialIcon>
-          </div>
+          <SocialLinks className="flex justify-end gap-3 text-gray-600" iconClass="w-4 h-4" />
         </div>
       </div>
     </div>;

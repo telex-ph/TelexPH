@@ -17,7 +17,7 @@ const UseCaseWhy = () => {
           <div className="flex flex-col items-start text-left">
             <div className="inline-block mb-4">
               <span
-    className={`${FONT_CLASSES.openSansBold} text-[10px] md:text-[14px] uppercase tracking-[0.25em] py-2 inline-block`}
+    className={`${FONT_CLASSES.openSansBold} text-[11px] md:text-[14px] uppercase tracking-[0.25em] py-2 inline-block`}
     style={{ color: COLORS.primary }}
   >
                 — Why Choose Us
@@ -45,22 +45,22 @@ const UseCaseWhy = () => {
           
           <div className="lg:col-span-1 flex flex-col gap-8">
 
-            <div className="p-10 rounded-[2.5rem] bg-white border border-gray-100 shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 flex flex-col justify-center min-h-[260px] group cursor-default">
-              <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-6 text-white shadow-lg transition-transform group-hover:rotate-6" style={{ backgroundColor: COLORS.primary }}>
+            <div className="p-10 rounded-[2.5rem] bg-white border border-gray-100 shadow-md flex flex-col justify-center min-h-[260px] group cursor-default">
+              <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-6 text-white shadow-lg" style={{ backgroundColor: COLORS.primary }}>
                 <Award size={24} />
               </div>
               <h3 className={`font-poppins font-bold text-base md:text-lg mb-2 uppercase tracking-tight`} style={{ color: "#282828" }}>Industry Mastery</h3>
               <p className={`${FONT_CLASSES.rubikRegular} text-[14px] md:text-[16px] text-gray-500 leading-relaxed mb-4`}>Specialized in BPO friction points and workflow optimization.</p>
-              <span className={`${FONT_CLASSES.openSansBold} text-[10px] md:text-[12px] text-gray-400 uppercase tracking-widest`}>Since 2018</span>
+              <span className={`${FONT_CLASSES.openSansBold} text-[11px] md:text-[12px] text-gray-400 uppercase tracking-widest`}>Since 2018</span>
             </div>
 
-            <div className="p-10 rounded-[2.5rem] bg-white border border-gray-100 shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 flex flex-col justify-center min-h-[260px] group cursor-default">
-              <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-6 text-white shadow-lg transition-transform group-hover:rotate-6" style={{ backgroundColor: COLORS.primary }}>
+            <div className="p-10 rounded-[2.5rem] bg-white border border-gray-100 shadow-md flex flex-col justify-center min-h-[260px] group cursor-default">
+              <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-6 text-white shadow-lg" style={{ backgroundColor: COLORS.primary }}>
                 <Cpu size={24} />
               </div>
               <h3 className={`font-poppins font-bold text-base md:text-lg mb-2 uppercase tracking-tight`} style={{ color: "#282828" }}>AI Excellence</h3>
               <p className={`${FONT_CLASSES.rubikRegular} text-[14px] md:text-[16px] text-gray-500 leading-relaxed mb-4`}>Advanced orchestration layer for complex legacy systems.</p>
-              <span className={`${FONT_CLASSES.openSansBold} text-[10px] md:text-[12px] text-gray-400 uppercase tracking-widest`}>State-of-the-art tech</span>
+              <span className={`${FONT_CLASSES.openSansBold} text-[11px] md:text-[12px] text-gray-400 uppercase tracking-widest`}>State-of-the-art tech</span>
             </div>
           </div>
 
@@ -69,14 +69,14 @@ const UseCaseWhy = () => {
               <img
     src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1000&auto=format&fit=crop"
     alt="Tech Infrastructure"
-    className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+    className="w-full h-full object-cover"
   />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
               <div className="absolute bottom-12 left-0 right-0 text-center px-10">
                 <p className={`${FONT_CLASSES.openSansBold} text-xl md:text-2xl text-white mb-4 uppercase tracking-tighter font-bold`}>Intelligent Infrastructure</p>
                 <div className="flex justify-center gap-3">
-                  <span className="px-5 py-2 rounded-full bg-white/10 backdrop-blur-xl text-white text-[8px] md:text-[10px] font-black uppercase tracking-[0.2em] border border-white/20 font-bold">High Speed</span>
-                  <span className="px-5 py-2 rounded-full bg-white/10 backdrop-blur-xl text-white text-[8px] md:text-[10px] font-black uppercase tracking-[0.2em] border border-white/20 font-bold">Global Scalable</span>
+                  <span className="px-5 py-2 rounded-full bg-white/10 backdrop-blur-xl text-white text-[11px] md:text-[11px] font-black uppercase tracking-[0.2em] border border-white/20 font-bold">High Speed</span>
+                  <span className="px-5 py-2 rounded-full bg-white/10 backdrop-blur-xl text-white text-[11px] md:text-[11px] font-black uppercase tracking-[0.2em] border border-white/20 font-bold">Global Scalable</span>
                 </div>
               </div>
             </div>
@@ -84,22 +84,22 @@ const UseCaseWhy = () => {
 
           <div className="lg:col-span-1 flex flex-col gap-8">
 
-            <div className="p-10 rounded-[2.5rem] bg-white border border-gray-100 shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 flex flex-col justify-center min-h-[260px] group cursor-default">
-              <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-6 text-white shadow-lg transition-transform group-hover:rotate-6" style={{ backgroundColor: COLORS.primary }}>
+            <div className="p-10 rounded-[2.5rem] bg-white border border-gray-100 shadow-md flex flex-col justify-center min-h-[260px] group cursor-default">
+              <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-6 text-white shadow-lg" style={{ backgroundColor: COLORS.primary }}>
                 <ShieldCheck size={24} />
               </div>
               <h3 className={`font-poppins font-bold text-base md:text-lg mb-2 uppercase tracking-tight`} style={{ color: "#282828" }}>Compliance</h3>
               <p className={`${FONT_CLASSES.rubikRegular} text-[14px] md:text-[16px] text-gray-500 leading-relaxed mb-4`}>GDPR-aligned processes, a certified Data Protection Officer and a Fortinet-protected network.</p>
-              <span className={`${FONT_CLASSES.openSansBold} text-[10px] md:text-[12px] text-gray-400 uppercase tracking-widest`}>Secure by Design</span>
+              <span className={`${FONT_CLASSES.openSansBold} text-[11px] md:text-[12px] text-gray-400 uppercase tracking-widest`}>Secure by Design</span>
             </div>
 
-            <div className="p-10 rounded-[2.5rem] bg-white border border-gray-100 shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 flex flex-col justify-center min-h-[260px] group cursor-default">
-              <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-6 text-white shadow-lg transition-transform group-hover:rotate-6" style={{ backgroundColor: COLORS.primary }}>
+            <div className="p-10 rounded-[2.5rem] bg-white border border-gray-100 shadow-md flex flex-col justify-center min-h-[260px] group cursor-default">
+              <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-6 text-white shadow-lg" style={{ backgroundColor: COLORS.primary }}>
                 <Zap size={24} />
               </div>
               <h3 className={`font-poppins font-bold text-base md:text-lg mb-2 uppercase tracking-tight`} style={{ color: "#282828" }}>Orchestration</h3>
               <p className={`${FONT_CLASSES.rubikRegular} text-[14px] md:text-[16px] text-gray-500 leading-relaxed mb-4`}>Seamless bridge between LLMs and enterprise legacy data.</p>
-              <span className={`${FONT_CLASSES.openSansBold} text-[10px] md:text-[12px] text-gray-400 uppercase tracking-widest`}>{"< 200ms Latency"}</span>
+              <span className={`${FONT_CLASSES.openSansBold} text-[11px] md:text-[12px] text-gray-400 uppercase tracking-widest`}>{"< 200ms Latency"}</span>
             </div>
           </div>
         </div>

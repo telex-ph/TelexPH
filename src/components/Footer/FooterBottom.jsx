@@ -8,16 +8,16 @@ const FooterBottom = ({ privacyHref = "#", termsHref = "#" }) => {
     /* Left side */
   }
             <div>
-                © Copyright {new Date().getFullYear()} by
+                © {new Date().getFullYear()}
                 <span className={`text-white ${FONT_CLASSES.openSansBold}`}> TelexPH</span>
             </div>
 
             {
     /* Right side */
   }
-            <div className="flex space-x-6 mt-2 md:mt-0">
-                <a href={privacyHref} className={`hover:text-white transition ${FONT_CLASSES.rubikRegular}`}>Privacy policy</a>
-                <a href={termsHref} className={`hover:text-white transition ${FONT_CLASSES.rubikRegular}`}>Terms and Condition</a>
+            <div className="flex space-x-6 mt-1 md:mt-0">
+                <a href={privacyHref} className={`inline-block py-1.5 hover:text-white transition ${FONT_CLASSES.rubikRegular}`}>Privacy Policy</a>
+                <a href={termsHref} className={`inline-block py-1.5 hover:text-white transition ${FONT_CLASSES.rubikRegular}`}>Terms and Conditions</a>
             </div>
         </div>;
 };

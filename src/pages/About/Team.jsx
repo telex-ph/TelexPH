@@ -163,11 +163,11 @@ const DepartmentColumn = ({ department, index }) => {
     className="relative flex flex-col gap-14"
   >
     <span className="pointer-events-none absolute left-1/2 top-[9.75rem] bottom-14 w-[3px] -translate-x-1/2 rounded-full bg-gradient-to-b from-[#a10000] via-[#a10000]/60 to-[#a10000]/10" aria-hidden />
-    <div className="group relative z-10 flex min-h-[9.75rem] flex-col justify-start overflow-hidden rounded-2xl bg-gradient-to-br from-[#a10000] to-[#5c0000] px-5 py-5 text-left text-white ring-1 ring-white/10 shadow-[0_18px_36px_-16px_rgba(161,0,0,0.6)] transition-transform duration-500 hover:-translate-y-1">
-      <div className="absolute -bottom-8 -right-8 h-24 w-24 rounded-full bg-white/10 transition-transform duration-700 group-hover:scale-150" aria-hidden />
+    <div className="group relative z-10 flex min-h-[9.75rem] flex-col justify-start overflow-hidden rounded-2xl bg-gradient-to-br from-[#a10000] to-[#5c0000] px-5 py-5 text-left text-white ring-1 ring-white/10 shadow-[0_18px_36px_-16px_rgba(161,0,0,0.6)]">
+      <div className="absolute -bottom-8 -right-8 h-24 w-24 rounded-full bg-white/10" aria-hidden />
       <div className="absolute -top-10 -left-8 h-24 w-24 rounded-full bg-white/[0.06]" aria-hidden />
       <div className="relative flex items-start gap-3">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/25 bg-white/10 backdrop-blur-sm transition-transform duration-500 group-hover:rotate-6 group-hover:scale-105">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/25 bg-white/10 backdrop-blur-sm">
           <Icon className="h-5 w-5" strokeWidth={1.75} />
         </span>
         <div>

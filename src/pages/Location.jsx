@@ -6,7 +6,7 @@ import MobileNav from "@/components/Home/Navbar/MobileNav";
 import LocationHero from "./Location/LocationHero";
 import LocationMap from "./Location/LocationMap";
 import Footer from "@/components/Footer/Footer";
-import { LOGISTICS_CTA_URL } from "@/constant/links";
+import { DISCOVERY_CALL_URL } from "@/constant/links";
 import { COLORS, FONTS, TYPOGRAPHY, getColorWithOpacity } from "@/constant/styles";
 const headingStyle = { fontFamily: TYPOGRAPHY.heading.fontFamily, fontWeight: TYPOGRAPHY.heading.fontWeight, color: COLORS.dark };
 const bodyStyle = { fontFamily: FONTS.rubik, color: getColorWithOpacity("dark", 0.75) };
@@ -49,7 +49,7 @@ const LocationPage = () => {
           <p className="mb-8" style={bodyStyle}>
             <a href="mailto:business@telexph.com?subject=Office%20visit%20request" className="underline" style={linkStyle}>Schedule an office visit</a>
             <span className="mx-2">·</span>
-            <a href={LOGISTICS_CTA_URL} target="_blank" rel="noopener noreferrer" className="underline" style={linkStyle}>Book a discovery call</a>
+            <a href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer" className="underline" style={linkStyle}>Book a discovery call</a>
           </p>
 
           <address className="not-italic space-y-1" style={bodyStyle}>

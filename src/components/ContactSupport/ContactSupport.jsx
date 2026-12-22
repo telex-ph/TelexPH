@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Phone, Mail, MapPin, ArrowRight } from "lucide-react";
 import { FONT_CLASSES } from "@/constant/styles";
 import { DEFAULT_MAX_WIDTH_CLASS } from "@/constant/layout";
-import { LOGISTICS_CTA_URL } from "@/constant/links";
+import { DISCOVERY_CALL_URL } from "@/constant/links";
 import { withFirstTouch } from "@/lib/utm-forward";
 const CONTACT_ITEMS = [
   { Icon: Phone, label: "Call Us Directly?", value: "0443252836", href: "tel:+63443252836" },
@@ -57,15 +57,15 @@ const ContactSupport = () => {
                     <span className={valueClass}>{value}</span>
                   </span>
                 </>;
-                const tileClass = `group flex items-center gap-3 rounded-xl border border-gray-200 bg-gray-50 p-3 transition-all duration-300 hover:border-[#a10000]/30 hover:bg-white hover:shadow-md ${wide ? "lg:col-span-2" : ""}`;
-                return href ? <a key={label} href={href} className={tileClass}>{content}</a> : <div key={label} className={tileClass}>{content}</div>;
+                const tileClass = `flex items-center gap-3 rounded-xl border border-gray-200 bg-gray-50 p-3 ${wide ? "lg:col-span-2" : ""}`;
+                return href ? <a key={label} href={href} className={`${tileClass} group transition-all duration-300 hover:border-[#a10000]/30 hover:bg-white hover:shadow-md`}>{content}</a> : <div key={label} className={tileClass}>{content}</div>;
               })}
             </div>
 
             <div className="flex w-full md:justify-end md:mt-auto">
               <button
     type="button"
-    onClick={() => window.open(withFirstTouch(LOGISTICS_CTA_URL), "_blank")}
+    onClick={() => window.open(withFirstTouch(DISCOVERY_CALL_URL), "_blank")}
     className="group inline-flex w-full md:w-auto items-center justify-center gap-2 rounded-lg bg-[#a10000] px-6 py-2.5 text-sm sm:text-base font-open-sans-bold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#8a0000] hover:shadow-lg cursor-pointer"
   >
                 Book a 15-minute call

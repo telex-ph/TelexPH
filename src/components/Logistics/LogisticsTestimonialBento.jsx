@@ -16,28 +16,19 @@ const Stars = ({ color = "#f5a524", size = "w-3 h-3" }) => (
 
 const Tile = ({ img, alt, overlay, className = "", children, i = 0 }) => {
   const reduce = useReducedMotion();
-  const onMove = (e) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
-  };
   return (
     <motion.div
       initial={reduce ? false : { opacity: 0, y: 36, scale: 0.97 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.6, delay: i * 0.1, ease: "easeOut" }}
-      whileHover={reduce ? undefined : { y: -6 }}
-      onMouseMove={onMove}
-      className={`group relative overflow-hidden rounded-3xl text-white shadow-[0_18px_40px_-18px_rgba(40,16,16,.55)] transition-shadow duration-300 hover:shadow-[0_28px_60px_-20px_rgba(161,0,0,.55)] ${className}`}
+      className={`group relative overflow-hidden rounded-3xl text-white shadow-[0_18px_40px_-18px_rgba(40,16,16,.55)] ${className}`}
       style={{ ...poppins, backgroundColor: "#1a1a1a" }}
     >
-      {img && <img src={img} alt={alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.07]" />}
+      {img && <img src={img} alt={alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}
       <div aria-hidden className="absolute inset-0" style={{ background: overlay }} />
-      {/* cursor-following red glow */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" style={{ background: "radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(161,0,0,.28), transparent 70%)" }} />
       {/* inner hairline border */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 rounded-3xl ring-1 ring-inset ring-white/10 transition-shadow duration-300 group-hover:ring-white/25" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 rounded-3xl ring-1 ring-inset ring-white/10" />
       {children}
     </motion.div>
   );
@@ -70,15 +61,15 @@ const LogisticsTestimonialBento = () => (
         <div className="relative flex items-start justify-between gap-3">
           <div className="rounded-2xl bg-white px-4 py-2.5 shadow-lg">
             <p className="text-base font-extrabold leading-tight" style={{ color: RED }}>Proactive</p>
-            <p className="text-[9px] font-bold uppercase tracking-wider text-gray-500">Wants to know the business</p>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-gray-500">Wants to know the business</p>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/30 px-3 py-1.5 text-[10px] font-semibold backdrop-blur-md">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/30 px-3 py-1.5 text-[11px] font-semibold backdrop-blur-md">
             <BadgeCheck className="h-3.5 w-3.5" /> Verified client
           </span>
         </div>
         <Quote aria-hidden className="pointer-events-none absolute right-5 top-[58%] h-24 w-24 -translate-y-1/2 text-white/10" strokeWidth={1.2} />
         <div className="relative">
-          <span className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest" style={{ backgroundColor: RED }}>
+          <span className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-widest" style={{ backgroundColor: RED }}>
             <Stars color="#fff" size="w-2.5 h-2.5" /> Attitude
           </span>
           <p className="mt-4 text-lg font-semibold leading-snug">
@@ -156,7 +147,7 @@ const LogisticsTestimonialBento = () => (
         className="md:col-span-4 min-h-[260px] flex flex-col justify-center p-6"
       >
         <div className="relative">
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em]" style={{ color: GOLD }}>Ready to get started?</p>
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em]" style={{ color: GOLD }}>Ready to get started?</p>
           <p className="mt-3 text-xl font-extrabold leading-snug">
             See what <em style={{ color: GOLD }}>dependable logistics support</em> looks like for your operation.
           </p>

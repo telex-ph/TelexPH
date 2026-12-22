@@ -44,7 +44,7 @@ function CareerHero() {
           </p>
 
           <div
-    className="text-[10px] sm:text-sm uppercase tracking-[0.15em] flex flex-wrap items-center justify-center mb-12"
+    className="text-[11px] sm:text-sm uppercase tracking-[0.15em] flex flex-wrap items-center justify-center mb-12"
     style={{
       fontFamily: "var(--font-poppins), sans-serif",
       fontWeight: 600
