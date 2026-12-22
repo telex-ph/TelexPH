@@ -103,7 +103,7 @@ const UseCaseChallenges = () => {
     gap: "24px"
   }}>
           <div>
-            <span className="text-[10px] md:text-[14px]" style={{
+            <span className="text-[11px] md:text-[14px]" style={{
     fontFamily: F.sans,
     fontWeight: FW.bold,
     textTransform: "uppercase",
@@ -216,7 +216,7 @@ const UseCaseChallenges = () => {
 
               <div style={{ position: "absolute", bottom: "32px", left: "32px", right: "32px" }}>
                 <div style={{ display: "inline-block", backgroundColor: T.primary, padding: "4px 12px", borderRadius: "3px", marginBottom: "10px" }}>
-                  <span style={{ fontFamily: F.sans, fontWeight: FW.bold, fontSize: "10px", letterSpacing: "0.2em", textTransform: "uppercase", color: T.white }}>
+                  <span style={{ fontFamily: F.sans, fontWeight: FW.bold, fontSize: "11px", letterSpacing: "0.2em", textTransform: "uppercase", color: T.white }}>
                     By the numbers
                   </span>
                 </div>
@@ -266,7 +266,7 @@ const UseCaseChallenges = () => {
               <p style={{
     fontFamily: F.sans,
     fontWeight: FW.medium,
-    fontSize: "10px",
+    fontSize: "11px",
     letterSpacing: "0.18em",
     textTransform: "uppercase",
     color: T.textMuted,

@@ -111,12 +111,12 @@ const WhatWeOffer = () => {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {SERVICES.map(({ demo: d, Icon, title, text }, i) => (
               <motion.div key={title} {...rise(i * 0.07)} {...hover(d)}
-                className="group relative overflow-hidden rounded-2xl bg-white p-6 shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:bg-[#282828] hover:shadow-2xl hover:shadow-[#a10000]/25">
+                className="group relative overflow-hidden rounded-2xl bg-white p-6 shadow-md">
                 <span aria-hidden className="absolute inset-x-0 top-0 h-1" style={{ background: RED }} />
-                <span aria-hidden className="pointer-events-none absolute -right-2 -top-4 select-none text-8xl font-bold leading-none text-black/[0.05] transition-colors group-hover:text-white/[0.07]" style={display}>{String(i + 1).padStart(2, "0")}</span>
-                <span className="relative flex h-14 w-14 items-center justify-center rounded-2xl text-white shadow-lg shadow-[#a10000]/30 transition-transform duration-300 group-hover:rotate-[-6deg] group-hover:scale-110" style={{ background: RED }}><Icon className="h-7 w-7" strokeWidth={1.6} /></span>
-                <h3 className="relative mt-5 text-sm font-black uppercase tracking-wide text-[#282828] transition-colors group-hover:text-white" style={{ fontFamily: FONTS.poppins }}>{title}</h3>
-                <p className="relative mt-2 text-sm leading-relaxed text-gray-600 transition-colors group-hover:text-gray-300" style={{ fontFamily: FONTS.rubik }}>{text}</p>
+                <span aria-hidden className="pointer-events-none absolute -right-2 -top-4 select-none text-8xl font-bold leading-none text-black/[0.05]" style={display}>{String(i + 1).padStart(2, "0")}</span>
+                <span className="relative flex h-14 w-14 items-center justify-center rounded-2xl text-white shadow-lg shadow-[#a10000]/30" style={{ background: RED }}><Icon className="h-7 w-7" strokeWidth={1.6} /></span>
+                <h3 className="relative mt-5 text-sm font-black uppercase tracking-wide text-[#282828]" style={{ fontFamily: FONTS.poppins }}>{title}</h3>
+                <p className="relative mt-2 text-sm leading-relaxed text-gray-600" style={{ fontFamily: FONTS.rubik }}>{text}</p>
               </motion.div>
             ))}
           </div>
@@ -130,8 +130,8 @@ const WhatWeOffer = () => {
             <div aria-hidden className="absolute -bottom-24 -right-16 h-64 w-64 rounded-full opacity-40 blur-3xl" style={{ background: RED }} />
             <div className="relative grid gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
               {MORE.map(({ demo: d, Icon, title, text }) => (
-                <div key={title} {...hover(d)} className="group flex items-start gap-3 rounded-2xl p-4 transition-colors duration-300 hover:bg-white/[0.07]">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:-translate-y-1 group-hover:rotate-[-6deg]" style={{ background: RED }}><Icon className="h-5 w-5" strokeWidth={1.7} /></span>
+                <div key={title} {...hover(d)} className="group flex items-start gap-3 rounded-2xl p-4">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl" style={{ background: RED }}><Icon className="h-5 w-5" strokeWidth={1.7} /></span>
                   <div>
                     <h3 className="text-xs font-black uppercase tracking-wide" style={{ fontFamily: FONTS.poppins }}>{title}</h3>
                     <p className="mt-1.5 text-xs leading-relaxed text-gray-300" style={{ fontFamily: FONTS.rubik }}>{text}</p>
@@ -145,9 +145,9 @@ const WhatWeOffer = () => {
         {/* pillars */}
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           {PILLARS.map(({ Icon, title, text }, i) => (
-            <motion.div key={title} {...rise(i * 0.08)} className="group flex items-center gap-4 rounded-2xl border border-gray-200 bg-white/95 px-6 py-5 shadow-md transition-all hover:-translate-y-1 hover:border-[#a10000]/40 hover:shadow-xl">
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#fce5e5] transition-colors group-hover:bg-[#a10000]">
-                <Icon className="h-7 w-7 transition-colors group-hover:text-white" style={{ color: RED }} strokeWidth={1.6} />
+            <motion.div key={title} {...rise(i * 0.08)} className="group flex items-center gap-4 rounded-2xl border border-gray-200 bg-white/95 px-6 py-5 shadow-md">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#fce5e5]">
+                <Icon className="h-7 w-7" style={{ color: RED }} strokeWidth={1.6} />
               </span>
               <p style={{ fontFamily: FONTS.rubik }}>
                 <span className="block text-lg font-bold text-[#282828]">{title}</span>

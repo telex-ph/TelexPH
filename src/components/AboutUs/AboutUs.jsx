@@ -4,7 +4,7 @@ import { FONT_CLASSES } from "@/constant/styles";
 const AboutUs = () => {
   return <div
     id="about"
-    className={`pt-16 pb-16 md:pt-24 md:pb-[11rem] bg-[#f8f8f8] relative overflow-hidden scroll-mt-[120px] 
+    className={`pt-8 pb-16 md:pt-24 md:pb-[11rem] bg-[#f8f8f8] relative overflow-hidden scroll-mt-[120px] 
                   flex items-center justify-center min-h-[460px]`}
   >
       <div className={DEFAULT_MAX_WIDTH_CLASS}>

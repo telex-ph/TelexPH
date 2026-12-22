@@ -207,7 +207,7 @@ function CareerPage() {
       className="absolute inset-0 w-full h-full object-cover"
     />
                   <div className="absolute top-0 left-0 z-10">
-                    <div className="bg-[#800000] text-white text-[9px] sm:text-[10px] py-1.5 px-4 sm:px-5 pr-8 uppercase rounded-br-full font-medium tracking-tight">
+                    <div className="bg-[#800000] text-white text-[11px] sm:text-[11px] py-1.5 px-4 sm:px-5 pr-8 uppercase rounded-br-full font-medium tracking-tight">
                       {job.dept}
                     </div>
                   </div>
@@ -218,7 +218,7 @@ function CareerPage() {
                     <h3 className="text-[16px] sm:text-[18px] text-[#1a191c] leading-[1.3] mb-2 line-clamp-1 uppercase font-semibold">
                       {job.title}
                     </h3>
-                    <p className="text-[10px] sm:text-[11px] text-gray-400 uppercase tracking-widest leading-none font-semibold">
+                    <p className="text-[11px] sm:text-[11px] text-gray-400 uppercase tracking-widest leading-none font-semibold">
                       {job.location}
                     </p>
                   </div>
@@ -297,7 +297,7 @@ function CareerPage() {
               <img src={selectedJob.image} alt={selectedJob.title} className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
               <div className="absolute bottom-4 left-6 sm:bottom-6 sm:left-8 text-white pr-10">
-                <span className="bg-[#800000] text-[9px] sm:text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-full mb-2 inline-block">
+                <span className="bg-[#800000] text-[11px] sm:text-[11px] font-bold tracking-widest uppercase px-3 py-1 rounded-full mb-2 inline-block">
                   {selectedJob.dept}
                 </span>
                 <h2 className="text-xl sm:text-2xl font-bold uppercase tracking-tight leading-tight">{selectedJob.title}</h2>
@@ -314,7 +314,7 @@ function CareerPage() {
                     <MapPin size={18} className="text-[#800000]" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[9px] sm:text-[10px] text-gray-400 uppercase tracking-widest font-bold">location</p>
+                    <p className="text-[11px] sm:text-[11px] text-gray-400 uppercase tracking-widest font-bold">location</p>
                     <p className="text-xs sm:text-sm font-semibold text-gray-700 uppercase truncate">{selectedJob.location}</p>
                   </div>
                 </div>
@@ -323,7 +323,7 @@ function CareerPage() {
                     <Briefcase size={18} className="text-[#800000]" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[9px] sm:text-[10px] text-gray-400 uppercase tracking-widest font-bold">position type</p>
+                    <p className="text-[11px] sm:text-[11px] text-gray-400 uppercase tracking-widest font-bold">position type</p>
                     <p className="text-xs sm:text-sm font-semibold text-gray-700 uppercase truncate">full-time</p>
                   </div>
                 </div>

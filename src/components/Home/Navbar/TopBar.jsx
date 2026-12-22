@@ -1,14 +1,7 @@
 import Link from "next/link";
-import {
-  Mail,
-  Phone,
-  MapPin,
-  Facebook,
-  Twitter,
-  Instagram,
-  Youtube
-} from "lucide-react";
+import { Mail, Phone, MapPin } from "lucide-react";
 import Container from "@/components/Container/Container";
+import SocialLinks from "@/components/common/SocialLinks";
 const EMAILS = [
   { address: "business@telexph.com", note: "for business partnership" },
   { address: "careers@telexph.com", note: "for employment and recruitment inquiries" }
@@ -27,7 +20,6 @@ const EmailLinks = ({ stacked = false, size = "", icon = "w-4 h-4" }) => (
   </span>
 );
 const TopBar = () => {
-  const facebookLink = "https://www.facebook.com/telexphilippines";
   return <>
       <div
     className="hidden lg:block text-white"
@@ -52,18 +44,7 @@ const TopBar = () => {
                   Guimba, Nueva Ecija, Philippines
                 </span>
               </Link>
-              <div className="flex items-center gap-3">
-                <a
-    href={facebookLink}
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-                  <Facebook className="w-4 h-4 cursor-pointer hover:opacity-80 transition-opacity" />
-                </a>
-                <Twitter className="w-4 h-4 cursor-pointer hover:opacity-80 transition-opacity" />
-                <Instagram className="w-4 h-4 cursor-pointer hover:opacity-80 transition-opacity" />
-                <Youtube className="w-4 h-4 cursor-pointer hover:opacity-80 transition-opacity" />
-              </div>
+              <SocialLinks className="flex items-center gap-3" iconClass="w-4 h-4" />
             </div>
           </div>
         </Container>
@@ -92,18 +73,7 @@ const TopBar = () => {
                   Guimba, Nueva Ecija
                 </span>
               </Link>
-              <div className="flex items-center gap-3">
-                <a
-    href={facebookLink}
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-                  <Facebook className="w-4 h-4 cursor-pointer hover:opacity-80 transition-opacity" />
-                </a>
-                <Twitter className="w-4 h-4 cursor-pointer hover:opacity-80 transition-opacity" />
-                <Instagram className="w-4 h-4 cursor-pointer hover:opacity-80 transition-opacity" />
-                <Youtube className="w-4 h-4 cursor-pointer hover:opacity-80 transition-opacity" />
-              </div>
+              <SocialLinks className="flex items-center gap-3" iconClass="w-4 h-4" />
             </div>
           </div>
         </Container>
@@ -134,18 +104,7 @@ const TopBar = () => {
                   Guimba, Nueva Ecija
                 </span>
               </Link>
-              <div className="flex items-center gap-2">
-                <a
-    href={facebookLink}
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-                  <Facebook className="w-3.5 h-3.5 cursor-pointer hover:opacity-80 transition-opacity" />
-                </a>
-                <Twitter className="w-3.5 h-3.5 cursor-pointer hover:opacity-80 transition-opacity" />
-                <Instagram className="w-3.5 h-3.5 cursor-pointer hover:opacity-80 transition-opacity" />
-                <Youtube className="w-3.5 h-3.5 cursor-pointer hover:opacity-80 transition-opacity" />
-              </div>
+              <SocialLinks className="flex items-center gap-2" iconClass="w-3.5 h-3.5" />
             </div>
           </div>
         </Container>
@@ -155,39 +114,16 @@ const TopBar = () => {
     style={{ backgroundColor: "#a10000" }}
   >
         <Container>
-          <div className="px-1 py-1.5 text-xs space-y-1 flex flex-col items-center">
-            <div className="flex flex-col items-start gap-1 w-full">
-              <EmailLinks stacked size="text-[10px]" icon="w-3 h-3" />
-              <span className="flex items-center gap-1">
-                <Phone className="w-3 h-3" />
-                <span className="text-[10px] whitespace-nowrap">
-                    0443252836
-                </span>
-              </span>
-            </div>
-            <div className="flex items-center justify-between w-full">
-              <Link
-    href="/location"
-    className="flex items-center gap-1 hover:opacity-80 transition-opacity text-center"
-  >
-                <MapPin className="w-3 h-3 flex-shrink-0" />
-                <span className="text-[10px] underline underline-offset-2 whitespace-nowrap">
-                  Guimba, Nueva Ecija
-                </span>
-              </Link>
-              <div className="flex items-center gap-1.5">
-                <a
-    href={facebookLink}
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-                  <Facebook className="w-3 h-3 cursor-pointer hover:opacity-80 transition-opacity" />
-                </a>
-                <Twitter className="w-3 h-3 cursor-pointer hover:opacity-80 transition-opacity" />
-                <Instagram className="w-3 h-3 cursor-pointer hover:opacity-80 transition-opacity" />
-                <Youtube className="w-3 h-3 cursor-pointer hover:opacity-80 transition-opacity" />
-              </div>
-            </div>
+          <div className="flex h-8 items-center gap-3 text-[11px]">
+            <a href="mailto:business@telexph.com" title="for business partnership" className="flex min-w-0 items-center gap-1.5 py-1.5 -my-1.5 hover:opacity-80 transition-opacity">
+              <Mail className="w-3 h-3 shrink-0" />
+              <span className="truncate">business@telexph.com</span>
+            </a>
+            <span className="flex shrink-0 items-center gap-1.5">
+              <Phone className="w-3 h-3" />
+              <span className="whitespace-nowrap">0443252836</span>
+            </span>
+            <SocialLinks className="ml-auto flex shrink-0 items-center gap-2" iconClass="w-3 h-3" />
           </div>
         </Container>
       </div>

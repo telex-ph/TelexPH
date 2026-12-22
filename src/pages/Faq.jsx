@@ -5,7 +5,7 @@ import Nav from "@/components/Home/Navbar/Nav";
 import MobileNav from "@/components/Home/Navbar/MobileNav";
 import Footer from "@/components/Footer/Footer";
 import { FAQ_GROUPS } from "@/data/faq";
-import { LOGISTICS_CTA_URL } from "@/constant/links";
+import { DISCOVERY_CALL_URL } from "@/constant/links";
 import { COLORS, FONTS } from "@/constant/styles";
 
 const RED = COLORS.primary;
@@ -27,7 +27,7 @@ const jsonLd = {
 
 /** Same words as the JSON-LD; only the "book a discovery call" phrase becomes a link. */
 const withBookingLink = (text) => text.split(/(book a discovery call)/i).map((part, i) => (i % 2
-  ? <a key={i} href={LOGISTICS_CTA_URL} target="_blank" rel="noopener noreferrer" className="font-semibold underline" style={{ color: RED }}>{part}</a>
+  ? <a key={i} href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer" className="font-semibold underline" style={{ color: RED }}>{part}</a>
   : part));
 
 /** Native <details> accordion: answers stay in the prerendered HTML even when closed, and work without JS.

@@ -71,7 +71,7 @@ function BlogsHero() {
     style={{
       fontFamily: FONTS.openSans,
       fontWeight: FONT_WEIGHTS.bold,
-      fontSize: "10px",
+      fontSize: "11px",
       color: COLORS.dark
     }}
   >

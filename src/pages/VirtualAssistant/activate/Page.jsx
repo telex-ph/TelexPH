@@ -251,7 +251,7 @@ function ActivateContent() {
   }
         <div className="relative w-full md:w-[300px] flex flex-col justify-center px-8 py-10 gap-6" style={{ background: "#fdf8f8" }}>
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-widest mb-4" style={{ color: "#8B0000" }}>Password Requirements</p>
+            <p className="text-[11px] font-bold uppercase tracking-widest mb-4" style={{ color: "#8B0000" }}>Password Requirements</p>
             {[
     ["At least 8 characters", password.length >= 8],
     ["One uppercase letter (A\u2013Z)", /[A-Z]/.test(password)],
@@ -259,7 +259,7 @@ function ActivateContent() {
     ["One special character (@#$!...)", /[^A-Za-z0-9]/.test(password)]
   ].map(([label, met]) => <div key={label} className="flex items-center gap-2 mb-2">
                 <div
-    className="w-4 h-4 rounded-full flex items-center justify-center shrink-0 text-[9px] font-bold"
+    className="w-4 h-4 rounded-full flex items-center justify-center shrink-0 text-[11px] font-bold"
     style={{ background: met ? "#dcfce7" : "#f3f4f6", color: met ? "#16a34a" : "#9ca3af" }}
   >
                   {met ? "\u2713" : "\xB7"}

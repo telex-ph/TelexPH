@@ -3,11 +3,12 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter, usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
 import TopBar from "./TopBar";
 import { navLinks } from "@/constant/constant";
 import { SERVICE_PAGES } from "@/data/service-pages";
 import { Poppins, Open_Sans } from "next/font/google";
-import { HiBars3BottomRight, HiChevronRight } from "react-icons/hi2";
+import { HiBars3BottomRight, HiChevronDown, HiChevronRight } from "react-icons/hi2";
 const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "900"],
@@ -201,13 +202,16 @@ const Nav = ({ openNav }) => {
             <div className="hidden lg:flex items-center space-x-6 h-full">
               {navLinks.map((link) => {
     const megaConfig = getMegaConfig(link.label);
-    return <div key={link.id} className="relative h-full flex items-center" onMouseEnter={() => handleMouseEnter(link.id)} onMouseLeave={handleMouseLeave}>
-                    <Link href={link.url} {...link.external ? { target: "_blank", rel: "noopener noreferrer" } : {}} onClick={(e) => link.label === "Resources" ? e.preventDefault() : handleScrollClick(e, link.url)} className="relative py-[30px] flex items-center group">
-                      <span className="text-gray-700 font-open-sans-bold text-sm uppercase tracking-wide transition-colors hover:text-[#a10000]">
+    const isOpen = openDropdownId === link.id;
+    return <div key={link.id} className={`relative h-full flex items-center ${megaConfig ? "" : "pr-[18px] last:pr-0"}`} onMouseEnter={() => handleMouseEnter(link.id)} onMouseLeave={handleMouseLeave}>
+                    <Link href={link.url} {...link.external ? { target: "_blank", rel: "noopener noreferrer" } : {}} onClick={(e) => link.label === "Resources" ? e.preventDefault() : handleScrollClick(e, link.url)} className="relative py-[30px] flex items-center gap-1 group" aria-expanded={megaConfig ? isOpen : undefined}>
+                      <span className={`font-open-sans-bold text-xs xl:text-sm uppercase tracking-wide transition-colors group-hover:text-[#a10000] ${isOpen ? "text-[#a10000]" : "text-gray-700"}`}>
                         {link.label === "Careers" ? "Virtual Assistant" : link.label}
                       </span>
+                      {megaConfig && <HiChevronDown aria-hidden="true" className={`w-3.5 h-3.5 transition duration-200 group-hover:text-[#a10000] ${isOpen ? "rotate-180 text-[#a10000]" : "text-gray-700"}`} />}
                     </Link>
-                    {megaConfig && openDropdownId === link.id && <div className="absolute top-full left-0 mt-[-2px] bg-white border-t-2 border-[#a10000] shadow-xl min-w-[550px] z-20 rounded-b-lg flex overflow-hidden animate-in fade-in slide-in-from-top-1 duration-200">
+                    <AnimatePresence>
+                    {megaConfig && isOpen && <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} transition={{ duration: 0.15, ease: "easeOut" }} className="absolute top-full left-0 mt-[-2px] origin-top bg-white border-t-2 border-[#a10000] shadow-xl min-w-[550px] z-20 rounded-b-lg flex overflow-hidden">
                         <div className="w-[40%] bg-[#f8fafc] px-6 py-6 border-r border-gray-200 flex flex-col font-poppins">
                           <h3 className="text-[#a10000] font-bold text-[11px] uppercase tracking-widest border-b border-[#a10000]/20 pb-2 mb-4">
                             Explore {link.label === "Careers" ? "VA" : link.label}
@@ -234,12 +238,13 @@ const Nav = ({ openNav }) => {
     })}
                           </div>
                         </div>
-                      </div>}
+                      </motion.div>}
+                    </AnimatePresence>
                   </div>;
   })}
             </div>
-            <div className="flex items-center space-x-8 ml-auto">
-              <button onClick={() => router.push("/contact")} className="hidden lg:block bg-[#a10000] hover:bg-red-700 text-white px-6 py-2.5 text-sm font-open-sans-bold transition-colors rounded">
+            <div className="flex shrink-0 items-center space-x-8 ml-auto lg:pl-4">
+              <button onClick={() => router.push("/contact")} className="hidden lg:block whitespace-nowrap bg-[#a10000] hover:bg-red-700 text-white px-6 py-2.5 text-sm font-open-sans-bold transition-colors rounded">
                 CONTACT US
               </button>
               <button onClick={openNav} className="lg:hidden text-gray-700 p-2"><HiBars3BottomRight className="w-6 h-6" /></button>

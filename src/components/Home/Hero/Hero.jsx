@@ -1,6 +1,6 @@
 
 import { motion } from "framer-motion";
-import { RESPONSIVE_HEIGHT } from "@/constant/layout";
+import { ArrowRight } from "lucide-react";
 import { Poppins, Open_Sans } from "next/font/google";
 import PeekingRobot from "./PeekingRobot";
 import { DISCOVERY_CALL_URL } from "@/constant/links";
@@ -17,12 +17,6 @@ const openSans = Open_Sans({
   display: "swap"
 });
 const HERO_BG_IMAGE = "/images/background.webp";
-const AVATARS = [
-  "/avatars/avatar1.webp",
-  "/avatars/avatar2.webp",
-  "/avatars/avatar3.webp",
-  "/avatars/avatar4.webp"
-];
 const FLOATING_CARDS = [
   {
     title: "Seamless Transactions",
@@ -79,7 +73,7 @@ const FLOATING_CARDS = [
 const Hero = () => {
   return <div
     id="home"
-    className={`relative w-full ${RESPONSIVE_HEIGHT.hero} [@media(max-height:500px)]:h-auto [@media(max-height:500px)]:min-h-[520px] overflow-hidden ${poppins.variable} ${openSans.variable}`}
+    className={`relative w-full h-auto sm:h-[90vh] md:h-[100vh] sm:max-h-[800px] md:max-h-[900px] [@media(max-height:500px)]:h-auto [@media(max-height:500px)]:min-h-[520px] overflow-hidden ${poppins.variable} ${openSans.variable}`}
   >
       {
     /* LCP image: real <img> so the browser discovers it early (was a CSS background). */
@@ -99,13 +93,13 @@ const Hero = () => {
       {
     /* Main Content */
   }
-      <div className="relative z-10 w-full h-full flex items-end sm:items-center pb-32 sm:pb-0 pt-0 sm:pt-20 lg:pt-0 [@media(max-height:500px)]:items-center [@media(max-height:500px)]:pt-[130px] [@media(max-height:500px)]:pb-8">
+      <div className="relative z-10 w-full h-full flex items-start sm:items-center pb-40 min-[360px]:pb-48 sm:pb-0 pt-36 sm:pt-20 lg:pt-0 [@media(max-height:500px)]:items-center [@media(max-height:500px)]:pt-[130px] [@media(max-height:500px)]:pb-8">
         <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {
     /* Left Section */
   }
-            <div className="lg:col-span-12 xl:col-span-5 lg:pl-20 px-4 sm:px-0 xl:max-w-xl">
+            <div className="lg:col-span-12 xl:col-span-5 lg:pl-20 xl:max-w-xl">
               <h1
     className="text-[30px] sm:text-[36px] md:text-[42px] lg:text-[46px] text-white font-poppins-black leading-tight mb-4 sm:mb-5"
   >
@@ -130,30 +124,15 @@ const Hero = () => {
     href={DISCOVERY_CALL_URL}
     target="_blank"
     rel="noopener noreferrer"
-    className="inline-block rounded px-6 sm:px-7 py-2 sm:py-2.5 text-xs font-open-sans-bold uppercase tracking-wide bg-white text-[#a10000] transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg hover:bg-gray-100"
+    className="group relative inline-flex items-center gap-2 overflow-hidden rounded-md px-6 sm:px-7 py-3 text-xs font-open-sans-bold uppercase tracking-wide bg-white text-[#a10000]"
   >
-                  Book a 15-Minute Discovery Call
-                </a>
-              </div>
-
-              {
-    /* Reviews */
-  }
-              <div
-    className="flex items-center"
-  >
-                <div className="flex -space-x-2 mr-4">
-                  {AVATARS.map((src, idx) => <div
-    key={idx}
-    className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-white overflow-hidden shadow-md"
-  >
-                      <img
-    src={src}
-    alt={`Avatar ${idx + 1}`}
-    className="w-full h-full object-cover"
+                  <span
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,#ffffff_30%,#ffd6d6_100%)] opacity-0 transition-opacity duration-200 ease-in group-hover:opacity-100"
   />
-                    </div>)}
-                </div>
+                  <span className="relative">Book a 15-Minute Discovery Call</span>
+                  <ArrowRight aria-hidden="true" className="relative h-4 w-4 shrink-0 transition-transform duration-200 ease-in group-hover:translate-x-1" />
+                </a>
               </div>
             </div>
 
@@ -185,7 +164,7 @@ const Hero = () => {
     initial={{ opacity: 0, x: 50 }}
     animate={{ opacity: 1, x: 0 }}
     transition={{ duration: 0.8, delay: 0.2 * idx }}
-    className="bg-white p-3 xl:p-4 rounded-xl shadow-2xl hover:shadow-3xl hover:-translate-y-1 transition-all duration-300"
+    className="bg-white p-3 xl:p-4 rounded-xl shadow-2xl"
   >
                     <div className="flex items-start space-x-2">
                       <div className="w-8 h-8 xl:w-10 xl:h-10 bg-red-50 rounded-lg flex items-center justify-center">
@@ -210,7 +189,7 @@ const Hero = () => {
       {
     /* 🤖 Robot – small peek on mobile/tablet, own bubble scales down with it. Hidden on short/landscape phone viewports where there isn't room. */
   }
-      <div className="block lg:hidden [@media(max-height:500px)]:!hidden scale-[0.48] origin-bottom-left">
+      <div className="block lg:hidden [@media(max-height:500px)]:!hidden scale-[0.6] min-[360px]:scale-[0.75] origin-bottom-left">
         <PeekingRobot />
       </div>
 

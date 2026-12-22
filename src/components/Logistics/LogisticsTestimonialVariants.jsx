@@ -44,7 +44,6 @@ const CardGrid = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.55, delay: i * 0.12 }}
-            whileHover={{ y: -8 }}
             className={`relative rounded-3xl bg-white border p-8 flex flex-col ${i === 1 ? "md:-translate-y-4" : ""}`}
             style={{ borderColor: i === 1 ? RED : "#e5e7eb", boxShadow: i === 1 ? "0 20px 40px rgba(161,0,0,.14)" : "0 1px 2px rgba(0,0,0,.04)" }}
           >

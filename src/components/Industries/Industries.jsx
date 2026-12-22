@@ -33,7 +33,7 @@ export const INDUSTRIES = [
 
 const IndustryRow = ({ Icon, title, description, image, imagePosition = "center", index }) => {
   return <div
-    className="group relative isolate overflow-hidden rounded-3xl bg-white/90 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_26px_50px_-28px_rgba(83,6,7,0.35)]"
+    className="group relative isolate overflow-hidden rounded-3xl bg-white/90 backdrop-blur-sm transition-all duration-500 hover:shadow-[0_26px_50px_-28px_rgba(83,6,7,0.35)]"
     style={{ border: "1px solid #eee", boxShadow: "0 8px 24px -18px rgba(0,0,0,0.25)" }}
   >
       {/* Soft tint on hover */}
@@ -60,7 +60,7 @@ const IndustryRow = ({ Icon, title, description, image, imagePosition = "center"
 
       <div className="grid items-center gap-5 px-6 py-7 sm:px-8 md:grid-cols-[auto_minmax(0,1.25fr)_minmax(0,1.2fr)_5rem] md:gap-8 md:py-9">
         <span
-    className="select-none leading-none text-[#ece7e7] transition-colors duration-500 group-hover:text-[#a1000033]"
+    className="w-[84px] select-none leading-none text-[#ece7e7] transition-colors duration-500 group-hover:text-[#a1000033]"
     style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 900, fontSize: "56px" }}
   >
           {String(index + 1).padStart(2, "0")}

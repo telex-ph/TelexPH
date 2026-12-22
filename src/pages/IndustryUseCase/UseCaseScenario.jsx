@@ -70,7 +70,7 @@ const UseCaseScenario = () => {
         <div className="mb-16">
           <div className="flex flex-col items-start text-left">
             <span
-    className={`${FONT_CLASSES.openSansBold} text-[10px] md:text-[14px] uppercase tracking-[0.25em] mb-4`}
+    className={`${FONT_CLASSES.openSansBold} text-[11px] md:text-[14px] uppercase tracking-[0.25em] mb-4`}
     style={{ color: COLORS.primary }}
   >
               — Use Case Scenario
@@ -90,7 +90,7 @@ const UseCaseScenario = () => {
     { icon: Clock, label: "50% Faster Resolution" }
   ].map((pill, idx) => <div key={idx} className="flex items-center gap-2 bg-gray-50 px-4 py-2 rounded-md border border-gray-100 shadow-sm">
                   <pill.icon size={12} style={{ color: COLORS.primary }} />
-                  <span className="text-[8px] md:text-[10px] font-bold text-gray-600 uppercase tracking-wider">{pill.label}</span>
+                  <span className="text-[11px] md:text-[11px] font-bold text-gray-600 uppercase tracking-wider">{pill.label}</span>
                 </div>)}
             </div>
 
@@ -111,9 +111,9 @@ const UseCaseScenario = () => {
                 <div className="flex-1 w-full flex">
                   <div className={`bg-white p-8 md:p-10 rounded-xl border border-gray-100 shadow-lg w-full flex flex-col justify-center ${i % 2 !== 0 ? "md:text-right" : "md:text-left"}`}>
                     <div className={`flex flex-col ${i % 2 !== 0 ? "md:items-end" : "md:items-start"}`}>
-                      <span className={`${FONT_CLASSES.openSansBold} text-[10px] md:text-[14px] text-gray-300 uppercase tracking-[0.2em] mb-1 block`}>Stage 0{step.id}</span>
+                      <span className={`${FONT_CLASSES.openSansBold} text-[11px] md:text-[14px] text-gray-300 uppercase tracking-[0.2em] mb-1 block`}>Stage 0{step.id}</span>
                       <h4 className={`font-poppins font-bold text-xl md:text-2xl mb-1 uppercase tracking-tight`} style={{ color: "#282828" }}>{step.title}</h4>
-                      <p className={`${FONT_CLASSES.openSansBold} text-[10px] md:text-[12px] uppercase tracking-widest mb-6`} style={{ color: COLORS.primary }}>{step.subtitle}</p>
+                      <p className={`${FONT_CLASSES.openSansBold} text-[11px] md:text-[12px] uppercase tracking-widest mb-6`} style={{ color: COLORS.primary }}>{step.subtitle}</p>
                       
                       <p className={`${FONT_CLASSES.rubikRegular} text-[14px] md:text-[16px] text-gray-500 leading-relaxed mb-8 font-normal`}>
                         {step.desc}
@@ -122,7 +122,7 @@ const UseCaseScenario = () => {
                       <div className={`flex flex-wrap gap-x-5 gap-y-3 pt-6 border-t border-gray-50 w-full ${i % 2 !== 0 ? "md:justify-end" : "md:justify-start"}`}>
                         {step.details.map((detail, dIdx) => <div key={dIdx} className="flex items-center gap-1.5">
                             <CheckCircle2 size={14} style={{ color: COLORS.primary }} className="flex-shrink-0" />
-                            <span className={`${FONT_CLASSES.openSansBold} text-[8px] md:text-[10px] text-gray-700 uppercase tracking-wide`}>{detail}</span>
+                            <span className={`${FONT_CLASSES.openSansBold} text-[11px] md:text-[11px] text-gray-700 uppercase tracking-wide`}>{detail}</span>
                           </div>)}
                       </div>
                     </div>
@@ -143,14 +143,14 @@ const UseCaseScenario = () => {
                     <img
     src={step.image}
     alt={step.title}
-    className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+    className="absolute inset-0 w-full h-full object-cover"
   />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-60" />
                     
                     <div className={`absolute bottom-6 ${i % 2 !== 0 ? "left-6" : "right-6"}`}>
                       <div className="bg-white/95 backdrop-blur-sm px-4 py-2 rounded-md flex items-center gap-3 border border-white shadow-xl">
                         <TrendingUp size={14} style={{ color: COLORS.primary }} />
-                        <span className="text-[8px] md:text-[10px] font-black text-gray-900 uppercase tracking-tight">{step.metric}</span>
+                        <span className="text-[11px] md:text-[11px] font-black text-gray-900 uppercase tracking-tight">{step.metric}</span>
                       </div>
                     </div>
                   </div>
@@ -167,7 +167,7 @@ const UseCaseScenario = () => {
                   <div className="p-2 bg-gray-50 rounded-md">
                     <Database size={20} style={{ color: COLORS.primary }} />
                   </div>
-                  <span className={`${FONT_CLASSES.openSansBold} text-[10px] md:text-[14px] uppercase tracking-[0.4em] text-gray-400`}>Outcome Summary</span>
+                  <span className={`${FONT_CLASSES.openSansBold} text-[11px] md:text-[14px] uppercase tracking-[0.4em] text-gray-400`}>Outcome Summary</span>
                 </div>
                 <h3 className={`font-poppins font-bold text-2xl md:text-4xl mb-6 uppercase tracking-tighter leading-tight`} style={{ color: "#282828" }}>
                   Seamless Resolution 
@@ -176,7 +176,7 @@ const UseCaseScenario = () => {
                 </h3>
                 
                 <p className={`${FONT_CLASSES.rubikRegular} text-[14px] md:text-[16px] text-gray-500 leading-relaxed max-w-lg font-normal`}>
-                  Our orchestration layer ensures that neither the agent nor the customer experiences friction, leading to a <span className="text-gray-900 font-bold uppercase text-[9px] md:text-[11px]">superior service delivery model</span>.
+                  Our orchestration layer ensures that neither the agent nor the customer experiences friction, leading to a <span className="text-gray-900 font-bold uppercase text-[11px] md:text-[11px]">superior service delivery model</span>.
                 </p>
               </div>
 
@@ -187,7 +187,7 @@ const UseCaseScenario = () => {
   ].map((stat, sIdx) => <div key={sIdx} className="flex-1 lg:flex-none bg-white border border-gray-100 p-4 md:p-10 rounded-xl text-center lg:min-w-[220px] shadow-sm">
                     <p className={`${FONT_CLASSES.openSansBold} text-2xl md:text-5xl text-gray-900 mb-2 tracking-tighter`}>{stat.value}</p>
                     <div className="h-1 w-10 mx-auto mb-2 md:mb-4 rounded-full" style={{ backgroundColor: `${COLORS.primary}20` }} />
-                    <p className="text-[8px] md:text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em]">{stat.label}</p>
+                    <p className="text-[11px] md:text-[11px] font-bold text-gray-400 uppercase tracking-[0.2em]">{stat.label}</p>
                   </div>)}
               </div>
             </div>

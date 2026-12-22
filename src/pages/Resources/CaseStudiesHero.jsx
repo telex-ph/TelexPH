@@ -53,7 +53,7 @@ function CaseStudiesHero() {
           </p>
 
           <div
-    className="text-[10px] uppercase tracking-widest"
+    className="text-[11px] uppercase tracking-widest"
     style={{
       fontFamily: FONTS.openSans,
       fontWeight: FONT_WEIGHTS.medium,

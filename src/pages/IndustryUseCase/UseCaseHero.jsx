@@ -25,7 +25,7 @@ function CaseStudiesHero() {
             Explore how our integrated outsourcing solutions empower different industries to achieve operational excellence and sustainable growth through data-driven strategies.
           </p>
 
-          <div className="uppercase tracking-widest text-[10px] md:text-[12px]" style={{ fontFamily: FONTS.openSans, fontWeight: FONT_WEIGHTS.bold, color: getColorWithOpacity("dark", 0.7) }}>
+          <div className="uppercase tracking-widest text-[11px] md:text-[12px]" style={{ fontFamily: FONTS.openSans, fontWeight: FONT_WEIGHTS.bold, color: getColorWithOpacity("dark", 0.7) }}>
             <Link href="/" className="transition-colors" style={{ color: getColorWithOpacity("dark", 0.7) }}>Home</Link>
             <span className="mx-2">&gt;&gt;</span>
             <span style={{ color: COLORS.primary }}>Industry Use Case</span>

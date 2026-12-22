@@ -70,7 +70,7 @@ export const Bento = () => {
         </motion.div>
 
         {[b, c].map((t, i) => (
-          <motion.figure key={i} {...fadeUp(reduce, 3 + i)} whileHover={{ y: -6 }} className="md:col-span-3 rounded-3xl bg-white border border-gray-200 p-6 flex flex-col justify-between">
+          <motion.figure key={i} {...fadeUp(reduce, 3 + i)} className="md:col-span-3 rounded-3xl bg-white border border-gray-200 p-6 flex flex-col justify-between">
             <blockquote className="text-gray-700 leading-relaxed">&ldquo;{t.quote}&rdquo;</blockquote>
             <figcaption className="mt-5 flex items-center gap-3">
               <Photo src={t.photo} name={t.name} className="w-11 h-11" ring="#e5e7eb" />

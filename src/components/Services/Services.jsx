@@ -187,7 +187,7 @@ const ServiceCard = ({ service, index = 0 }) => {
       background: "rgba(255,255,255,0.93)",
       borderRadius: "999px",
       padding: "3px 11px",
-      fontSize: "10px",
+      fontSize: "11px",
       fontWeight: 600,
       color: DARK_RED,
       letterSpacing: "0.05em",
@@ -266,7 +266,7 @@ const ServiceCard = ({ service, index = 0 }) => {
       borderRadius: "999px",
       background: "#f9fafb",
       border: "1px solid #e5e7eb",
-      fontSize: "10px",
+      fontSize: "11px",
       fontWeight: 500,
       color: "#374151",
       fontFamily: "'Poppins', sans-serif"

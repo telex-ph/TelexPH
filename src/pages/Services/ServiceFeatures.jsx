@@ -172,7 +172,7 @@ const ServiceCard = ({ service, index, onSelect, onAuditClick, isSelected }) => 
       right: "14px",
       zIndex: 5,
       fontFamily: FONT_MONO,
-      fontSize: "10px",
+      fontSize: "11px",
       letterSpacing: "0.1em",
       color: "#fff",
       opacity: 0.7
@@ -360,7 +360,7 @@ const FilterButton = ({ label, icon, active, count, onClick, accentColor = "#a10
       padding: "0 4px",
       borderRadius: "6px",
       background: active ? "rgba(255,255,255,0.22)" : `${accentColor}14`,
-      fontSize: "10px",
+      fontSize: "11px",
       fontWeight: 600,
       color: active ? "#fff" : accentColor,
       lineHeight: 1

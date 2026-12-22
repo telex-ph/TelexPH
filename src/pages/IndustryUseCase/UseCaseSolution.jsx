@@ -33,7 +33,7 @@ const UseCaseSolution = () => {
           <div className="flex flex-col items-start text-left">
             <div className="inline-block mb-4">
               <span
-    className="uppercase tracking-[0.25em] py-2 inline-block text-[10px] md:text-[14px]"
+    className="uppercase tracking-[0.25em] py-2 inline-block text-[11px] md:text-[14px]"
     style={{ fontFamily: FONTS.openSans, fontWeight: FONT_WEIGHTS.bold, color: COLORS.primary }}
   >
                 — Solution Architecture
@@ -62,7 +62,7 @@ const UseCaseSolution = () => {
               <div className="mb-8">
                 <span
     className="inline-block py-2 px-5 rounded-md bg-gray-50 text-gray-500 uppercase tracking-widest mb-6"
-    style={{ fontFamily: FONTS.openSans, fontWeight: FONT_WEIGHTS.bold, fontSize: "10px" }}
+    style={{ fontFamily: FONTS.openSans, fontWeight: FONT_WEIGHTS.bold, fontSize: "11px" }}
   >
                   Neural Engine v2.0
                 </span>
@@ -76,7 +76,7 @@ const UseCaseSolution = () => {
                   Analyze historical patterns to forecast future trends, allowing for proactive resource allocation. Unstructured data transitions meet industry standards.
                 </p>
                 <div className="space-y-4 mt-6">
-                  {["Low-Latency API Gateway", "Dynamic API Gateway", "Dynamic Load Balancing"].map((item, idx) => <div key={idx} className="flex items-center gap-5 p-4 rounded-lg bg-gray-50/80 border border-gray-100 shadow-sm transition-transform group-hover:translate-x-1">
+                  {["Low-Latency API Gateway", "Dynamic API Gateway", "Dynamic Load Balancing"].map((item, idx) => <div key={idx} className="flex items-center gap-5 p-4 rounded-lg bg-gray-50/80 border border-gray-100 shadow-sm">
                       <div className="w-3 h-3 rounded-full shadow-inner flex-shrink-0" style={{ backgroundColor: COLORS.primary }} />
                       <p
     className="uppercase tracking-wider"
@@ -93,14 +93,14 @@ const UseCaseSolution = () => {
                <div className="flex-1 min-h-[220px] rounded-xl overflow-hidden shadow-sm">
                  <img
     src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=800"
-    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
+    className="w-full h-full object-cover"
     alt="Tech"
   />
                </div>
                <div className="flex-1 min-h-[220px] rounded-xl overflow-hidden shadow-sm">
                  <img
     src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=800"
-    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
+    className="w-full h-full object-cover"
     alt="Office"
   />
                </div>
@@ -108,7 +108,7 @@ const UseCaseSolution = () => {
           </div>
 
           <div className="md:col-span-4 flex flex-col gap-6">
-            <div className="bg-white border border-gray-100 p-10 rounded-2xl shadow-sm flex flex-col justify-center flex-1 transition-all hover:shadow-md">
+            <div className="bg-white border border-gray-100 p-10 rounded-2xl shadow-sm flex flex-col justify-center flex-1">
                 <h4 className={`${FONT_CLASSES.openSansBold} text-4xl md:text-5xl font-bold mb-3 tracking-tighter`} style={{ color: COLORS.primary }}>80%</h4>
                 <p className={`${FONT_CLASSES.openSansBold} text-xs font-bold text-gray-900 uppercase tracking-widest mb-3`}>Query Automation</p>
                 <div className="w-12 h-1.5 mb-5 rounded-full opacity-20" style={{ backgroundColor: COLORS.primary }} />
@@ -117,7 +117,7 @@ const UseCaseSolution = () => {
                 </p>
             </div>
             
-            <div className="p-10 rounded-2xl text-white relative overflow-hidden flex flex-col justify-center flex-1 transition-all hover:shadow-lg" style={{ backgroundColor: COLORS.primary }}>
+            <div className="p-10 rounded-2xl text-white relative overflow-hidden flex flex-col justify-center flex-1" style={{ backgroundColor: COLORS.primary }}>
                 <div className="relative z-10">
                     <h4 className={`${FONT_CLASSES.openSansBold} text-4xl md:text-5xl font-bold mb-3 tracking-tighter`}>24/7</h4>
                     <p className={`${FONT_CLASSES.openSansBold} text-xs font-bold text-white uppercase tracking-widest mb-3`}>System Reliability</p>
@@ -132,15 +132,15 @@ const UseCaseSolution = () => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 mt-6">
-          {secondarySolutions.map((item, index) => <div key={index} className="bg-white border border-gray-100 p-5 md:p-7 rounded-xl hover:border-gray-200 transition-all group shadow-sm flex flex-col">
+          {secondarySolutions.map((item, index) => <div key={index} className="bg-white border border-gray-100 p-5 md:p-7 rounded-xl group shadow-sm flex flex-col">
               <div className="w-full h-40 rounded-lg mb-6 overflow-hidden bg-gray-50">
                 <img
     src={item.image}
     alt={item.title}
-    className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
+    className="w-full h-full object-cover"
   />
               </div>
-              <p className="text-[8px] md:text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 mb-2">{item.tag}</p>
+              <p className="text-[11px] md:text-[11px] font-bold uppercase tracking-[0.2em] text-gray-400 mb-2">{item.tag}</p>
               <h4 className={`${FONT_CLASSES.openSansBold} text-base md:text-lg font-bold text-gray-800 mb-3 uppercase tracking-tight`}>
                 {item.title}
               </h4>

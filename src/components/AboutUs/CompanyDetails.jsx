@@ -26,7 +26,7 @@ const rise = (delay = 0) => ({
 const CompanyDetails = () => {
   const router = useRouter();
   const AboutUsButton = ({ isLargeScreen = false }) => <div
-    className={`flex items-center gap-4 flex-shrink-0 cursor-pointer hover:opacity-80 transition-opacity ${isLargeScreen ? "justify-end" : "justify-center"}`}
+    className={`flex items-center gap-4 flex-shrink-0 cursor-pointer hover:opacity-80 transition-opacity ${isLargeScreen ? "justify-end" : "justify-start"}`}
     onClick={() => router.push("/about")}
     role="button"
     tabIndex={0}
@@ -57,13 +57,13 @@ const CompanyDetails = () => {
         {isLargeScreen ? "About Us" : "View About Us"}
       </p>
     </div>;
-  return <div className="py-12">
+  return <div className="pb-12 lg:py-12">
       <div className={DEFAULT_MAX_WIDTH_CLASS}>
         {
     /* Large Screen Button */
   }
-        <div className="flex justify-end mb-4">
-          <div className="hidden lg:flex justify-end mb-4">
+        <div className="hidden lg:flex justify-end mb-4">
+          <div className="flex justify-end mb-4">
             <AboutUsButton isLargeScreen={true} />
           </div>
         </div>
@@ -77,7 +77,7 @@ const CompanyDetails = () => {
   }
           <motion.div
     {...rise()}
-    className={`relative bg-white shadow-xl p-5 rounded-xl border-t-4 transition duration-300 hover:-translate-y-1 hover:shadow-2xl flex flex-col justify-between lg:col-span-1
+    className={`relative bg-white shadow-xl p-5 rounded-xl border-t-4 flex flex-col justify-between lg:col-span-1
               border-t-[${COLORS.primary}] order-1`}
   >
             <div className="flex items-center gap-2 mb-3">
@@ -133,10 +133,10 @@ const CompanyDetails = () => {
     transition={{ duration: 0.4, delay: 0.25 + i * 0.07 }}
     className="group flex items-start gap-3 text-[15px] leading-snug"
   >
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-white transition-transform group-hover:scale-110" style={{ background: COLORS.primary }}>
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-white" style={{ background: COLORS.primary }}>
                     <Check className="h-3 w-3" strokeWidth={3} />
                   </span>
-                  <span className="transition-colors group-hover:text-gray-900">{item}</span>
+                  <span>{item}</span>
                 </motion.li>)}
             </ul>
           </motion.div>
@@ -165,7 +165,7 @@ const CompanyDetails = () => {
           {
     /* Mobile Button */
   }
-          <div className="lg:hidden col-span-full flex justify-center order-5 p-4">
+          <div className="lg:hidden col-span-full flex justify-start order-5 py-4">
             <AboutUsButton isLargeScreen={false} />
           </div>
         </div>

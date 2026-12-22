@@ -25,6 +25,13 @@ export const BLOG_POST_PATH = /^\/resources\/blogs\/[^/]+\/?$/i;
 /** One case study: /resources/case-studies/<slug>. Head tags come from the case study (pages/CaseStudyDetails.jsx). */
 export const CASE_STUDY_PATH = /^\/resources\/case-studies\/[^/]+\/?$/i;
 
+/** One newsletter issue. */
+const NEWSLETTER_ISSUE_PATH = /^\/resources\/newsletter\/[^/]+\/?$/i;
+
+/** RouteSeo skips these. */
+export const setsOwnHeadTags = (pathname) =>
+  [BLOG_POST_PATH, CASE_STUDY_PATH, NEWSLETTER_ISSUE_PATH].some((path) => path.test(pathname));
+
 /** Public URL of a case study; the old ?id= URL only when a record has no slug. */
 export const caseStudyPath = (c) => (c.slug ? `/resources/case-studies/${c.slug}` : `/resources/casestudiescarddetails?id=${c.id ?? c._id}`);
 

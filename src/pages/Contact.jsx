@@ -5,7 +5,6 @@ import Footer from "@/components/Footer/Footer";
 import ContactHero from "./Contact/ContactHero";
 import ContactInfo from "./Contact/ContactInfo";
 import ContactForm from "./Contact/ContactForm";
-import ContactSection from "./Contact/ContactSection";
 import OfficeLocationHeader from "./Contact/OfficeLocationHeader";
 const COLORS = {
   white: "#ffffff"
@@ -26,8 +25,6 @@ const ContactPage = () => {
       <MobileNav showNav={showNav} closeNav={() => setShowNav(false)} />
 
       <ContactHero />
-
-      <ContactSection />
 
       <section className="py-16" style={{ backgroundColor: "#f9fafb" }}>
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">

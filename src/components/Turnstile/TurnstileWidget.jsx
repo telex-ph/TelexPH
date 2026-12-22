@@ -22,7 +22,7 @@ function loadTurnstileScript() {
     document.head.appendChild(script);
   });
 }
-function TurnstileWidget({ onVerify, onExpire, className, theme = "light" }) {
+function TurnstileWidget({ onVerify, onExpire, className, theme = "light", appearance = "always" }) {
   const containerRef = useRef(null);
   const widgetIdRef = useRef(null);
   const onVerifyRef = useRef(onVerify);
@@ -47,7 +47,8 @@ function TurnstileWidget({ onVerify, onExpire, className, theme = "light" }) {
         sitekey: siteKey,
         callback: (token) => onVerifyRef.current(token),
         "expired-callback": () => onExpireRef.current?.(),
-        theme
+        theme,
+        appearance
       });
     });
     return () => {
@@ -56,7 +57,7 @@ function TurnstileWidget({ onVerify, onExpire, className, theme = "light" }) {
         window.turnstile.remove(widgetIdRef.current);
       }
     };
-  }, [siteKey, theme, exempt]);
+  }, [siteKey, theme, appearance, exempt]);
   if (exempt) return null;
   if (!siteKey) {
     return <p className="text-xs text-red-500 font-open-sans">

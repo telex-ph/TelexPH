@@ -116,7 +116,7 @@ function BlogsList({ blogs, onArticleClick, searchQuery, viewMode, activeTab, ca
                   <img src={cloudinaryUrl(post.picture, 160)} className="w-full h-full object-cover" alt={post.title} loading="lazy" />
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-[10px] font-normal text-[#800000] uppercase tracking-widest mb-0.5">{post.mainCategory}</span>
+                  <span className="text-[11px] font-normal text-[#800000] uppercase tracking-widest mb-0.5">{post.mainCategory}</span>
                   <h4 className="text-[13px] font-bold leading-snug group-hover:text-[#800000] line-clamp-2 transition-colors" style={{ color: "#282828" }}>
                     {post.title}
                   </h4>
@@ -159,10 +159,10 @@ function BlogsList({ blogs, onArticleClick, searchQuery, viewMode, activeTab, ca
       loading="lazy"
     />
                 <div className="absolute top-4 left-4 flex flex-wrap gap-2">
-                  <span className="bg-white/95 backdrop-blur-sm text-[#800000] px-3 py-1 rounded-lg text-[9px] font-bold uppercase tracking-widest shadow-md">
+                  <span className="bg-white/95 backdrop-blur-sm text-[#800000] px-3 py-1 rounded-lg text-[11px] font-bold uppercase tracking-widest shadow-md">
                     {blog.mainCategory}
                   </span>
-                  {blog.subcategory && <span className="bg-[#800000]/90 backdrop-blur-sm text-white px-3 py-1 rounded-lg text-[9px] font-medium tracking-wide shadow-md">
+                  {blog.subcategory && <span className="bg-[#800000]/90 backdrop-blur-sm text-white px-3 py-1 rounded-lg text-[11px] font-medium tracking-wide shadow-md">
                       {blog.subcategory}
                     </span>}
                 </div>
@@ -172,7 +172,7 @@ function BlogsList({ blogs, onArticleClick, searchQuery, viewMode, activeTab, ca
                 <div>
                   <div className="flex items-center gap-2 mb-3">
                     <div className="w-1 h-1 rounded-full bg-[#800000] opacity-60" />
-                    <span className="text-[10px] font-normal text-gray-400 uppercase tracking-widest">{blog.author}</span>
+                    <span className="text-[11px] font-normal text-gray-400 uppercase tracking-widest">{blog.author}</span>
                   </div>
                   
                   <h3
@@ -209,10 +209,10 @@ function BlogsList({ blogs, onArticleClick, searchQuery, viewMode, activeTab, ca
               <div className="relative aspect-[2.6/1] m-4 overflow-hidden rounded-lg bg-gray-50">
                 <img src={cloudinaryUrl(blog.picture, 828)} className="w-full h-full object-cover transition-transform duration-[1.2s] group-hover:scale-110" alt={blog.title} loading="lazy" />
                 <div className="absolute top-4 left-4 flex flex-wrap gap-2">
-                  <span className="bg-white/95 backdrop-blur-sm text-[#800000] px-3 py-1 rounded-lg text-[9px] font-bold uppercase tracking-widest shadow-md">
+                  <span className="bg-white/95 backdrop-blur-sm text-[#800000] px-3 py-1 rounded-lg text-[11px] font-bold uppercase tracking-widest shadow-md">
                     {blog.mainCategory}
                   </span>
-                  {blog.subcategory && <span className="bg-[#800000]/90 backdrop-blur-sm text-white px-3 py-1 rounded-lg text-[9px] font-medium tracking-wide shadow-md">
+                  {blog.subcategory && <span className="bg-[#800000]/90 backdrop-blur-sm text-white px-3 py-1 rounded-lg text-[11px] font-medium tracking-wide shadow-md">
                       {blog.subcategory}
                     </span>}
                 </div>
@@ -221,7 +221,7 @@ function BlogsList({ blogs, onArticleClick, searchQuery, viewMode, activeTab, ca
               <div className="px-8 pb-6 pt-2 flex flex-col flex-grow">
                 <div className="flex items-center gap-2 mb-2">
                   <div className="w-1 h-1 rounded-full bg-[#800000] opacity-60" />
-                  <span className="text-[10px] font-normal text-gray-400 uppercase tracking-widest">{blog.author}</span>
+                  <span className="text-[11px] font-normal text-gray-400 uppercase tracking-widest">{blog.author}</span>
                 </div>
                 
                 <h3

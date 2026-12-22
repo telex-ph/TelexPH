@@ -42,8 +42,8 @@ function ValueCard({ title, desc, Icon, index, side }) {
     aria-hidden
     className={`pointer-events-none absolute top-1/2 hidden h-[3px] w-10 -translate-y-1/2 bg-gradient-to-r lg:block ${fromLeft ? "-right-10 from-[#a10000] to-[#a10000]/20" : "-left-10 from-[#a10000]/20 to-[#a10000]"}`}
   />
-      <div className="group relative h-full overflow-hidden rounded-3xl bg-white p-7 ring-1 ring-gray-900/5 shadow-[0_1px_2px_rgba(16,24,40,0.05),0_18px_36px_-16px_rgba(16,24,40,0.28)] transition-all duration-500 hover:-translate-y-1.5 hover:ring-[#a10000]/20 hover:shadow-[0_30px_56px_-20px_rgba(161,0,0,0.45)]">
-        <span aria-hidden className="absolute inset-x-0 top-0 h-1 origin-left scale-x-[0.2] bg-gradient-to-r from-[#c40000] to-[#6f0000] transition-transform duration-500 group-hover:scale-x-100" />
+      <div className="group relative h-full overflow-hidden rounded-3xl bg-white p-7 ring-1 ring-gray-900/5 shadow-[0_1px_2px_rgba(16,24,40,0.05),0_18px_36px_-16px_rgba(16,24,40,0.28)]">
+        <span aria-hidden className="absolute inset-x-0 top-0 h-1 origin-left scale-x-[0.2] bg-gradient-to-r from-[#c40000] to-[#6f0000]" />
         <span
     aria-hidden
     className={`${FONT_CLASSES.poppinsBlack} pointer-events-none absolute -right-2 -top-4 select-none text-[6rem] leading-none text-transparent`}
@@ -53,17 +53,17 @@ function ValueCard({ title, desc, Icon, index, side }) {
         </span>
         <div className="relative flex items-center gap-4">
           <div
-    className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-2xl text-[#a10000] transition-all duration-500 group-hover:rotate-6 group-hover:scale-110 group-hover:bg-gradient-to-br group-hover:from-[#c40000] group-hover:to-[#6f0000] group-hover:text-white group-hover:shadow-[0_14px_28px_-10px_rgba(161,0,0,0.6)]"
+    className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-2xl text-[#a10000]"
     style={{ backgroundColor: COLORS.primaryLight }}
   >
             <Icon className="h-7 w-7" strokeWidth={1.75} />
           </div>
           <div className="flex items-baseline gap-2">
             <span className={`${FONT_CLASSES.openSansBold} text-sm text-[#a10000]`}>To</span>
-            <h3 className={`${FONT_CLASSES.poppinsBlack} text-xl leading-tight transition-colors duration-300 group-hover:text-[#a10000] sm:text-2xl`} style={{ color: COLORS.dark }}>{title}</h3>
+            <h3 className={`${FONT_CLASSES.poppinsBlack} text-xl leading-tight sm:text-2xl`} style={{ color: COLORS.dark }}>{title}</h3>
           </div>
         </div>
-        <span className="relative mt-4 block h-0.5 w-8 rounded-full bg-[#a10000]/30 transition-all duration-500 group-hover:w-20 group-hover:bg-[#a10000]" />
+        <span className="relative mt-4 block h-0.5 w-8 rounded-full bg-[#a10000]/30" />
         <p className={`${rubik.className} relative mt-4 text-[14px] leading-relaxed text-gray-700`}>{desc}</p>
       </div>
     </motion.div>;

@@ -38,9 +38,9 @@ const Partners = ({
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, amount: 0.6 }}
     transition={{ duration: 0.7, ease: "easeOut" }}
-    className="text-center mb-12 md:mb-14 px-4"
+    className="text-left md:text-center mb-12 md:mb-14"
   >
-          <p className="font-open-sans-bold text-[#a10000] uppercase text-sm tracking-widest relative inline-block mb-3 before:content-[''] before:absolute before:top-1/2 before:-left-10 before:w-7 before:h-px before:bg-[#a10000] after:content-[''] after:absolute after:top-1/2 after:-right-10 after:w-7 after:h-px after:bg-[#a10000]">
+          <p className="font-open-sans-bold text-[#a10000] uppercase text-sm tracking-widest relative inline-block mb-3 max-md:before:hidden max-md:after:hidden before:content-[''] before:absolute before:top-1/2 before:-left-10 before:w-7 before:h-px before:bg-[#a10000] after:content-[''] after:absolute after:top-1/2 after:-right-10 after:w-7 after:h-px after:bg-[#a10000]">
             What we help with
           </p>
           <h2 className="font-poppins-black text-4xl md:text-5xl text-gray-900 leading-tight tracking-tight">
@@ -48,10 +48,10 @@ const Partners = ({
             <br className="hidden sm:block" />{" "}
             <span className="text-[#a10000]">Keep Work Moving.</span>
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-xs md:text-sm leading-relaxed text-gray-500">
+          <p className="md:mx-auto mt-5 max-w-2xl text-xs md:text-sm leading-relaxed text-gray-500">
             Dedicated remote teams that handle your customer support and day-to-day operations.
           </p>
-          <div className="mt-5 flex items-center justify-center gap-2" aria-hidden>
+          <div className="mt-5 flex items-center justify-start md:justify-center gap-2" aria-hidden>
             <span className="h-1 w-12 rounded-full bg-[#a10000]" />
             <span className="h-1 w-3 rounded-full bg-[#a10000]/40" />
             <span className="h-1 w-1.5 rounded-full bg-[#a10000]/20" />
@@ -78,7 +78,7 @@ const Partners = ({
       const secondPart = restWords.join(" ");
       return <div
         key={index}
-        className="bg-white rounded-lg md:rounded-xl shadow-xl p-3 md:p-6 flex flex-col items-center text-center hover:shadow-2xl transition-all duration-300 hover:scale-105 relative"
+        className="bg-white rounded-lg md:rounded-xl shadow-xl p-3 md:p-6 flex flex-col items-center text-center relative"
       >
                         <div className="absolute bottom-0 right-0 w-8 md:w-10 lg:w-12 h-8 md:h-10 lg:h-12 bg-[#a10000] rounded-tl-full" />
 
@@ -93,7 +93,7 @@ const Partners = ({
                             {secondPart}
                           </p>}
 
-                        <p className={`${rubik.className} text-gray-600 text-[10px] md:text-sm lg:text-base leading-snug md:leading-relaxed relative z-10`}>
+                        <p className={`${rubik.className} text-gray-600 text-xs md:text-sm lg:text-base leading-snug md:leading-relaxed relative z-10`}>
                           {feature.description}
                         </p>
                       </div>;
@@ -103,7 +103,7 @@ const Partners = ({
             </div>
           </div>
         </div>
-        <div className="h-20 md:h-20 lg:h-24" />
+        <div className="h-14 md:h-20 lg:h-24" />
       </div>
     </div>
   );

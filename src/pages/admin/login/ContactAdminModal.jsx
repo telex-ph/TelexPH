@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { getContactAdminUrl } from "@/lib/api-base";
+import TurnstileWidget from "@/components/Turnstile/TurnstileWidget";
 
 export default function ContactAdminModal({ onClose }) {
   const [name, setName] = useState("");
@@ -8,6 +9,8 @@ export default function ContactAdminModal({ onClose }) {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileKey, setTurnstileKey] = useState(0);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -18,11 +21,11 @@ export default function ContactAdminModal({ onClose }) {
       const res = await fetch(getContactAdminUrl(), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, message }),
+        body: JSON.stringify({ name, email, message, turnstileToken }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setError(data?.message || "Something went wrong. Please try again.");
+        setError(data?.error || data?.message || "Something went wrong. Please try again.");
         return;
       }
       setSent(true);
@@ -30,6 +33,9 @@ export default function ContactAdminModal({ onClose }) {
       setError("Unable to reach the server. Please try again.");
     } finally {
       setIsLoading(false);
+      // A token works once.
+      setTurnstileToken("");
+      setTurnstileKey((k) => k + 1);
     }
   };
 
@@ -138,10 +144,16 @@ export default function ContactAdminModal({ onClose }) {
                   />
                 </div>
 
+                <TurnstileWidget
+                  key={turnstileKey}
+                  onVerify={setTurnstileToken}
+                  onExpire={() => setTurnstileToken("")}
+                />
+
                 <button
                   type="submit"
-                  disabled={isLoading}
-                  className={`w-full bg-[#800000] text-white py-3 rounded-xl font-semibold text-sm tracking-wide hover:bg-[#600000] transition-all shadow-xl shadow-[#800000]/20 active:scale-[0.98] mt-2 font-poppins flex items-center justify-center gap-2 ${isLoading ? "opacity-70" : ""}`}
+                  disabled={isLoading || !turnstileToken}
+                  className={`w-full bg-[#800000] text-white py-3 rounded-xl font-semibold text-sm tracking-wide hover:bg-[#600000] transition-all shadow-xl shadow-[#800000]/20 active:scale-[0.98] mt-2 font-poppins flex items-center justify-center gap-2 ${isLoading || !turnstileToken ? "opacity-70" : ""}`}
                 >
                   {isLoading ? (
                     <>

@@ -5,7 +5,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import FooterLogo from "@/components/Footer/FooterLogo";
 import FooterBottom from "@/components/Footer/FooterBottom";
 import { getLogisticsTabs } from "./LogisticsNav";
-import { LOGISTICS_CTA_URL } from "@/constant/links";
+import { DISCOVERY_CALL_URL } from "@/constant/links";
 import { COLORS } from "@/constant/styles";
 
 const RED = COLORS.primary; // #a10000
@@ -155,7 +155,7 @@ const LogisticsFooter = () => {
                 animate={{ scale: [1, 1.12], opacity: [0.7, 0] }} transition={{ duration: 2, repeat: Infinity, ease: "easeOut" }} />
             )}
             <a
-              href={LOGISTICS_CTA_URL}
+              href={DISCOVERY_CALL_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="group relative inline-flex items-center gap-2 overflow-hidden rounded px-5 py-3 text-xs sm:text-sm font-semibold uppercase tracking-wide text-white transition-transform hover:-translate-y-0.5"

@@ -205,7 +205,7 @@ function CaseStudiesFilter() {
                       <img src={card.image} className="w-full h-full object-cover" alt="Thumb" onError={onImgError} />
                     </div>
                     <div className="flex flex-col">
-                      <span className="text-[10px] font-normal text-[#800000] uppercase tracking-widest mb-0.5">{card.tags[0] || card.type}</span>
+                      <span className="text-[11px] font-normal text-[#800000] uppercase tracking-widest mb-0.5">{card.tags[0] || card.type}</span>
                       <h4 className="text-[13px] font-bold leading-snug group-hover:text-[#800000] line-clamp-2 transition-colors" style={{ color: "#282828" }}>{card.title}</h4>
                     </div>
                   </Link>)}
@@ -223,7 +223,7 @@ function CaseStudiesFilter() {
                   <div className="relative md:w-[320px] aspect-[2.6/1] md:aspect-auto md:h-auto md:min-h-[220px] overflow-hidden bg-gray-50 flex-shrink-0">
                     <img src={card.image} className="w-full h-full md:absolute md:inset-0 object-cover transition-transform duration-[1.2s] group-hover:scale-110" alt={card.title} onError={onImgError} />
                     <div className="absolute top-4 left-4 flex flex-wrap gap-2">
-                      <span className="bg-white/95 backdrop-blur-sm text-[#800000] px-3 py-1 rounded-lg text-[9px] font-bold uppercase tracking-widest shadow-md">{card.tags[0] || card.type}</span>
+                      <span className="bg-white/95 backdrop-blur-sm text-[#800000] px-3 py-1 rounded-lg text-[11px] font-bold uppercase tracking-widest shadow-md">{card.tags[0] || card.type}</span>
                     </div>
                   </div>
                   <div className="px-8 py-6 flex flex-col flex-grow justify-between">
@@ -244,7 +244,7 @@ function CaseStudiesFilter() {
                   <div className="relative aspect-[2.6/1] m-4 overflow-hidden rounded-lg bg-gray-50">
                     <img src={card.image} className="w-full h-full object-cover transition-transform duration-[1.2s] group-hover:scale-110" alt={card.title} onError={onImgError} />
                     <div className="absolute top-4 left-4 flex flex-wrap gap-2">
-                      <span className="bg-white/95 backdrop-blur-sm text-[#800000] px-3 py-1 rounded-lg text-[9px] font-bold uppercase tracking-widest shadow-md">{card.tags[0] || card.type}</span>
+                      <span className="bg-white/95 backdrop-blur-sm text-[#800000] px-3 py-1 rounded-lg text-[11px] font-bold uppercase tracking-widest shadow-md">{card.tags[0] || card.type}</span>
                     </div>
                   </div>
                   <div className="px-8 pb-6 pt-2 flex flex-col flex-grow">

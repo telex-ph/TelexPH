@@ -414,7 +414,7 @@ function CaseStudyDetailsContent() {
                       <div className="absolute top-3 left-3 flex gap-2">
                         <span
     className="bg-white/90 px-2.5 py-1 rounded-full shadow-sm"
-    style={{ fontFamily: FONTS.openSans, fontWeight: FONT_WEIGHTS.bold, fontSize: "10px", letterSpacing: "0.06em", textTransform: "uppercase", color: T.textDark }}
+    style={{ fontFamily: FONTS.openSans, fontWeight: FONT_WEIGHTS.bold, fontSize: "11px", letterSpacing: "0.06em", textTransform: "uppercase", color: T.textDark }}
   >
                           Case studies
                         </span>
@@ -423,7 +423,7 @@ function CaseStudyDetailsContent() {
     style={{
       fontFamily: FONTS.openSans,
       fontWeight: FONT_WEIGHTS.bold,
-      fontSize: "10px",
+      fontSize: "11px",
       letterSpacing: "0.06em",
       textTransform: "uppercase",
       color: item.status.toLowerCase() === "active" ? "#16a34a" : item.status.toLowerCase() === "draft" ? "#ea580c" : T.textDark

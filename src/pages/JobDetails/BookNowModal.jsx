@@ -43,7 +43,7 @@ function BookNowModal({ isOpen, onClose }) {
         {steps.map((s, i) => {
     const isActive = i + 1 <= currentStep || currentStep === 0 && i === 0;
     return <div key={i} className="flex flex-col items-center gap-1.5">
-              <div className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] border transition-all ${isActive ? "bg-[#800000] border-[#800000] text-white" : "bg-white border-slate-300 text-slate-400"}`}>
+              <div className={`w-6 h-6 rounded-full flex items-center justify-center text-[11px] border transition-all ${isActive ? "bg-[#800000] border-[#800000] text-white" : "bg-white border-slate-300 text-slate-400"}`}>
                 {i + 1}
               </div>
               <span className={`text-[11px] tracking-normal ${isActive ? "text-[#800000]" : "text-slate-400"}`}>{s}</span>
@@ -171,19 +171,19 @@ function BookNowModal({ isOpen, onClose }) {
                         <h4 className="text-[11px] text-slate-400 uppercase tracking-widest mb-4">Time Slots</h4>
                         <div className="grid grid-cols-3 gap-3 mb-6">
                           <div className="flex flex-col gap-2">
-                            <span className="text-[10px] text-slate-400 text-center">Hour</span>
+                            <span className="text-[11px] text-slate-400 text-center">Hour</span>
                             <div className="flex flex-col gap-1.5 max-h-[220px] overflow-y-auto custom-thin-scroll pr-1">
                               {hours.map((h) => <TimeSlotButton key={h} item={h} current={hour} onChange={setHour} />)}
                             </div>
                           </div>
                           <div className="flex flex-col gap-2">
-                            <span className="text-[10px] text-slate-400 text-center">Min</span>
+                            <span className="text-[11px] text-slate-400 text-center">Min</span>
                             <div className="flex flex-col gap-1.5">
                               {minutes.map((m) => <TimeSlotButton key={m} item={m} current={minute} onChange={setMinute} />)}
                             </div>
                           </div>
                           <div className="flex flex-col gap-2">
-                            <span className="text-[10px] text-slate-400 text-center">AM/PM</span>
+                            <span className="text-[11px] text-slate-400 text-center">AM/PM</span>
                             <div className="flex flex-col gap-1.5">
                               {periods.map((p) => <TimeSlotButton key={p} item={p} current={period} onChange={setPeriod} />)}
                             </div>
@@ -283,7 +283,7 @@ function BookNowModal({ isOpen, onClose }) {
                           </div>
                           
                           <div className="mb-8 space-y-1">
-                            <p className="text-[10px] text-slate-400 uppercase tracking-widest">Scheduled Date & Time</p>
+                            <p className="text-[11px] text-slate-400 uppercase tracking-widest">Scheduled Date & Time</p>
                             <p className="text-[14px] text-slate-800 tracking-normal leading-relaxed">
                               {monthNames[currentDate.getMonth()]} {selectedDay}, {hour}:{minute} {period}.
                             </p>

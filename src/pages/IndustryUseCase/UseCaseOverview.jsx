@@ -56,7 +56,7 @@ const UseCaseOverview = () => {
         <div className="mb-20 text-left">
           <div className="inline-block mb-4">
             <span
-    className="text-[10px] md:text-[14px] uppercase tracking-[0.25em] py-2 inline-block"
+    className="text-[11px] md:text-[14px] uppercase tracking-[0.25em] py-2 inline-block"
     style={{ fontFamily: FONTS.openSans, fontWeight: FONT_WEIGHTS.bold, color: COLORS.primary }}
   >
               — Strategic Overview
@@ -84,7 +84,7 @@ const UseCaseOverview = () => {
             <img
     src="/images/usecase3.jpg"
     alt="Operations Command Center"
-    className="w-full h-full object-cover transition-all duration-1000 group-hover:scale-105"
+    className="w-full h-full object-cover"
   />
           </div>
 
@@ -92,7 +92,7 @@ const UseCaseOverview = () => {
             <img
     src="/images/usecase5.jpg"
     alt="Data Infrastructure"
-    className="w-full h-full object-cover transition-all duration-1000 group-hover:scale-105"
+    className="w-full h-full object-cover"
   />
           </div>
         </div>
@@ -101,16 +101,16 @@ const UseCaseOverview = () => {
           
           <div className="lg:col-span-7 grid md:grid-cols-2 gap-x-12 gap-y-16">
             {strategies.map((item, i) => <div key={i} className="flex flex-col group">
-                <div className="mb-6 w-14 h-14 rounded-lg flex items-center justify-center transition-all duration-300 group-hover:bg-[#800000] border border-gray-100 group-hover:border-[#800000] bg-white shadow-sm">
+                <div className="mb-6 w-14 h-14 rounded-lg flex items-center justify-center border border-gray-100 bg-white shadow-sm">
                   <item.icon
     size={26}
     strokeWidth={1.5}
-    className="text-[#800000] group-hover:text-white transition-colors duration-300"
+    className="text-[#800000]"
   />
                 </div>
                 <div>
                   <h4
-    className="text-[16px] md:text-[18px] uppercase tracking-tight mb-3 group-hover:text-[#800000] transition-colors"
+    className="text-[16px] md:text-[18px] uppercase tracking-tight mb-3"
     style={{ fontFamily: FONTS.poppins, fontWeight: FONT_WEIGHTS.bold, color: "#282828" }}
   >
                     {item.title}
@@ -133,7 +133,7 @@ const UseCaseOverview = () => {
                   <div className="flex justify-between items-center mb-12">
                     <div className="flex items-center gap-2">
                       <Activity size={16} style={{ color: MAROON }} />
-                      <span className="text-[8px] md:text-[10px] font-black text-gray-400 uppercase tracking-widest font-bold">
+                      <span className="text-[11px] md:text-[11px] font-black text-gray-400 uppercase tracking-widest font-bold">
                         Benchmark {activeStep + 1} of 3
                       </span>
                     </div>
@@ -148,7 +148,7 @@ const UseCaseOverview = () => {
                   </div>
 
                   <div className="animate-in fade-in slide-in-from-right-4 duration-500">
-                    <p className="text-[9px] md:text-[11px] font-black text-gray-400 uppercase tracking-[0.2em] mb-4 font-bold">
+                    <p className="text-[11px] md:text-[11px] font-black text-gray-400 uppercase tracking-[0.2em] mb-4 font-bold">
                       {benchmarks[activeStep].label}
                     </p>
                     <h3
@@ -166,7 +166,7 @@ const UseCaseOverview = () => {
                 <div className="flex items-center justify-between pt-10 border-t border-gray-50">
                   <button
     onClick={handlePrev}
-    className="flex items-center gap-2 text-[8px] md:text-[10px] font-bold uppercase tracking-widest text-gray-400 hover:text-gray-900 transition-colors font-bold"
+    className="flex items-center gap-2 text-[11px] md:text-[11px] font-bold uppercase tracking-widest text-gray-400 hover:text-gray-900 transition-colors font-bold"
   >
                     <ChevronLeft size={16} /> Prev
                   </button>
@@ -177,7 +177,7 @@ const UseCaseOverview = () => {
     style={{ backgroundColor: MAROON }}
   >
                     <span
-    className="text-[8px] md:text-[10px] text-white uppercase tracking-widest pl-1"
+    className="text-[11px] md:text-[11px] text-white uppercase tracking-widest pl-1"
     style={{ fontFamily: FONTS.openSans, fontWeight: FONT_WEIGHTS.bold }}
   >
                       Next Metric

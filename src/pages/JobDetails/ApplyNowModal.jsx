@@ -28,7 +28,7 @@ function ApplyNowModal({ isOpen, onClose, jobTitle, jobDept }) {
         {steps.map((s, i) => {
     const isActive = i + 1 <= currentStep || currentStep === 0 && i === 0;
     return <div key={i} className="flex flex-col items-center gap-1.5">
-              <div className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] border transition-all duration-300 ${isActive ? "bg-[#800000] border-[#800000] text-white shadow-lg shadow-red-900/20" : "bg-white border-slate-300 text-slate-400"}`}>
+              <div className={`w-6 h-6 rounded-full flex items-center justify-center text-[11px] border transition-all duration-300 ${isActive ? "bg-[#800000] border-[#800000] text-white shadow-lg shadow-red-900/20" : "bg-white border-slate-300 text-slate-400"}`}>
                 {i + 1}
               </div>
               <span className={`hidden md:block text-[11px] tracking-normal uppercase ${isActive ? "text-[#800000]" : "text-slate-400"}`}>
@@ -70,7 +70,7 @@ function ApplyNowModal({ isOpen, onClose, jobTitle, jobDept }) {
                   <img src="/images/logo.png" alt="logo" className="h-7 w-auto object-contain" />
                 </div>
                 <div>
-                  <span className="inline-block text-[#800000] text-[10px] font-bold tracking-[0.2em] uppercase underline underline-offset-2 mb-2">
+                  <span className="inline-block text-[#800000] text-[11px] font-bold tracking-[0.2em] uppercase underline underline-offset-2 mb-2">
                     {jobDept}
                   </span>
                   <h2 className="text-xl text-slate-800 leading-tight tracking-normal font-normal">
@@ -175,7 +175,7 @@ function ApplyNowModal({ isOpen, onClose, jobTitle, jobDept }) {
                                     <div className="w-10 h-10 bg-red-50 rounded-lg flex items-center justify-center"><FileText size={20} className="text-[#800000]" /></div>
                                     <div>
                                       <p className="text-[13px] text-slate-700 font-normal">application-file.pdf</p>
-                                      <p className="text-[10px] text-slate-400 uppercase">2.4 MB • Ready</p>
+                                      <p className="text-[11px] text-slate-400 uppercase">2.4 MB • Ready</p>
                                     </div>
                                   </div>
                                   <button className="p-2 hover:bg-slate-100 rounded-full transition-colors text-slate-300 hover:text-red-500"><X size={18} /></button>

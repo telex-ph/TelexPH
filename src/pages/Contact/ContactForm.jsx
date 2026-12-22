@@ -1,6 +1,7 @@
 
 import { useState } from "react";
-import ReCAPTCHA from "react-google-recaptcha";
+import TurnstileWidget from "@/components/Turnstile/TurnstileWidget";
+import { getContactAdminUrl } from "@/lib/api-base";
 import { AtSign, MessageSquare, Send, ShieldCheck, User } from "lucide-react";
 import { COLORS, FONTS, FONT_WEIGHTS } from "@/constant/styles";
 import { setVisitorEmail } from "@/lib/page-view-session";
@@ -13,39 +14,28 @@ const ContactForm = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState("");
-  const [recaptchaToken, setRecaptchaToken] = useState(null);
-  const RECAPTCHA_SITE_KEY = import.meta.env.VITE_RECAPTCHA_SITE_KEY;
+  const [turnstileToken, setTurnstileToken] = useState("");
+  // A token works once, so a new widget is mounted after every send attempt.
+  const [turnstileKey, setTurnstileKey] = useState(0);
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
-  const handleRecaptchaChange = (token) => {
-    setRecaptchaToken(token);
-    setStatus("");
-  };
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!RECAPTCHA_SITE_KEY) {
-      setStatus("\u26A0\uFE0F reCAPTCHA is not configured. Cannot submit form.");
-      return;
-    }
-    if (!recaptchaToken) {
+    if (!turnstileToken) {
       setStatus(
-        "\u26A0\uFE0F Please complete the reCAPTCHA challenge before submitting."
+        "\u26A0\uFE0F Please wait a moment, or tick the box if one appears, then send again. You can also email business@telexph.com."
       );
       return;
     }
     setIsSubmitting(true);
     setStatus("");
-    const formDataToSend = new FormData();
-    formDataToSend.append("name", formData.name);
-    formDataToSend.append("email", formData.email);
-    formDataToSend.append("message", formData.message);
-    formDataToSend.append("g-recaptcha-response", recaptchaToken);
     try {
-      const response = await fetch("https://getform.io/f/akkpvmva", {
+      const response = await fetch(getContactAdminUrl(), {
         method: "POST",
-        body: formDataToSend
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...formData, turnstileToken })
       });
       if (response.ok) {
         setVisitorEmail(formData.email);
@@ -54,16 +44,16 @@ const ContactForm = () => {
           "\u2705 Your message has been sent successfully! We will contact you shortly."
         );
         setFormData({ name: "", email: "", message: "" });
-        setRecaptchaToken(null);
       } else {
-        setStatus(
-          "\u274C Submission Failed. There was an issue reaching the form server. Please try again."
-        );
+        const data = await response.json().catch(() => ({}));
+        setStatus(`\u274C ${data.error || data.message || "Your message was not sent. Please try again."}`);
       }
     } catch (error) {
       setStatus("\u26A0\uFE0F Network error. Please try again later.");
     } finally {
       setIsSubmitting(false);
+      setTurnstileToken("");
+      setTurnstileKey((k) => k + 1);
     }
   };
   const inputStyle = `w-full pl-11 pr-4 py-3 text-sm border border-gray-300 bg-white rounded-lg focus:ring-2 focus:ring-[#a10000]/20 focus:border-[#a10000] focus:outline-none transition placeholder-gray-400`;
@@ -88,13 +78,7 @@ const ContactForm = () => {
         </p>
       </div>
 
-      <form
-    action="https://services.leadconnectorhq.com/hooks/KlBL9XEG0eVNlAqE7m5V/webhook-trigger/c44f7f42-a284-4852-be0d-f263777767ef"
-    method="POST"
-    onSubmit={handleSubmit}
-    className="space-y-5"
-    encType="multipart/form-data"
-  >
+      <form onSubmit={handleSubmit} className="space-y-5">
         <div className="group relative">
           <User aria-hidden className={iconStyle} />
           <input
@@ -133,19 +117,18 @@ const ContactForm = () => {
   />
         </div>
 
-        <div className="pt-2">
-          {RECAPTCHA_SITE_KEY ? <ReCAPTCHA
-    sitekey={RECAPTCHA_SITE_KEY}
-    onChange={handleRecaptchaChange}
-  /> : <p className="text-red-600 text-sm">
-              ⚠️ reCAPTCHA key is missing. Please contact support.
-            </p>}
-        </div>
+        {/* Hidden unless Cloudflare needs the visitor to confirm. */}
+        <TurnstileWidget
+          key={turnstileKey}
+          appearance="interaction-only"
+          onVerify={setTurnstileToken}
+          onExpire={() => setTurnstileToken("")}
+        />
 
         <button
     type="submit"
-    disabled={isSubmitting || !recaptchaToken || !RECAPTCHA_SITE_KEY}
-    className={`w-full text-white font-semibold py-3.5 px-6 rounded-lg transition duration-300 ${isSubmitting || !recaptchaToken || !RECAPTCHA_SITE_KEY ? "bg-gray-400 cursor-not-allowed" : "bg-[#a10000] hover:bg-[#8a0000] active:scale-[0.99]"}`}
+    disabled={isSubmitting}
+    className={`w-full text-white font-semibold py-3.5 px-6 rounded-lg transition duration-300 ${isSubmitting ? "bg-gray-400 cursor-not-allowed" : "bg-[#a10000] hover:bg-[#8a0000] active:scale-[0.99]"}`}
     style={{ fontFamily: FONTS.poppins, fontWeight: FONT_WEIGHTS.bold }}
   >
           <span className="inline-flex items-center justify-center gap-2">

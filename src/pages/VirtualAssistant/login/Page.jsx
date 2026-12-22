@@ -518,7 +518,7 @@ function VALoginPage() {
                   <h2 className="text-xl font-bold tracking-tight leading-none">
                     <span className="text-gray-900">Telex</span><span className="text-[#800000]">PH</span>
                   </h2>
-                  <p className="text-[10px] font-semibold text-gray-500 tracking-widest uppercase mt-0.5">
+                  <p className="text-[11px] font-semibold text-gray-500 tracking-widest uppercase mt-0.5">
                     VA Portal
                   </p>
                 </div>

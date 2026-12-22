@@ -62,7 +62,7 @@ const UseCaseToolsAndTechnology = () => {
     style={{ backgroundColor: MAROON }}
   >
                   <span className="text-3xl font-black leading-none font-bold">{tech.id}</span>
-                  <span className="text-[8px] font-bold tracking-widest uppercase opacity-70 font-bold">UNIT</span>
+                  <span className="text-[11px] font-bold tracking-widest uppercase opacity-70 font-bold">UNIT</span>
                 </div>
                 <div className="ml-6 mb-4 text-gray-300 group-hover:text-[#800000] transition-all duration-500 group-hover:scale-110 font-bold">
                   {tech.icon}
@@ -75,7 +75,7 @@ const UseCaseToolsAndTechnology = () => {
   >
                 <div className="flex items-center gap-2 mb-4" style={{ color: MAROON }}>
                   <PlusCircle size={18} fill={MAROON} className="text-white" />
-                  <span className="text-[10px] font-black uppercase tracking-widest font-bold">{tech.tag}</span>
+                  <span className="text-[11px] font-black uppercase tracking-widest font-bold">{tech.tag}</span>
                 </div>
 
                 <h4 className={`${FONT_CLASSES.openSansBold} text-2xl text-gray-900 uppercase tracking-tight mb-3 font-bold`}>
@@ -90,7 +90,7 @@ const UseCaseToolsAndTechnology = () => {
                   <div className="flex flex-wrap gap-2">
                     {tech.specs.map((spec, idx) => <span
     key={idx}
-    className="text-[9px] font-black text-[#800000] uppercase tracking-wider px-3 py-1 rounded-md border border-red-200 bg-red-50/50 font-bold"
+    className="text-[11px] font-black text-[#800000] uppercase tracking-wider px-3 py-1 rounded-md border border-red-200 bg-red-50/50 font-bold"
   >
                         {spec}
                       </span>)}
@@ -98,7 +98,7 @@ const UseCaseToolsAndTechnology = () => {
                   
                   <div className="bg-white px-4 py-2 rounded-lg flex items-center gap-2 border border-gray-200 font-bold shadow-sm shrink-0">
                     <Zap size={14} className="text-yellow-500 fill-yellow-500" />
-                    <span className="text-[10px] font-black text-gray-700 uppercase font-bold tracking-tight">{tech.metric}</span>
+                    <span className="text-[11px] font-black text-gray-700 uppercase font-bold tracking-tight">{tech.metric}</span>
                   </div>
                 </div>
 

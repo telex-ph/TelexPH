@@ -4,7 +4,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { MessageSquareText, ClipboardList, Rocket, TrendingUp, ArrowRight } from "lucide-react";
 import { Poppins, Open_Sans, Rubik } from "next/font/google";
-import { LOGISTICS_CTA_URL } from "@/constant/links";
+import { DISCOVERY_CALL_URL } from "@/constant/links";
 const DEFAULT_MAX_WIDTH_CLASS = "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8";
 const SECTION_HEIGHT = "min-h-[90vh]";
 const poppins = Poppins({
@@ -58,19 +58,18 @@ const ProcessStepItem = ({ step, index = 0 }) => {
     transition={{ duration: 0.6, delay: (index % 2) * 0.12, ease: "easeOut" }}
     className="group relative flex flex-col items-center h-full pb-6"
   >
-      <div className="relative w-full md:w-[65%] md:ml-auto overflow-hidden rounded-lg ring-1 ring-gray-900/10 shadow-[0_18px_40px_-18px_rgba(16,24,40,0.45)] group-hover:shadow-[0_28px_56px_-18px_rgba(161,0,0,0.45)] transition-shadow duration-500">
+      <div className="relative w-full md:w-[65%] md:ml-auto overflow-hidden rounded-lg ring-1 ring-gray-900/10 shadow-[0_18px_40px_-18px_rgba(16,24,40,0.45)]">
         <Image
     src={step.imageUrl}
     alt={step.title}
     width={500}
     height={400}
-    className="w-full h-80 sm:h-96 md:h-56 object-cover transition-transform duration-[900ms] ease-out group-hover:scale-110"
+    className="w-full h-80 sm:h-96 md:h-56 object-cover"
   />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0f1623]/55 via-transparent to-[#0f1623]/10" />
-        <div className="absolute top-3 right-3 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-white/20 text-white shadow-lg backdrop-blur-md transition-all duration-300 group-hover:bg-white group-hover:text-[#a10000] group-hover:rotate-12 group-hover:scale-110">
+        <div className="absolute top-3 right-3 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-white/20 text-white shadow-lg backdrop-blur-md">
           <step.Icon size={18} />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-[#a10000]/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
       </div>
 
       <div
@@ -80,16 +79,15 @@ const ProcessStepItem = ({ step, index = 0 }) => {
                     lg:absolute lg:top-auto lg:bottom-[-20px] lg:left-2 lg:w-[75%]
                     bg-white rounded-lg p-4 pl-5 z-10 overflow-visible ring-1 ring-gray-900/5
                     shadow-[0_1px_2px_rgba(16,24,40,0.05),0_18px_36px_-14px_rgba(16,24,40,0.30)]
-                    transition-all duration-500 lg:group-hover:-translate-y-2 group-hover:ring-[#a10000]/20 group-hover:shadow-[0_2px_4px_rgba(16,24,40,0.06),0_26px_48px_-16px_rgba(161,0,0,0.35)]
+
                     flex items-start gap-3
                 "
   >
         <span className="absolute left-0 top-4 bottom-4 w-[3px] rounded-r-full bg-gradient-to-b from-[#c40000] to-[#6f0000]" />
-        <span className="absolute bottom-0 left-0 h-[3px] w-0 group-hover:w-full bg-gradient-to-r from-[#c40000] to-[#6f0000] rounded-b-lg transition-all duration-500" />
         <p
     className={`${openSans.className}
                         text-[48px] leading-none select-none text-transparent flex-shrink-0
-                        transition-colors duration-300 group-hover:text-[#a10000]/15
+
                         lg:absolute lg:top-[-40px] lg:left-6 lg:text-[64px]`}
     style={{ WebkitTextStroke: "1.5px #a10000", filter: "drop-shadow(0 6px 10px rgba(161,0,0,0.18))" }}
   >
@@ -98,11 +96,11 @@ const ProcessStepItem = ({ step, index = 0 }) => {
         <div className="flex-1">
           <p
     className={`${openSans.className}
-                          text-base md:text-lg font-bold text-gray-900 mb-1 transition-colors duration-300 group-hover:text-[#a10000]`}
+                          text-base md:text-lg font-bold text-gray-900 mb-1`}
   >
             {step.title}
           </p>
-          <span className="mb-2 block h-0.5 w-8 rounded-full bg-[#a10000]/30 transition-all duration-500 group-hover:w-16 group-hover:bg-[#a10000]" />
+          <span className="mb-2 block h-0.5 w-8 rounded-full bg-[#a10000]/30" />
           <p
     className={`${rubik.className}
                       text-gray-600 text-xs md:text-sm`}
@@ -114,16 +112,15 @@ const ProcessStepItem = ({ step, index = 0 }) => {
     </motion.div>;
 };
 const CarouselPagination = ({ steps, activeIndex, scrollTo }) => {
-  return <div className="flex justify-center mt-4 space-x-2">
+  return <div className="flex justify-center mt-2">
       {steps.map((_, index) => <button
     key={index}
     onClick={() => scrollTo(index)}
-    className={`
-                        h-2 rounded-full transition-all duration-300 ease-in-out
-                        ${index === activeIndex ? "bg-[#a10000] w-6" : "bg-gray-300 w-2"}
-                    `}
+    className="flex h-6 items-center px-2"
     aria-label={`Go to process step ${index + 1}`}
-  />)}
+  >
+          <span className={`block h-2 rounded-full transition-all duration-300 ease-in-out ${index === activeIndex ? "bg-[#a10000] w-6" : "bg-gray-300 w-2"}`} />
+        </button>)}
     </div>;
 };
 const ProcessCarousel = ({
@@ -202,10 +199,10 @@ const Process = () => {
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
     transition={{ duration: 0.6 }}
-    className="relative text-center mb-10 sm:mb-14"
+    className="relative text-left md:text-center mb-10 sm:mb-14"
   >
           <p
-    className={`${openSans.className} text-[#a10000] uppercase text-sm tracking-widest font-semibold relative inline-block
+    className={`${openSans.className} text-[#a10000] uppercase text-sm tracking-widest font-semibold relative inline-block max-md:before:hidden max-md:after:hidden
                             before:content-[''] before:absolute before:top-1/2 before:-left-8 before:w-6 before:h-px before:bg-[#a10000]
                             after:content-[''] after:absolute after:top-1/2 after:-right-8 after:w-6 after:h-px after:bg-[#a10000]`}
   >
@@ -221,9 +218,9 @@ const Process = () => {
     whileInView={{ scaleX: 1 }}
     viewport={{ once: true }}
     transition={{ duration: 0.7, delay: 0.3 }}
-    className="mx-auto mt-4 block h-1 w-20 origin-center rounded-full bg-gradient-to-r from-[#c40000] to-[#6f0000]"
+    className="mx-0 md:mx-auto mt-4 block h-1 w-20 origin-left md:origin-center rounded-full bg-gradient-to-r from-[#c40000] to-[#6f0000]"
   />
-          <p className="mx-auto mt-5 max-w-2xl text-xs md:text-sm leading-relaxed text-gray-500">
+          <p className="md:mx-auto mt-5 max-w-2xl text-xs md:text-sm leading-relaxed text-gray-500">
             A simple path from first call to a team running your operations.
           </p>
         </motion.div>
@@ -251,7 +248,7 @@ const Process = () => {
     className="relative mt-4 flex justify-center"
   >
           <a
-    href={LOGISTICS_CTA_URL}
+    href={DISCOVERY_CALL_URL}
     target="_blank"
     rel="noopener noreferrer"
     className={`${openSans.className} group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-[#c40000] to-[#8a0000] px-8 py-3.5 text-sm sm:text-base text-white shadow-[0_14px_30px_-10px_rgba(161,0,0,0.65)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-10px_rgba(161,0,0,0.75)]`}

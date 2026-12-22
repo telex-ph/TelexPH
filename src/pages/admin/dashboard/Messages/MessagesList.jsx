@@ -75,8 +75,8 @@ export default function MessagesList() {
     <div className="flex flex-col items-start justify-start p-8 space-y-6 min-h-screen bg-transparent" style={poppins}>
       <div className="w-full px-2">
         <PageHeader
-          title="Contact Admin Messages"
-          subtitle={<>Messages sent by users who couldn&apos;t log in via the &quot;Contact Admin&quot; form.</>}
+          title="Messages"
+          subtitle={<>Messages from the website contact form and the &quot;Contact Admin&quot; login form.</>}
           style={{ marginBottom: 0 }}
           actions={unreadCount > 0 ? <span
             className="text-[10px] font-bold uppercase tracking-widest px-4 py-2 rounded-xl text-white"
@@ -197,7 +197,7 @@ export default function MessagesList() {
             </button>
 
             <div className="px-8 pt-10 pb-8">
-              <p className="text-xs font-semibold text-[var(--admin-accent)] tracking-widest uppercase mb-1">Contact Admin message</p>
+              <p className="text-xs font-semibold text-[var(--admin-accent)] tracking-widest uppercase mb-1">Contact message</p>
               <h2 className="text-xl font-bold tracking-tight mb-1" style={{ color: dm ? "#f3f4f6" : "#111827" }}>{selected.name}</h2>
               <p className="text-gray-400 text-sm mb-1">{selected.email}</p>
               <p className="text-gray-400 text-[11px] mb-6">{formatDate(selected.createdAt)}</p>
