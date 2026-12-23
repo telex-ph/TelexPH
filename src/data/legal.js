@@ -80,7 +80,7 @@ export const PRIVACY = {
       heading: "How We Collect Information",
       blocks: [
         "We may collect personal information directly from you when you complete forms, subscribe to our newsletter, apply for a role, use the website chat, request a consultation, email us, or communicate with our team.",
-        "We also collect technical information automatically through our own website analytics and through security and other authorized service providers.",
+        "We also collect technical information automatically through our own website analytics, Google Analytics, and security and other authorized service providers.",
         "In the course of providing business services, information may be provided by clients or their authorized representatives where necessary and lawful.",
         "Where required, we will provide appropriate privacy notices concerning information collected indirectly.",
       ],
@@ -120,13 +120,14 @@ export const PRIVACY = {
       id: "cookies-and-website-technologies",
       heading: "Cookies and Website Technologies",
       blocks: [
-        "Our website stores small pieces of information in your browser (local storage) and may use necessary cookies. We use these to:",
+        "Our website stores small pieces of information in your browser (local storage) and may use cookies. We use these to:",
         [
           "Recognize a returning browser with a random identifier and group page views into visits.",
           "Remember the email address you submit through our contact form, so that your inquiry can be linked to your visits.",
           "Remember, for 30 days, the campaign link that first brought you to our site, and pass it to our booking site (intl.telexph.com) when you follow a link there.",
           "Measure how our newsletter issues are read.",
         ],
+        "We use Google Analytics to measure how visitors find and use our public pages and which forms are submitted. It sets cookies (such as _ga) that recognize a returning browser, and Google receives technical information such as your IP address, device type and the pages you view. We do not use its advertising features, and its analytics cookies are switched off for visitors in the European Economic Area, the United Kingdom and Switzerland, whose visits are measured without them.",
         "Third-party services on our website may set their own cookies or receive technical information such as your IP address. These include Cloudflare Turnstile (spam protection), HighLevel (website chat), Google (fonts and maps), and Cloudinary (images).",
         "You can block or clear cookies and local storage in your browser settings. Some website features may not work properly if you do.",
       ],
