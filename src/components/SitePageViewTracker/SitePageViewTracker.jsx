@@ -2,15 +2,9 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { getApiBaseUrl } from "@/lib/api-base";
+import { PRIVATE_PATH, gaPage } from "@/lib/ga";
 import { getOrCreateVisitorSessionId, getVisitId, getVisitorEmail } from "@/lib/page-view-session";
 import { saveFirstTouch, forwardClick } from "@/lib/utm-forward";
-const EXCLUDED_PREFIXES = [
-  "/admin",
-  "/client",
-  "/VirtualAssistant",
-  "/VAdash",
-  "/api"
-];
 function SitePageViewTracker() {
   const pathname = usePathname();
   const lastSent = useRef(null);
@@ -27,8 +21,12 @@ function SitePageViewTracker() {
     saveFirstTouch(window.location.search);
   }, [pathname]);
   useEffect(() => {
+    if (!pathname || navigator.webdriver) return;
+    gaPage(pathname);
+  }, [pathname]);
+  useEffect(() => {
     if (!pathname || navigator.webdriver) return; // skip the build-time prerender browser
-    if (EXCLUDED_PREFIXES.some((p) => pathname.startsWith(p))) return;
+    if (PRIVATE_PATH.test(pathname)) return;
     const now = Date.now();
     if (lastSent.current?.path === pathname && now - lastSent.current.at < 400) {
       return;

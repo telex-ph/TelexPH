@@ -1,4 +1,5 @@
 import { getApiBaseUrl } from "@/lib/api-base";
+import { gaConversion } from "@/lib/ga";
 import { getOrCreateVisitorSessionId, getVisitId, getVisitorEmail } from "@/lib/page-view-session";
 /**
  * Record that this visitor submitted a form (a real conversion). Call it only after the submission succeeded.
@@ -6,6 +7,7 @@ import { getOrCreateVisitorSessionId, getVisitId, getVisitorEmail } from "@/lib/
  */
 function trackConversion(type, email) {
   if (typeof window === "undefined") return;
+  gaConversion(type);
   const sessionId = getOrCreateVisitorSessionId();
   if (!sessionId) return;
   const known = (email || getVisitorEmail() || "").trim();

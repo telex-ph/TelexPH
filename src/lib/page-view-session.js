@@ -55,6 +55,7 @@ function getVisitorEmail() {
   }
 }
 export {
+  TRACKED_HOST,
   getVisitId,
   getOrCreateVisitorSessionId,
   getVisitorEmail,
