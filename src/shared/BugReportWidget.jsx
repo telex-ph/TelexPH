@@ -2,7 +2,7 @@ import { useState, useSyncExternalStore } from "react";
 import { useLocation } from "react-router-dom";
 import { Bug, X } from "lucide-react";
 
-const BUG_REPORT_URL = "https://api.texionix.telexph.com/report/telexph.html";
+const BUG_REPORT_URL = "https://sites.leadconnectorhq.com/preview/rInPKYD5XU3UkMj1odl7?notrack=true";
 
 // Pages that fully own their own bottom-right corner (e.g. the 404 illustration's
 // chevrons/dot-grid cluster) can call hideBugReportWidget() while mounted so the
