@@ -1,5 +1,5 @@
 import Hero from "./Hero/Hero";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 // Below-the-fold sections load in separate chunks so the hero paints first.
 const WhatWeOffer = lazy(() => import("@/components/About/WhatWeOffer"));
 const Footer = lazy(() => import("@/components/Footer/Footer"));
@@ -12,6 +12,16 @@ const ContactSupport = lazy(() => import("../ContactSupport/ContactSupport"));
 const Process = lazy(() => import("../Process/Process"));
 const PopularPosts = lazy(() => import("./PopularPosts/PopularPosts"));
 const PageViewsAnalyticsSection = lazy(() => import("../PageViewsAnalytics/PageViewsAnalytics"));
+/* Marks sections that are off screen so globals.css can pause their animations. Rendered inside <Suspense>, so it runs
+   once the lazy sections exist. */
+const PauseOffscreen = () => {
+  useEffect(() => {
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => e.target.toggleAttribute("data-offscreen", !e.isIntersecting)), { rootMargin: "200px" });
+    document.querySelectorAll("#home, #home ~ *").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+  return null;
+};
 const Home = () => {
   return <div className="overflow-hidden">
       
@@ -82,6 +92,7 @@ const Home = () => {
       <PopularPosts />
 
       <Footer />
+      <PauseOffscreen />
       </Suspense>
     </div>;
 };

@@ -189,7 +189,7 @@ const Hero = () => {
       {
     /* 🤖 Robot – small peek on mobile/tablet, own bubble scales down with it. Hidden on short/landscape phone viewports where there isn't room. */
   }
-      <div className="block lg:hidden [@media(max-height:500px)]:!hidden scale-[0.6] min-[360px]:scale-[0.75] origin-bottom-left">
+      <div className="relative z-20 block lg:hidden [@media(max-height:500px)]:!hidden scale-[0.6] min-[360px]:scale-[0.75] origin-bottom-left">
         <PeekingRobot />
       </div>
 

@@ -31,6 +31,8 @@ const Platform = lazy(() => import("@/pages/Platform"));
 const LogisticsLanding = lazy(() => import("@/pages/LogisticsLanding"));
 const LogisticsPrivacy = lazy(() => import("@/pages/LogisticsPrivacy"));
 const LogisticsTerms = lazy(() => import("@/pages/LogisticsTerms"));
+const SitePrivacy = lazy(() => import("@/pages/SitePrivacy"));
+const SiteTerms = lazy(() => import("@/pages/SiteTerms"));
 const Apply = lazy(() => import("@/pages/Apply"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 const ServicePage = lazy(() => import("@/pages/ServicePage"));
@@ -172,6 +174,8 @@ const App = () => {
         <Route path="/logistics/privacy" element={<Navigate to="/logistics/privacy-policy" replace />} />
         <Route path="/logistics/terms" element={<Navigate to="/logistics/terms-and-conditions" replace />} />
         <Route path="/logistics/landing" element={<Navigate to="/logistics" replace />} />
+        <Route path="/privacy-policy" element={<SitePrivacy />} />
+        <Route path="/terms-and-conditions" element={<SiteTerms />} />
         <Route path="/Apply" element={<Apply />} />
 
         <Route path="/careers" element={<Careers />} />
