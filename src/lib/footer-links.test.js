@@ -52,6 +52,6 @@ test("footer: every service page has a label, and no label is stale", () => {
 });
 
 test("footer: a new public page fails here until it is linked or excluded", () => {
-  const notLinked = new Set(["/", "/resources/casestudiescarddetails", "/logistics/privacy-policy", "/logistics/terms-and-conditions"]);
+  const notLinked = new Set(["/", "/resources/casestudiescarddetails", "/privacy-policy", "/terms-and-conditions", "/logistics/privacy-policy", "/logistics/terms-and-conditions"]);
   for (const p of [...SEO_PAGES, ...ABOUT_PAGES]) assert.ok(hrefs.includes(p.path) || notLinked.has(p.path) || p.path.startsWith("/careers/job-details"), `not in footer: ${p.path}`);
 });

@@ -1,8 +1,7 @@
-import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Bot, Filter, LayoutTemplate, Workflow, Boxes, Tag, ClipboardList, CalendarCheck, Code2, PenTool, Users, ShieldCheck, Cog, TrendingUp, UserCog } from "lucide-react";
 import { COLORS, FONTS } from "@/constant/styles";
-import AssistantRobot from "./AssistantRobot";
+import Robot, { useRobot } from "../Robot";
 import { localImage } from "@/shared/Image";
 
 /* "What We Offer" section, content taken from the company presentation slide. */
@@ -11,20 +10,20 @@ const display = { fontFamily: "var(--font-barlow-condensed), 'Barlow Condensed',
 const GRID = "repeating-linear-gradient(90deg,#fff 0,#fff 1px,transparent 1px,transparent 56px),repeating-linear-gradient(0deg,#fff 0,#fff 1px,transparent 1px,transparent 56px)";
 
 const SERVICES = [
-  { demo: "ai", Icon: Bot, title: "AI Builder", text: "Custom AI solutions and automations tailored to your business needs." },
-  { demo: "funnel", Icon: Filter, title: "Funnel Builder", text: "High-converting funnels that turn visitors into customers." },
-  { demo: "website", Icon: LayoutTemplate, title: "Website Builder", text: "Modern, responsive websites built to represent your brand and drive results." },
-  { demo: "automation", Icon: Workflow, title: "Automation", text: "Streamline workflows, save time, and scale with powerful automation." },
-  { demo: "internal", Icon: Boxes, title: "Internal Systems", text: "We build custom internal systems that improve efficiency and productivity." },
+  { Icon: Bot, title: "AI Builder", text: "Custom AI solutions and automations tailored to your business needs." },
+  { Icon: Filter, title: "Funnel Builder", text: "High-converting funnels that turn visitors into customers." },
+  { Icon: LayoutTemplate, title: "Website Builder", text: "Modern, responsive websites built to represent your brand and drive results." },
+  { Icon: Workflow, title: "Automation", text: "Streamline workflows, save time, and scale with powerful automation." },
+  { Icon: Boxes, title: "Internal Systems", text: "We build custom internal systems that improve efficiency and productivity." },
 ];
 
 const MORE = [
-  { demo: "label", Icon: Tag, title: "White / Gray Label", text: "Rebrand and resell as your own." },
-  { demo: "surveys", Icon: ClipboardList, title: "Surveys", text: "Create smart surveys and collect real insights." },
-  { demo: "booking", Icon: CalendarCheck, title: "Booking", text: "Simplify scheduling and appointment management." },
-  { demo: "webdev", Icon: Code2, title: "Web Dev", text: "Custom web development that performs." },
-  { demo: "design", Icon: PenTool, title: "Design", text: "Eye-catching designs that communicate your brand." },
-  { demo: "crm", Icon: Users, title: "CRM", text: "Manage leads, clients, and relationships in one place." },
+  { Icon: Tag, title: "White / Gray Label", text: "Rebrand and resell as your own." },
+  { Icon: ClipboardList, title: "Surveys", text: "Create smart surveys and collect real insights." },
+  { Icon: CalendarCheck, title: "Booking", text: "Simplify scheduling and appointment management." },
+  { Icon: Code2, title: "Web Dev", text: "Custom web development that performs." },
+  { Icon: PenTool, title: "Design", text: "Eye-catching designs that communicate your brand." },
+  { Icon: Users, title: "CRM", text: "Manage leads, clients, and relationships in one place." },
 ];
 
 const PILLARS = [
@@ -33,13 +32,8 @@ const PILLARS = [
   { Icon: TrendingUp, title: "Stronger Businesses.", text: "Drive growth with confidence." },
 ];
 
-/* Icons that float around the assistant. */
-const ORBIT = [
-  { Icon: Workflow, pos: "left-0 top-[18%]", delay: 0 },
-  { Icon: Filter, pos: "right-0 top-[10%]", delay: 0.6 },
-  { Icon: Code2, pos: "left-[2%] bottom-[22%]", delay: 1.2 },
-  { Icon: Users, pos: "right-[2%] bottom-[28%]", delay: 1.8 },
-];
+/* Assistant icons */
+const ASSISTANT_ICONS = [Workflow, Filter, Code2, Users];
 
 const rise = (delay = 0) => ({
   initial: { opacity: 0, y: 28 },
@@ -54,15 +48,12 @@ const Label = ({ children }) => (
 
 const WhatWeOffer = () => {
   const reduce = useReducedMotion();
-  // the card under the pointer decides what the assistant demonstrates
-  const [demo, setDemo] = useState(null);
-  const hover = (d) => ({ onMouseEnter: () => setDemo(d), onMouseLeave: () => setDemo(null), onFocus: () => setDemo(d), onBlur: () => setDemo(null) });
+  const robot = useRobot();
   return (
     <div className="relative overflow-hidden pb-14 pt-14 lg:pb-24 lg:pt-24">
       <div className="absolute inset-0 h-full w-full bg-cover bg-center" style={{ backgroundImage: `url('${localImage("/images/choosebg.webp", 1280)}')` }} />
       <div className="absolute inset-0 bg-white/90" />
-      <motion.div aria-hidden className="absolute -left-32 top-24 h-[26rem] w-[26rem] rounded-full opacity-[0.12] blur-3xl" style={{ background: RED }}
-        animate={reduce ? {} : { x: [0, 40, 0], y: [0, 30, 0] }} transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }} />
+      <div aria-hidden className="absolute -left-32 top-24 h-[26rem] w-[26rem] rounded-full opacity-[0.12] blur-3xl" style={{ background: RED }} />
 
       <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-8">
         {/* heading + assistant */}
@@ -78,9 +69,9 @@ const WhatWeOffer = () => {
             <p className="mt-5 max-w-xl text-xs leading-relaxed text-gray-500 md:text-sm" style={{ fontFamily: FONTS.rubik }}>
               We combine human expertise with intelligent automation to build smart systems that drive your business forward.
             </p>
-            <div {...hover("admin")} className="mt-6 inline-flex items-center gap-4 rounded-xl bg-[#1c1c1c] px-5 py-4 text-white shadow-xl shadow-black/20">
+            <div className="mt-6 inline-flex items-center gap-4 rounded-xl bg-[#1c1c1c] px-5 py-4 text-white shadow-xl shadow-black/20">
               <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/10">
-                {!reduce && <motion.span aria-hidden className="absolute inset-0 rounded-full border-2" style={{ borderColor: RED }} animate={{ scale: [1, 1.5], opacity: [0.7, 0] }} transition={{ duration: 2, repeat: Infinity, ease: "easeOut" }} />}
+                {!reduce && <span aria-hidden className="absolute inset-0 animate-ping rounded-full border-2 [animation-duration:2s]" style={{ borderColor: RED }} />}
                 <UserCog className="relative h-6 w-6" strokeWidth={1.6} />
               </span>
               <p className="text-sm md:text-base" style={{ fontFamily: FONTS.rubik }}>We have a <strong style={{ color: "#e25555" }}>GoHighLevel Admin</strong> managing and optimizing your systems.</p>
@@ -92,15 +83,16 @@ const WhatWeOffer = () => {
 
           <motion.div {...rise(0.1)} className="relative mx-auto w-full max-w-[460px]">
             <div aria-hidden className="absolute inset-6 rounded-full opacity-30 blur-3xl" style={{ background: RED }} />
-            <div className="relative overflow-hidden rounded-[2rem] px-6 pb-4 pt-8 shadow-2xl shadow-black/25" style={{ background: "linear-gradient(135deg,#1a1a1a 0%,#282828 55%,#4d0a0a 100%)" }}>
+            <div className="relative overflow-hidden rounded-[2rem] px-6 pb-6 pt-14 shadow-2xl shadow-black/25" style={{ background: "linear-gradient(135deg,#1a1a1a 0%,#282828 55%,#4d0a0a 100%)" }}>
               <div aria-hidden className="absolute inset-0 opacity-[0.05]" style={{ backgroundImage: GRID }} />
-              {ORBIT.map(({ Icon, pos, delay }) => (
-                <motion.span key={pos} className={`absolute ${pos} z-10 flex h-12 w-12 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white backdrop-blur`}
-                  animate={reduce ? {} : { y: [0, -9, 0] }} transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut", delay }}>
-                  <Icon className="h-5 w-5" strokeWidth={1.6} />
-                </motion.span>
-              ))}
-              <div className="relative mx-auto max-w-[330px]"><AssistantRobot demo={demo} /></div>
+              <div ref={robot.ref} {...robot.handlers} className="relative mx-auto max-w-[330px] cursor-pointer"><Robot robot={robot} className="aspect-[9/11] w-full" /></div>
+              <div className="relative mt-2 flex justify-center gap-3">
+                {ASSISTANT_ICONS.map((Icon, i) => (
+                  <span key={i} className="flex h-10 w-10 items-center justify-center rounded-2xl text-white shadow-lg shadow-black/30 sm:h-12 sm:w-12" style={{ background: RED }}>
+                    <Icon className="h-5 w-5" strokeWidth={1.6} />
+                  </span>
+                ))}
+              </div>
             </div>
           </motion.div>
         </div>
@@ -109,8 +101,8 @@ const WhatWeOffer = () => {
         <div className="mt-16">
           <motion.div {...rise()}><Label>Our AI + Human Services</Label></motion.div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {SERVICES.map(({ demo: d, Icon, title, text }, i) => (
-              <motion.div key={title} {...rise(i * 0.07)} {...hover(d)}
+            {SERVICES.map(({ Icon, title, text }, i) => (
+              <motion.div key={title} {...rise(i * 0.07)}
                 className="group relative overflow-hidden rounded-2xl bg-white p-6 shadow-md">
                 <span aria-hidden className="absolute inset-x-0 top-0 h-1" style={{ background: RED }} />
                 <span aria-hidden className="pointer-events-none absolute -right-2 -top-4 select-none text-8xl font-bold leading-none text-black/[0.05]" style={display}>{String(i + 1).padStart(2, "0")}</span>
@@ -129,8 +121,8 @@ const WhatWeOffer = () => {
             <div aria-hidden className="absolute inset-0 opacity-[0.05]" style={{ backgroundImage: GRID }} />
             <div aria-hidden className="absolute -bottom-24 -right-16 h-64 w-64 rounded-full opacity-40 blur-3xl" style={{ background: RED }} />
             <div className="relative grid gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-              {MORE.map(({ demo: d, Icon, title, text }) => (
-                <div key={title} {...hover(d)} className="group flex items-start gap-3 rounded-2xl p-4">
+              {MORE.map(({ Icon, title, text }) => (
+                <div key={title} className="group flex items-start gap-3 rounded-2xl p-4">
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl" style={{ background: RED }}><Icon className="h-5 w-5" strokeWidth={1.7} /></span>
                   <div>
                     <h3 className="text-xs font-black uppercase tracking-wide" style={{ fontFamily: FONTS.poppins }}>{title}</h3>

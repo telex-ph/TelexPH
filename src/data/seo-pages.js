@@ -113,6 +113,7 @@ export const SEO_PAGES = [
     title: "Apply to TelexPH: Job Application Form",
     description:
       "Apply for a role at TelexPH. Fill in the application form to join our offshore staffing and virtual assistant teams in the Philippines.",
+    lastmod: "2026-12-23",
   },
   {
     path: "/resources",
@@ -151,6 +152,20 @@ export const SEO_PAGES = [
     title: "Logistics Customer Support Philippines",
     description:
       "Managed customer support in the Philippines for logistics businesses: shipment enquiries, follow-ups and delivery exceptions within your processes.",
+  },
+  {
+    path: "/privacy-policy",
+    title: "Privacy Policy",
+    description:
+      "How TelexPH collects, uses, shares and protects personal information from website visitors, clients, newsletter subscribers and job applicants.",
+    lastmod: "2026-12-23",
+  },
+  {
+    path: "/terms-and-conditions",
+    title: "Terms and Conditions",
+    description:
+      "The terms for using the TelexPH website, including inquiries, job applications, acceptable use, intellectual property and governing law.",
+    lastmod: "2026-12-23",
   },
   {
     path: "/logistics/privacy-policy",

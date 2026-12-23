@@ -127,6 +127,25 @@ body {
   animation: illo-float-fast 3.2s ease-in-out infinite;
 }
 
+/* The robot (components/Robot.jsx) */
+@keyframes robot-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4.5%); }
+}
+@keyframes robot-glow {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.82); opacity: 0.6; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .animate-robot-float { animation: robot-float 3.4s ease-in-out infinite; }
+  .animate-robot-glow { animation: robot-glow 3.4s ease-in-out infinite; }
+}
+
+/* Homepage sections that are off screen (set in components/Home/Home.jsx) */
+[data-offscreen] * {
+  animation-play-state: paused !important;
+}
+
 @keyframes fade-in-up {
   0% { opacity: 0; transform: translateY(16px); }
   100% { opacity: 1; transform: translateY(0); }

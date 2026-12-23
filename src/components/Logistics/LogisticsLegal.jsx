@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ShieldCheck, Printer, Mail, ArrowRight } from "lucide-react";
 import LogisticsNav from "./LogisticsNav";
@@ -31,13 +31,32 @@ const PRINT_CSS = `
 }
 `;
 
-/* Shared layout for the logistics Privacy Policy and Terms pages. `doc` comes from data/logistics-legal.js. */
-const LogisticsLegal = ({ doc }) => {
+const LOGISTICS_CRUMBS = [{ label: "Home", href: "/" }, { label: "Logistics", href: "/logistics" }];
+
+/* Defaults: logistics pages */
+const LogisticsLegal = ({ doc, other = doc === PRIVACY ? TERMS : PRIVACY, nav = <LogisticsNav />, footer = <LogisticsFooter />, crumbs = LOGISTICS_CRUMBS }) => {
+  const { email = LEGAL_EMAIL, updated = LEGAL_UPDATED } = doc;
   const reduce = useReducedMotion();
   const [active, setActive] = useState(doc.sections[0].id);
-  const other = doc === PRIVACY ? TERMS : PRIVACY;
+
+  const headerRef = useRef(null);
+  const stripRef = useRef(null);
+  const [headerHeight, setHeaderHeight] = useState(92);
 
   useEffect(() => hideBugReportWidget(), []);
+
+  // Measure fixed menu
+  useEffect(() => {
+    const bar = headerRef.current?.querySelector("nav");
+    if (!bar) return;
+    const measure = () => setHeaderHeight(bar.offsetHeight);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(bar);
+    return () => observer.disconnect();
+  }, []);
+
+  const topOffset = useCallback(() => headerHeight + (stripRef.current?.offsetHeight ?? 0) + 24, [headerHeight]);
 
   // highlight the contents entry for the section under the header
   useEffect(() => {
@@ -45,7 +64,7 @@ const LogisticsLegal = ({ doc }) => {
       let current = doc.sections[0].id;
       for (const s of doc.sections) {
         const el = document.getElementById(s.id);
-        if (el && el.getBoundingClientRect().top <= 190) current = s.id;
+        if (el && el.getBoundingClientRect().top <= topOffset() + 40) current = s.id;
       }
       // the footer follows the last section, so the page never scrolls far enough to bring its top
       // up to the header: treat the last section as current once it is fully on screen
@@ -56,23 +75,26 @@ const LogisticsLegal = ({ doc }) => {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [doc]);
+  }, [doc, topOffset]);
 
   // keep the active chip of the mobile strip in view
   useEffect(() => {
-    document.getElementById(`chip-${active}`)?.scrollIntoView({ block: "nearest", inline: "center" });
+    // Avoid scrollIntoView here
+    const row = stripRef.current?.firstElementChild;
+    const chip = document.getElementById(`chip-${active}`);
+    if (row && chip) row.scrollTo({ left: chip.offsetLeft - (row.clientWidth - chip.offsetWidth) / 2 });
   }, [active]);
 
   const go = (e, id) => {
     e.preventDefault();
     const el = document.getElementById(id);
-    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 150, behavior: "smooth" });
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - topOffset(), behavior: "smooth" });
   };
 
   return (
     <div className="legal-root min-h-screen bg-[#f8f9fa]" style={{ backgroundImage: "repeating-linear-gradient(90deg,rgba(0,0,0,.035) 0,rgba(0,0,0,.035) 1px,transparent 1px,transparent 56px),repeating-linear-gradient(0deg,rgba(0,0,0,.035) 0,rgba(0,0,0,.035) 1px,transparent 1px,transparent 56px)" }}>
       <style>{PRINT_CSS}</style>
-      <div className="legal-noprint"><LogisticsNav /></div>
+      <div ref={headerRef} className="legal-noprint">{nav}</div>
       <main>
         {/* ---------- title ---------- */}
         <TitleHero
@@ -80,12 +102,12 @@ const LogisticsLegal = ({ doc }) => {
           ghost={doc.ghost}
           title={doc.title}
           intro={doc.intro}
-          meta={`Last updated: ${LEGAL_UPDATED}`}
-          crumbs={[{ label: "Home", href: "/" }, { label: "Logistics", href: "/logistics" }, { label: doc.title }]}
+          meta={`${doc.updated ? `Effective date: ${updated} · ` : ""}Last updated: ${updated}`}
+          crumbs={[...crumbs, { label: doc.title }]}
         />
 
         {/* ---------- mobile contents strip ---------- */}
-        <div className="legal-noprint sticky top-[60px] z-20 border-b border-gray-200 bg-white/90 backdrop-blur lg:hidden">
+        <div ref={stripRef} style={{ top: headerHeight }} className="legal-noprint sticky z-20 border-b border-gray-200 bg-white/90 backdrop-blur lg:hidden">
           <div className="flex gap-2 overflow-x-auto px-4 py-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {doc.sections.map((s, i) => (
               <a key={s.id} id={`chip-${s.id}`} href={`#${s.id}`} onClick={(e) => go(e, s.id)}
@@ -124,8 +146,8 @@ const LogisticsLegal = ({ doc }) => {
                   <button onClick={() => window.print()} className="inline-flex items-center gap-2 text-gray-600 transition-colors hover:text-[#a10000]">
                     <Printer className="h-4 w-4" /> Print or save as PDF
                   </button>
-                  <a href={`mailto:${LEGAL_EMAIL}`} className="inline-flex items-center gap-2 break-all text-gray-600 transition-colors hover:text-[#a10000]">
-                    <Mail className="h-4 w-4 shrink-0" /> {LEGAL_EMAIL}
+                  <a href={`mailto:${email}`} className="inline-flex items-center gap-2 break-all text-gray-600 transition-colors hover:text-[#a10000]">
+                    <Mail className="h-4 w-4 shrink-0" /> {email}
                   </a>
                 </div>
               </div>
@@ -177,6 +199,8 @@ const LogisticsLegal = ({ doc }) => {
                             </li>
                           ))}
                         </ul>
+                      ) : b.h ? (
+                        <h3 key={n} className="pt-2 font-semibold text-[#282828]">{b.h}</h3>
                       ) : (
                         <p key={n}>{b}</p>
                       )
@@ -194,7 +218,7 @@ const LogisticsLegal = ({ doc }) => {
                   <p className="mt-2 text-sm text-gray-300 md:text-base">{doc.closing}</p>
                 </div>
                 <div className="flex flex-col gap-3 sm:flex-row md:shrink-0">
-                  <a href={`mailto:${LEGAL_EMAIL}`} className="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded bg-[#a10000] px-6 py-3 text-sm font-semibold uppercase tracking-wide transition-transform hover:-translate-y-0.5 hover:bg-red-700">
+                  <a href={`mailto:${email}`} className="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded bg-[#a10000] px-6 py-3 text-sm font-semibold uppercase tracking-wide transition-transform hover:-translate-y-0.5 hover:bg-red-700">
                     <Mail className="h-4 w-4" /> Contact us
                   </a>
                   <a href={other.path} className="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded border border-white/25 px-6 py-3 text-sm font-semibold uppercase tracking-wide transition-colors hover:bg-white/10">
@@ -206,7 +230,7 @@ const LogisticsLegal = ({ doc }) => {
           </article>
         </div>
       </main>
-      <div className="legal-noprint"><LogisticsFooter /></div>
+      <div className="legal-noprint">{footer}</div>
     </div>
   );
 };

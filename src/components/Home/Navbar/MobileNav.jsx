@@ -177,7 +177,9 @@ const MobileNav = ({ showNav, closeNav }) => {
       
       <div className={`fixed top-0 left-0 h-full w-[70%] max-w-xs bg-white z-[2050] transform transition-transform duration-500 ease-in-out ${showNav ? "translate-x-0" : "-translate-x-full"} flex flex-col shadow-2xl`}>
         <div className="flex items-center justify-between px-6 py-5 bg-gray-800">
-          <Image src="/images/Weblogo.webp" alt="Logo" width={150} height={30} className="object-contain" priority />
+          <Link href="/" aria-label="TelexPH home" onClick={() => { closeNav(); if (pathname === "/") window.scrollTo({ top: 0, behavior: "smooth" }); }}>
+            <Image src="/images/Weblogo.webp" alt="Logo" width={150} height={30} className="object-contain" priority />
+          </Link>
           <button onClick={closeNav} className="text-white hover:text-[#a10000]">
             <RiCloseFill className="w-8 h-8" />
           </button>
